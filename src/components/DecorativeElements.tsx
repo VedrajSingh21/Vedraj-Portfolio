@@ -5,7 +5,7 @@ export const DecorativeElements: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
+      className="pointer-events-none absolute inset-0 z-[4] hidden xl:block"
     >
       {/* LEFT: Pinned Handwritten Paper Note */}
       <motion.div
@@ -91,25 +91,31 @@ export const DecorativeElements: React.FC = () => {
         <div className="absolute -top-2.5 left-1/2 z-[2] h-4.5 w-13.5 -translate-x-1/2 -rotate-3 border border-rust/20 bg-golden/55" />
         <div className="flex flex-col gap-1.5 rounded-[3px] border border-rust/28 bg-[#FBF0DC] p-2.5 pb-3 shadow-[-4px_10px_22px_var(--paper-shadow)]">
           <svg viewBox="0 0 180 125" className="block h-auto w-full border border-rust/25">
-            <rect width="180" height="125" fill="#F4C49B" />
-            <circle cx="132" cy="36" r="18" fill="#E6B45D" opacity="0.9" />
-            <circle cx="132" cy="36" r="25" fill="#E99A37" opacity="0.25" />
-            <path
-              d="M0 90 L38 56 L72 78 L114 44 L154 74 L180 60 L180 125 L0 125 Z"
-              fill="#B95B35"
-              opacity="0.72"
-            />
-            <path
-              d="M0 102 L48 80 L94 98 L138 82 L180 96 L180 125 L0 125 Z"
-              fill="#71351F"
-              opacity="0.85"
-            />
-            <path
-              d="M24 102 L30 82 L36 102 Z M42 104 L47 88 L52 104 Z M148 103 L154 83 L160 103 Z"
-              fill="#3A1D13"
-              opacity="0.8"
-            />
-            <rect width="180" height="125" fill="#F8E4C5" opacity="0.14" />
+            {/* Warm chocolate-brown code editor canvas inside polaroid */}
+            <rect width="180" height="125" fill="#3A1D13" />
+            {/* Top window dots */}
+            <circle cx="14" cy="14" r="3" fill="#C94D20" />
+            <circle cx="24" cy="14" r="3" fill="#E99A37" />
+            <circle cx="34" cy="14" r="3" fill="#E6B45D" />
+            <line x1="10" y1="24" x2="170" y2="24" stroke="#71351F" strokeWidth="1" />
+
+            {/* Code printing "Hello world! - Vedraj" */}
+            <text x="14" y="46" fill="#E99A37" fontFamily="monospace" fontSize="9.5" fontWeight="600">
+              def hello():
+            </text>
+            <text x="22" y="64" fill="#F4C49B" fontFamily="monospace" fontSize="9" fontWeight="600">
+              <tspan fill="#C94D20">print</tspan>
+              <tspan fill="#F8E4C5">(</tspan>
+            </text>
+            <text x="26" y="80" fill="#E6B45D" fontFamily="monospace" fontSize="8.8" fontWeight="700">
+              &quot;Hello world! - Vedraj&quot;
+            </text>
+            <text x="22" y="95" fill="#F8E4C5" fontFamily="monospace" fontSize="9" fontWeight="600">
+              )
+            </text>
+            <text x="14" y="112" fill="#B95B35" fontFamily="monospace" fontSize="8.5">
+              &gt;&gt;&gt; hello()
+            </text>
           </svg>
           <span className="text-center font-hand text-[0.98rem] text-rust">
             field notes · 2026

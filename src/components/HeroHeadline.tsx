@@ -59,6 +59,52 @@ export const HeroHeadline: React.FC = () => {
           />
         </motion.svg>
 
+        {/* Small sticky note near the word "rabbit" with a Hello World program */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
+          animate={{ opacity: 1, scale: 1, rotate: -5 }}
+          transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[26%] -left-46 hidden rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] md:block lg:-left-52"
+          style={{
+            background: "linear-gradient(155deg, #FBF0DC 0%, #E6B45D 165%)",
+          }}
+        >
+          <div className="absolute -top-2 left-1/2 h-3 w-9 -translate-x-1/2 rotate-2 border border-rust/20 bg-peach/75" />
+          <pre className="font-mono text-[10.5px] leading-snug font-semibold text-chocolate">
+            <span className="text-burnt-orange">def</span> main():{"\n"}
+            {"  "}
+            <span className="text-burnt-orange">print</span>(
+            <span className="text-rust">&quot;Hello, World!&quot;</span>)
+          </pre>
+        </motion.div>
+
+        {/* Small quirky sticky note on the right side */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, rotate: 9 }}
+          animate={{ opacity: 1, scale: 1, rotate: 5 }}
+          transition={{ duration: 0.65, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[18%] -right-44 hidden w-38 rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] md:block lg:-right-50"
+          style={{
+            background: "linear-gradient(160deg, #FBF0DC 0%, #F4C49B 150%)",
+          }}
+        >
+          <div
+            className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border border-chocolate shadow-xs"
+            style={{
+              background: "radial-gradient(circle at 35% 35%, #E99A37, #C94D20)",
+            }}
+          />
+          <p className="font-hand text-[14.5px] leading-[1.15] font-bold text-chocolate">
+            47 tabs open.
+            <br />
+            1 is playing music.
+            <br />
+            <span className="text-burnt-orange">Still shipping.</span>
+          </p>
+        </motion.div>
+
         <h1
           className="font-serif text-[clamp(2.35rem,4.35vw,4.65rem)] leading-[1.03] font-extrabold tracking-[-0.028em] text-chocolate"
           style={{ fontVariationSettings: '"opsz" 96' }}

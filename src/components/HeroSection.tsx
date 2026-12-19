@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navbar } from "./Navbar";
@@ -6,7 +6,10 @@ import { HeroHeadline } from "./HeroHeadline";
 import { HeroActions } from "./HeroActions";
 import { BackgroundTypography } from "./BackgroundTypography";
 import { DecorativeElements } from "./DecorativeElements";
-import { DeveloperIllustration } from "./DeveloperIllustration";
+import {
+  ChairBackrest,
+  DeveloperIllustration,
+} from "./DeveloperIllustration";
 import { WorkspaceElements } from "./WorkspaceElements";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,10 +19,14 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
+  const [characterInForeground, setCharacterInForeground] =
+    useState<boolean>(false);
+
   const heroRef = useRef<HTMLElement>(null);
   const bgShapesRef = useRef<HTMLDivElement>(null);
   const resourcefulRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
+  const chairRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -28,7 +35,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // GSAP ScrollTrigger layered parallax on scroll only (no hover/mouse movement)
       if (bgShapesRef.current) {
         gsap.to(bgShapesRef.current, {
           yPercent: 10,
@@ -77,10 +83,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
       ref={heroRef}
       id="home"
       aria-label="Vedraj Singh Portfolio Hero"
-      className="hero-backdrop relative flex h-screen max-h-[1120px] min-h-[680px] w-full flex-col items-center overflow-hidden"
+      className="hero-backdrop relative flex h-screen max-h-[1120px] min-h-[680px] w-full flex-col items-center overflow-x-clip"
     >
       {/* LAYER 1: Warm Textured Parchment Background & Sunlight */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+      >
         <div className="sunlight-beam absolute -top-[18%] -left-[12%] h-[120%] w-[68%]" />
         <div className="ambient-glow absolute bottom-[8%] left-1/2 h-[45%] w-[60%] -translate-x-1/2" />
         <svg
@@ -111,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
       <div
         ref={bgShapesRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] will-change-transform"
+        className="pointer-events-none absolute inset-0 z-[2] overflow-hidden will-change-transform"
       >
         <svg
           className="absolute top-0 left-0 w-[clamp(240px,24vw,460px)] drop-shadow-[0_8px_18px_rgba(113,53,31,0.08)]"
@@ -198,7 +207,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
       <Navbar activeSection={activeSection} />
 
       {/* UPPER-MIDDLE EDITORIAL COPY */}
-      <div className="relative z-[15] mt-[clamp(16px,2.8vh,36px)] flex max-w-[820px] flex-col items-center px-6">
+      <div className="relative z-[15] mt-[clamp(8px,1.6vh,24px)] flex max-w-[820px] flex-col items-center px-6">
         <HeroHeadline />
         <HeroActions />
       </div>
@@ -209,18 +218,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
       {/* LAYER 4: HANDWRITTEN NOTES, PHOTO & DOODLES */}
       <DecorativeElements />
 
-      {/* LAYERS 5 & 6: CHARACTER + WOODEN DESK WORKSPACE */}
+      {/* DEDICATED LAYERED CHARACTER & WORKSPACE STAGE (No clipping, dynamic stacking) */}
       <div
         ref={workspaceRef}
         aria-label="Illustrated developer workspace"
-        className="pointer-events-none absolute bottom-0 left-1/2 z-[6] flex h-[clamp(260px,44vh,495px)] w-[min(108vw,1280px)] -translate-x-1/2 items-end justify-center will-change-transform md:w-[min(94vw,1280px)]"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-[5] h-[clamp(240px,41vh,475px)] w-[min(98vw,1280px)] -translate-x-1/2 overflow-visible will-change-transform md:w-[min(94vw,1280px)]"
       >
+        {/* LAYER A (z-5): Chair Backrest (always behind character and desk) */}
         <svg
-          className="h-full w-full overflow-visible"
-          viewBox="0 0 1280 520"
+          className="absolute inset-0 z-[5] h-full w-full overflow-visible"
+          viewBox="0 -40 1280 560"
+          preserveAspectRatio="xMidYMax meet"
+          fill="none"
+          aria-hidden="true"
+        >
+          <ChairBackrest chairRef={chairRef} />
+        </svg>
+
+        {/* LAYER B (z-6 when seated behind desk, z-8 when standing/walking in foreground) */}
+        <svg
+          className={[
+            "absolute inset-0 h-full w-full overflow-visible",
+            characterInForeground ? "z-[8]" : "z-[6]",
+          ].join(" ")}
+          viewBox="0 -40 1280 560"
+          preserveAspectRatio="xMidYMax meet"
           fill="none"
           role="img"
-          aria-label="Illustration of Vedraj Singh actively working at a wooden desk with a laptop, books, warm lamp, coffee mug, stationery, and creative clutter"
+          aria-label="Animated developer character working at the laptop, taking notes, standing up, walking, and discovering a solution"
+        >
+          <DeveloperIllustration
+            chairRef={chairRef}
+            onForegroundChange={setCharacterInForeground}
+          />
+        </svg>
+
+        {/* LAYER C (z-7): Wooden Desk, Laptop & Workspace Objects */}
+        <svg
+          className="absolute inset-0 z-[7] h-full w-full overflow-visible"
+          viewBox="0 -40 1280 560"
+          preserveAspectRatio="xMidYMax meet"
+          fill="none"
+          aria-hidden="true"
         >
           <defs>
             <linearGradient
@@ -274,7 +313,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
             </linearGradient>
           </defs>
 
-          <DeveloperIllustration />
           <WorkspaceElements />
         </svg>
       </div>

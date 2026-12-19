@@ -362,89 +362,31 @@ export const WorkspaceElements: React.FC = () => {
         <line x1="8" y1="48" x2="46" y2="48" stroke="#3A1D13" strokeWidth="2" opacity="0.4" />
       </g>
 
-      {/* MESSY DETAIL 3: Scattered pen & highlighter on desk */}
-      <g transform="translate(768, 358)">
-        <rect
-          x="0"
-          y="2"
-          width="38"
-          height="5.5"
-          rx="2"
-          transform="rotate(-8 19 5)"
-          fill="#C94D20"
-          stroke="#3A1D13"
-          strokeWidth="1.7"
-        />
-        <rect
-          x="44"
-          y="4"
-          width="32"
-          height="6.5"
-          rx="1.5"
-          transform="rotate(12 60 7)"
-          fill="#E6B45D"
-          stroke="#3A1D13"
-          strokeWidth="1.7"
-        />
-      </g>
-
-      {/* RIGHT: Open Messy Sketchbook + Loose Papers + Crumpled Paper Ball */}
-      <g id="messy-right-desk" transform="translate(874, 326)">
-        {/* Open notebook slightly angled */}
+      {/* RIGHT: 3 Flat Loose Sheets of Paper Resting on Desk Surface (y=368) */}
+      <g id="loose-paper-sheets" transform="translate(882, 352)">
         <polygon
-          points="0,30 68,20 96,34 28,44"
-          fill="#F8E4C5"
-          stroke="#3A1D13"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        <polygon
-          points="68,20 134,26 158,38 96,34"
-          fill="#FBF0DC"
-          stroke="#3A1D13"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        {/* Notebook spine & scribbles */}
-        <line x1="68" y1="20" x2="96" y2="34" stroke="#71351F" strokeWidth="2.2" />
-        <path
-          d="M24 31 L56 26 M32 36 L62 31 M86 27 L122 30 M96 32 L130 35"
-          stroke="#C94D20"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity="0.7"
-        />
-
-        {/* Stack of messy loose papers on far right */}
-        <polygon
-          points="148,26 218,18 232,34 162,42"
+          points="2,11 78,7 84,16 6,17"
           fill="#F4C49B"
           stroke="#3A1D13"
-          strokeWidth="2"
-        />
-        <polygon
-          points="154,20 222,24 214,38 146,34"
-          fill="#FBF0DC"
-          stroke="#3A1D13"
-          strokeWidth="2"
-        />
-        <line x1="164" y1="26" x2="206" y2="29" stroke="#71351F" strokeWidth="1.5" opacity="0.6" />
-
-        {/* Crumpled paper ball */}
-        <path
-          d="M206 18 C202 10, 210 2, 218 4 C226 0, 234 8, 232 16 C236 22, 226 28, 218 25 C210 28, 202 22, 206 18 Z"
-          fill="#F8E4C5"
-          stroke="#3A1D13"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinejoin="round"
         />
-        <path
-          d="M212 10 L220 15 L226 9 M215 20 L222 16"
-          stroke="#71351F"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          opacity="0.65"
+        <polygon
+          points="0,8 76,5 80,15 3,16"
+          fill="#F8E4C5"
+          stroke="#3A1D13"
+          strokeWidth="1.9"
+          strokeLinejoin="round"
         />
+        <polygon
+          points="5,4 80,6 76,16 2,15"
+          fill="#FBF0DC"
+          stroke="#3A1D13"
+          strokeWidth="1.9"
+          strokeLinejoin="round"
+        />
+        <line x1="15" y1="9" x2="62" y2="10" stroke="#71351F" strokeWidth="1.3" opacity="0.55" />
+        <line x1="14" y1="12" x2="50" y2="13" stroke="#C94D20" strokeWidth="1.2" opacity="0.6" />
       </g>
 
       {/* Sticky note hanging off front edge of desk */}
