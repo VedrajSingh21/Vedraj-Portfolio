@@ -17,10 +17,10 @@ export const DeveloperIllustration: React.FC = () => {
         opacity="0.7"
       />
 
-      {/* Torso & shoulders with gentle breathing */}
+      {/* Torso & shoulders leaning slightly into work with gentle breathing */}
       <motion.g
-        animate={{ y: [0, -1.8, 0] }}
-        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ y: [0, -1.6, 0] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
       >
         {/* Character Shoulders & Dark Chocolate Hoodie */}
         <path
@@ -50,42 +50,55 @@ export const DeveloperIllustration: React.FC = () => {
           opacity="0.82"
         />
 
-        {/* Left arm resting on desk, supporting cheek */}
-        <path
-          d="M518 320 C492 340, 496 364, 526 368 L560 368 L564 335"
-          fill="#3A1D13"
-          stroke="#241009"
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M542 362 C540 322, 546 286, 566 250 L585 256 C572 292, 568 326, 574 362 Z"
-          fill="#4B271B"
-          stroke="#241009"
-          strokeWidth="2.8"
-        />
-
-        {/* Right arm & hand actively typing on the laptop keyboard */}
+        {/* Left arm & hand actively typing on left side of keyboard */}
         <motion.g
           animate={{
-            y: [0, -3.5, 0, -2.5, 0.5, -3, 0],
-            rotate: [0, -1.6, 0.6, -1.2, 0.4, -1.4, 0],
+            y: [0, -4, 0.5, -3, 0, -4.2, 0],
+            rotate: [0, 1.8, -0.5, 1.4, 0, 1.6, 0],
           }}
           transition={{
-            duration: 1.6,
+            duration: 1.35,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          style={{ transformOrigin: "524px 324px" }}
+        >
+          <path
+            d="M524 318 C500 338, 506 364, 538 368 L584 366"
+            fill="#3A1D13"
+            stroke="#241009"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <path
+            d="M580 356 C592 352, 602 358, 604 366 L574 368 Z"
+            fill="#E8B48A"
+            stroke="#3A1D13"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+        </motion.g>
+
+        {/* Right arm & hand actively typing on right side of keyboard (offset phase) */}
+        <motion.g
+          animate={{
+            y: [-3, 0.5, -4, 0, -3.2, 0.5, -3],
+            rotate: [-1.4, 0.5, -1.8, 0, -1.2, 0.4, -1.4],
+          }}
+          transition={{
+            duration: 1.45,
             repeat: Infinity,
             ease: "easeInOut",
           }}
           style={{ transformOrigin: "756px 324px" }}
         >
           <path
-            d="M756 318 C780 338, 774 364, 742 368 L698 366"
+            d="M756 318 C780 338, 774 364, 742 368 L696 366"
             fill="#3A1D13"
             stroke="#241009"
             strokeWidth="3"
             strokeLinecap="round"
           />
-          {/* Typing hand */}
           <path
             d="M700 356 C688 352, 678 358, 676 366 L706 368 Z"
             fill="#E8B48A"
@@ -108,14 +121,14 @@ export const DeveloperIllustration: React.FC = () => {
           opacity="0.6"
         />
 
-        {/* Head group with subtle focused nod/lean as he reads & types */}
+        {/* Head group with focused forward lean & micro-nods while coding */}
         <motion.g
           animate={{
-            rotate: [0, 0.9, -0.4, 0.7, 0],
-            y: [0, 1.2, 0.3, 1, 0],
+            rotate: [0, 1.1, -0.5, 0.8, 0],
+            y: [0, 1.5, 0.4, 1.2, 0],
           }}
           transition={{
-            duration: 4.8,
+            duration: 4.2,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -167,16 +180,16 @@ export const DeveloperIllustration: React.FC = () => {
             strokeLinecap="round"
           />
 
-          {/* Eyes scanning the laptop screen + natural blink */}
+          {/* Eyes scanning code on laptop screen + natural blink */}
           <motion.g
             animate={{
-              x: [-1.2, 1.4, -0.5, 1.2, -1.2],
+              x: [-1.5, 1.8, -0.6, 1.4, -1.5],
               scaleY: [1, 1, 1, 0.12, 1],
             }}
             transition={{
-              x: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
+              x: { duration: 2.9, repeat: Infinity, ease: "easeInOut" },
               scaleY: {
-                duration: 4.8,
+                duration: 4.5,
                 times: [0, 0.9, 0.94, 0.97, 1],
                 repeat: Infinity,
                 ease: "easeInOut",
@@ -184,13 +197,13 @@ export const DeveloperIllustration: React.FC = () => {
             }}
             style={{ transformOrigin: "640px 177px" }}
           >
-            <circle cx="617" cy="177" r="4.2" fill="#3A1D13" />
-            <circle cx="663" cy="177" r="4.2" fill="#3A1D13" />
-            <circle cx="618.5" cy="175.5" r="1.4" fill="#F8E4C5" />
-            <circle cx="664.5" cy="175.5" r="1.4" fill="#F8E4C5" />
+            <circle cx="617" cy="179" r="4.2" fill="#3A1D13" />
+            <circle cx="663" cy="179" r="4.2" fill="#3A1D13" />
+            <circle cx="618.5" cy="177.5" r="1.4" fill="#F8E4C5" />
+            <circle cx="664.5" cy="177.5" r="1.4" fill="#F8E4C5" />
           </motion.g>
 
-          {/* Round Glasses + subtle screen reflection */}
+          {/* Round Glasses + active screen reflection */}
           <circle
             cx="617"
             cy="178"
@@ -218,8 +231,8 @@ export const DeveloperIllustration: React.FC = () => {
           <path d="M585 175 L600.5 177" stroke="#3A1D13" strokeWidth="2.4" />
           <path d="M679.5 177 L695 175" stroke="#3A1D13" strokeWidth="2.4" />
           <motion.g
-            animate={{ opacity: [0.45, 0.9, 0.55, 0.85, 0.45] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ opacity: [0.4, 0.95, 0.5, 0.9, 0.4] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           >
             <path
               d="M607 170 L613 166"
@@ -235,7 +248,7 @@ export const DeveloperIllustration: React.FC = () => {
             />
           </motion.g>
 
-          {/* Nose & thoughtful slight smile */}
+          {/* Nose & focused slight smile */}
           <path
             d="M639 182 Q635 193 642 195"
             stroke="#71351F"
@@ -249,20 +262,6 @@ export const DeveloperIllustration: React.FC = () => {
             strokeWidth="2.3"
             strokeLinecap="round"
             fill="none"
-          />
-
-          {/* Hand supporting cheek */}
-          <path
-            d="M565 248 C563 230, 574 214, 586 212 C595 210, 600 220, 598 232 C596 244, 590 255, 578 258 Z"
-            fill="#E8B48A"
-            stroke="#3A1D13"
-            strokeWidth="2.6"
-          />
-          <path
-            d="M578 220 C582 225, 582 232, 579 238"
-            stroke="#B9764E"
-            strokeWidth="1.6"
-            strokeLinecap="round"
           />
 
           {/* Dark, messy, fluffy hair */}

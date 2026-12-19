@@ -1,9 +1,10 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroSection } from "./components/HeroSection";
+import { IntroSequence } from "./components/IntroSequence";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +31,12 @@ const Footer = lazy(() =>
 );
 
 export const App: React.FC = () => {
+  const [introDone, setIntroDone] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("home");
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
 
   // Lenis smooth scroll synced with GSAP ScrollTrigger, respecting prefers-reduced-motion
   useEffect(() => {
@@ -85,6 +91,7 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-cream text-chocolate">
+        {!introDone && <IntroSequence onComplete={handleIntroComplete} />}
         <main>
           <HeroSection activeSection={activeSection} />
           <Suspense

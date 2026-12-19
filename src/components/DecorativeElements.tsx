@@ -116,37 +116,6 @@ export const DecorativeElements: React.FC = () => {
           </span>
         </div>
       </motion.div>
-
-      {/* RIGHT: Handwritten Annotation */}
-      <motion.div
-        initial={{ opacity: 0, x: 14 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute top-[clamp(355px,46.5vh,500px)] right-[clamp(24px,5.4vw,108px)] flex -rotate-2.5 flex-col items-end"
-      >
-        <span className="font-hand text-[clamp(1.35rem,1.55vw,1.8rem)] font-bold tracking-[0.01em] text-burnt-orange">
-          Ideas → Code → Impact
-        </span>
-        <svg className="-mt-0.5 w-[clamp(120px,9.5vw,165px)]" viewBox="0 0 180 42" fill="none">
-          <path
-            d="M12 10 C48 26, 98 28, 152 14"
-            stroke="#C94D20"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M144 9 L155 13 L147 22"
-            stroke="#C94D20"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M168 6 L170 12 L176 14 L170 16 L168 22 L166 16 L160 14 L166 12 Z"
-            fill="#E99A37"
-          />
-        </svg>
-      </motion.div>
     </div>
   );
 };
