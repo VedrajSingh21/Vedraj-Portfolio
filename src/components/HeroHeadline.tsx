@@ -1,0 +1,140 @@
+import React from "react";
+import { motion } from "motion/react";
+
+const headlineLines = [
+  { text: "I tend to turn", accent: false },
+  { text: "rabbit holes into", accent: false },
+  { text: "repositories.", accent: true },
+];
+
+export const HeroHeadline: React.FC = () => {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <div className="relative inline-block">
+        {/* Tiny hand-drawn accent strokes around the typography */}
+        <motion.svg
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.45 }}
+          className="pointer-events-none absolute -top-3 -left-14 hidden h-14 w-14 sm:block"
+          viewBox="0 0 70 70"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M48 16 C30 18, 18 32, 16 50"
+            stroke="#C94D20"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeDasharray="3 5"
+          />
+          <path
+            d="M12 24 L20 20 M10 34 L19 32"
+            stroke="#71351F"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </motion.svg>
+
+        <motion.svg
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.55 }}
+          className="pointer-events-none absolute bottom-1 -right-15 hidden h-14 w-14 sm:block"
+          viewBox="0 0 70 70"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 14 L22 25 M30 18 L25 27 M34 30 L24 31"
+            stroke="#E99A37"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M44 46 C48 34, 54 28, 60 26"
+            stroke="#B95B35"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </motion.svg>
+
+        <h1
+          className="font-serif text-[clamp(2.35rem,4.35vw,4.65rem)] leading-[1.03] font-extrabold tracking-[-0.028em] text-chocolate"
+          style={{ fontVariationSettings: '"opsz" 96' }}
+        >
+          {headlineLines.map((line, index) => (
+            <span key={line.text} className="block overflow-hidden pb-1">
+              <motion.span
+                initial={{ y: "105%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.72,
+                  delay: 0.1 + index * 0.11,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={[
+                  "relative inline-block",
+                  line.accent ? "px-1.5 font-bold italic text-burnt-orange" : "",
+                ].join(" ")}
+              >
+                {line.accent && (
+                  <>
+                    {/* Animated warm golden highlighter sweep behind "repositories." */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{
+                        duration: 0.75,
+                        delay: 0.65,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="pointer-events-none absolute inset-x-0 bottom-1 -z-10 h-[42%] origin-left -rotate-[0.8deg] rounded-sm bg-golden/55"
+                    />
+                    {/* Animated hand-drawn underline stroke */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 320 18"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute -bottom-1 left-0 h-3 w-full"
+                      fill="none"
+                    >
+                      <motion.path
+                        d="M4 11 C86 15, 210 5, 316 10"
+                        stroke="#C94D20"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 0.8 }}
+                        transition={{
+                          duration: 0.65,
+                          delay: 0.85,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      />
+                    </svg>
+                  </>
+                )}
+                {line.text}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+      </div>
+
+      <motion.p
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-4 max-w-[650px] text-[clamp(0.92rem,1.04vw,1.08rem)] leading-[1.62] font-normal text-[#5E2D1B] lg:mt-5"
+      >
+        I rarely leave a question unexplored or an idea untested. I’m drawn to
+        figuring things out, experimenting with different approaches, and
+        discovering what I can create along the way. It’s this cycle of
+        curiosity, exploration, and creation that keeps turning my rabbit holes
+        into something tangible — often, another repository.
+      </motion.p>
+    </div>
+  );
+};

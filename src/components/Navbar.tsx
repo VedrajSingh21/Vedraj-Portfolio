@@ -1,0 +1,107 @@
+import React from "react";
+import { motion } from "motion/react";
+import { Github } from "lucide-react";
+import { NAV_ITEMS } from "../data/portfolioData";
+
+interface NavbarProps {
+  activeSection: string;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
+  return (
+    <motion.header
+      role="banner"
+      initial={{ opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="relative z-20 mx-auto flex w-full max-w-[1760px] items-center justify-between px-6 pt-5 md:px-12 lg:px-16 lg:pt-7"
+    >
+      {/* Left: Custom V Lettermark + Divider + Name */}
+      <a
+        href="#home"
+        aria-label="Vedraj Singh Home"
+        className="group inline-flex items-center gap-3.5 text-chocolate no-underline"
+      >
+        <motion.span
+          whileHover={{ rotate: -5, scale: 1.05 }}
+          transition={{ type: "spring", stiffness: 360, damping: 20 }}
+          className="inline-flex h-8.5 w-8.5 items-center justify-center"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 36 36" fill="none" className="h-full w-full">
+            <rect
+              x="1.5"
+              y="1.5"
+              width="33"
+              height="33"
+              rx="9"
+              fill="#F8E4C5"
+              stroke="#3A1D13"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M10.5 10.5L17.6 25.5H18.4L25.5 10.5"
+              stroke="#C94D20"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="25.5" cy="10.5" r="1.5" fill="#E99A37" />
+          </svg>
+        </motion.span>
+
+        <span
+          className="h-5 w-[1.5px] rounded-full bg-chocolate/28"
+          aria-hidden="true"
+        />
+
+        <span className="text-[0.98rem] font-bold tracking-[-0.015em] text-chocolate">
+          Vedraj Singh
+        </span>
+      </a>
+
+      {/* Right: Navigation Links + GitHub */}
+      <nav
+        aria-label="Primary Navigation"
+        className="flex items-center gap-1.5 sm:gap-2.5"
+      >
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <a
+              key={item.id}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={[
+                "rounded-full px-4 py-2 text-[0.9rem] transition-colors duration-200",
+                isActive
+                  ? "bg-burnt-orange font-semibold text-cream shadow-[0_4px_12px_rgba(201,77,32,0.22)]"
+                  : "hidden font-medium text-rust hover:bg-peach/45 hover:text-chocolate md:inline-block",
+              ].join(" ")}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+
+        <span
+          className="mx-1 hidden h-4.5 w-[1px] bg-chocolate/22 md:inline-block"
+          aria-hidden="true"
+        />
+
+        <motion.a
+          href="https://github.com/vedrajsingh"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Profile"
+          title="GitHub"
+          whileHover={{ y: -1.5, scale: 1.04 }}
+          whileTap={{ scale: 0.94 }}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach"
+        >
+          <Github className="h-4.5 w-4.5" strokeWidth={1.9} />
+        </motion.a>
+      </nav>
+    </motion.header>
+  );
+};

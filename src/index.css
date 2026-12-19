@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F8E4C5;
+  --color-peach: #F4C49B;
+  --color-burnt-orange: #C94D20;
+  --color-terracotta: #B95B35;
+  --color-chocolate: #3A1D13;
+  --color-amber: #E99A37;
+  --color-rust: #71351F;
+  --color-golden: #E6B45D;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  --bg-base: #F8E4C5;
+  --bg-vignette: #F2D3A7;
+  --ink-primary: #3A1D13;
+  --ink-secondary: #5E2D1B;
+  --paper-shadow: rgba(58, 29, 19, 0.14);
+}
+
+html[data-theme="lamplight"] {
+  --bg-base: #EED0A7;
+  --bg-vignette: #DDB17E;
+  --ink-primary: #2F150C;
+  --ink-secondary: #542717;
+  --paper-shadow: rgba(47, 21, 12, 0.22);
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.hero-backdrop {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 42%,
+    var(--bg-base) 0%,
+    var(--bg-vignette) 100%
+  );
+}
+
+.sunlight-beam {
+  background: linear-gradient(
+    122deg,
+    rgba(255, 244, 222, 0.56) 0%,
+    rgba(233, 154, 55, 0.15) 38%,
+    rgba(248, 228, 197, 0) 72%
+  );
+  transform: rotate(-8deg);
+  filter: blur(18px);
+}
+
+.ambient-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(233, 154, 55, 0.18) 0%,
+    rgba(244, 196, 155, 0) 70%
+  );
+}
+
+/* Gentle steam rise */
+@keyframes steamRise {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-4px);
+    opacity: 0.22;
+  }
+}
+
+.steam-line {
+  animation: steamRise 4.2s ease-in-out infinite alternate;
+}
+
+/* Soft desk lamp ambient pulse */
+@keyframes lampPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.lamp-beam-ambient {
+  animation: lampPulse 5.5s ease-in-out infinite;
+}
+
+html[data-theme="lamplight"] .lamp-beam-ambient {
+  opacity: 1 !important;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .steam-line,
+  .lamp-beam-ambient {
+    animation: none !important;
+  }
+}
