@@ -4,86 +4,295 @@ export interface NavItem {
   id: string;
 }
 
+export type ProjectCategory = "All" | "Applied AI" | "Full-Stack" | "Data & Tools";
+
 export interface ProjectItem {
+  id: string;
   title: string;
   subtitle: string;
   description: string;
+  category: Exclude<ProjectCategory, "All">;
+  language: string;
   tags: string[];
   repoUrl: string;
+  liveUrl?: string;
   year: string;
-  highlight?: string;
+  metric: string;
+  isCurrent?: boolean;
+  accentColor: string;
 }
 
-export interface ExperienceItem {
-  role: string;
+export interface JourneyMilestone {
+  id: string;
+  kind: "Building" | "Leadership" | "Hackathon" | "Education";
+  title: string;
   organization: string;
   period: string;
   summary: string;
   highlights: string[];
 }
 
+export interface CertificateItem {
+  title: string;
+  issuer: string;
+  date: string;
+  fileUrl: string;
+}
+
+export const CERTIFICATES_DRIVE_URL =
+  "https://drive.google.com/drive/folders/1ysjHmprYjXL131E26W5n1zLgYWDnQD77?usp=drive_link";
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home", id: "home" },
   { label: "About", href: "#about", id: "about" },
   { label: "Projects", href: "#projects", id: "projects" },
-  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Journey", href: "#experience", id: "experience" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    title: "ContextGraph RAG",
-    subtitle: "Hybrid Retrieval & Citation Engine",
+    id: "workee",
+    title: "Workee",
+    subtitle: "AI-Powered Repository Intelligence & Task Generation",
     description:
-      "An applied AI retrieval pipeline combining dense vector embeddings with lightweight knowledge-graph traversal for verifiable, source-grounded answers.",
-    tags: ["Python", "PyTorch", "FastAPI", "Vector Search"],
-    repoUrl: "https://github.com/VedrajSingh21",
+      "Developing an intelligent repository analysis system using Python AST-based code analysis to map architecture, generate implementation-ready task specifications, and run automated validation workflows.",
+    category: "Applied AI",
+    language: "Python",
+    tags: ["Python", "AST Analysis", "Repository Analysis", "Automated Testing"],
+    repoUrl: "https://github.com/VedrajSingh21/workee",
     year: "2026",
-    highlight: "Applied AI",
+    metric: "Currently Working",
+    isCurrent: true,
+    accentColor: "#C94D20",
   },
   {
-    title: "TraceBench",
-    subtitle: "LLM Agent Evaluation Harness",
+    id: "root-shala",
+    title: "RootShala",
+    subtitle: "AI-Powered Educational ERP",
     description:
-      "Deterministic regression suite and latency profiler for multi-step tool-calling agents, tracking prompt drift and structured output fidelity.",
-    tags: ["TypeScript", "React", "Evals", "Observability"],
-    repoUrl: "https://github.com/VedrajSingh21",
+      "Developed an AI-powered school management platform integrating Google Gemini API to automate administrative workflows, generate conflict-free timetables, and process documents using OCR.",
+    category: "Full-Stack",
+    language: "TypeScript",
+    tags: ["React 19", "TypeScript", "Firebase", "Google Gemini API", "OCR"],
+    repoUrl: "https://github.com/VedrajSingh21/RootShala",
+    liveUrl: "https://root-shala.vercel.app/",
     year: "2026",
-    highlight: "Tooling",
+    metric: "Live Web App",
+    accentColor: "#B95B35",
   },
   {
-    title: "SketchToSchema",
-    subtitle: "Multimodal Diagram-to-SQL Compiler",
+    id: "yojana-saathi",
+    title: "Yojana Saathi",
+    subtitle: "Civic Scheme Discovery & Guidance Companion",
     description:
-      "Translates hand-drawn entity-relationship sketches into validated PostgreSQL migrations and typed TypeScript models.",
-    tags: ["Vision Models", "TypeScript", "PostgreSQL"],
-    repoUrl: "https://github.com/VedrajSingh21",
-    year: "2025",
-    highlight: "Experiment",
+      "A citizen-focused web application simplifying discovery and eligibility understanding for government schemes with clear, guided navigation.",
+    category: "Full-Stack",
+    language: "JavaScript",
+    tags: ["JavaScript", "React", "Civic Tech", "Vercel"],
+    repoUrl: "https://github.com/VedrajSingh21/Yojana-Saathi",
+    liveUrl: "https://yojana-saathi-neon.vercel.app",
+    year: "2026",
+    metric: "Live Web App",
+    accentColor: "#E99A37",
+  },
+  {
+    id: "devdata-01",
+    title: "DevData-01",
+    subtitle: "Synthetic B2B SaaS Relational Dataset",
+    description:
+      "Built and published a realistic B2B SaaS analytics dataset containing 19,800 records across six interrelated relational tables—modeling $224,892 in transactions with zero orphan foreign keys.",
+    category: "Data & Tools",
+    language: "Python",
+    tags: ["Python", "SQL", "Data Modeling", "Kaggle"],
+    repoUrl:
+      "https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset",
+    year: "2026",
+    metric: "19,800 Records",
+    accentColor: "#71351F",
+  },
+  {
+    id: "ems",
+    title: "EMS",
+    subtitle: "Employee Management System",
+    description:
+      "Role-based Employee Management System built with React, Vite, Tailwind CSS, and Supabase for managing employees, task assignments, and status workflows.",
+    category: "Full-Stack",
+    language: "JavaScript",
+    tags: ["React", "Supabase", "Tailwind CSS", "RBAC"],
+    repoUrl: "https://github.com/VedrajSingh21/Employee-management-system",
+    liveUrl: "https://employee-management-system-theta-blue.vercel.app/",
+    year: "2026",
+    metric: "Live on Vercel",
+    accentColor: "#C94D20",
+  },
+  {
+    id: "outfyt",
+    title: "OUTFYT",
+    subtitle: "Conversational AI Stylist & Live Mirror",
+    description:
+      "A conversational AI stylist powered by Gemini with Live Mirror real-time outfit feedback, combining multimodal vision understanding with a responsive styling interface.",
+    category: "Applied AI",
+    language: "TypeScript",
+    tags: ["TypeScript", "Gemini AI", "Multimodal", "Live Mirror"],
+    repoUrl: "https://github.com/VedrajSingh21/OUTFYT",
+    year: "2026",
+    metric: "Gemini Multimodal",
+    accentColor: "#E6B45D",
+  },
+  {
+    id: "orbital-journeys",
+    title: "Orbital Journeys",
+    subtitle: "Interactive Space & Trajectory Experience",
+    description:
+      "A TypeScript-powered interactive web experience exploring orbital journeys with rich visual storytelling and responsive motion.",
+    category: "Full-Stack",
+    language: "TypeScript",
+    tags: ["TypeScript", "Interactive UI", "Motion", "Vercel"],
+    repoUrl: "https://github.com/VedrajSingh21/orbital-journeys",
+    liveUrl: "https://workspace-lac-three-76.vercel.app",
+    year: "2026",
+    metric: "Live Web App",
+    accentColor: "#B95B35",
+  },
+  {
+    id: "apple-clone",
+    title: "Apple Clone",
+    subtitle: "Precision Product Showcase & Motion Craft",
+    description:
+      "A high-craft interactive product showcase recreating Apple-grade visual hierarchy, smooth transitions, and responsive layout precision.",
+    category: "Full-Stack",
+    language: "JavaScript",
+    tags: ["JavaScript", "UI Craft", "Responsive", "Vercel"],
+    repoUrl: "https://github.com/VedrajSingh21/Apple-clone",
+    liveUrl: "https://apple-clone-five-omega.vercel.app",
+    year: "2026",
+    metric: "Live Web App",
+    accentColor: "#71351F",
   },
 ];
 
-export const EXPERIENCES: ExperienceItem[] = [
+export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
-    role: "Applied AI Engineer (Research & Systems)",
-    organization: "Independent Lab & Open Source",
-    period: "2025 — Present",
+    id: "ai-event-lead",
+    kind: "Leadership",
+    title: "Event Lead & Founder — Build The AI For YOU 2026",
+    organization: "Independent Student-Led Open Innovation Challenge",
+    period: "Sep 2026 — Present",
     summary:
-      "Designing agentic workflows, evaluation harnesses, and retrieval architectures that bridge experimental ML research with reliable production software.",
+      "Conceptualized and led a student-driven AI hackathon—managing event planning, team coordination, participant engagement, industry partnerships, and execution.",
     highlights: [
-      "Built end-to-end RAG & tool-use pipelines with strict latency and accuracy budgets.",
-      "Authored open-source evaluation utilities for structured LLM outputs.",
+      "Created a platform for students to identify real-world problems and build AI-powered solutions.",
+      "Coordinated cross-functional student teams and external industry mentors.",
     ],
   },
   {
-    role: "Software Developer",
-    organization: "Full-Stack & Product Engineering",
-    period: "2024 — 2025",
+    id: "hackathons-2026",
+    kind: "Hackathon",
+    title: "Hackathon Wins & Applied AI Milestones",
+    organization: "Jaipur · National & Campus Hackathons",
+    period: "Apr 2026 — Jul 2026",
     summary:
-      "Shipped interactive web applications, APIs, and developer tools with a focus on clean architecture, type safety, and thoughtful user experience.",
+      "Tested ideas under tight deadlines—shipping UI and AI systems across multiple hackathons while building foundational depth in RAG pipelines and GenAI.",
     highlights: [
-      "Architected React + TypeScript frontends backed by Python and Node.js services.",
-      "Improved query throughput and frontend rendering performance across core workflows.",
+      "1st Prize — HackMatrix Hackathon at CompuCom Institute of Technology and Management (Apr 2026).",
+      "2nd Prize — The Next Big UI Hackathon by TechVerse Solutions (2026).",
+      "Completed Build in AI for India (7-Day Hackathon, Jul 2026) and Literary Club volunteering.",
+    ],
+  },
+  {
+    id: "bca-degree",
+    kind: "Education",
+    title: "Bachelor of Computer Applications (BCA) · 8.92 CGPA",
+    organization: "CompuCom Institute of Technology and Management · Sitapura, Jaipur",
+    period: "Jun 2025 — Present",
+    summary:
+      "Building strong computer science fundamentals in C, DSA, relational databases, software engineering, and modern full-stack & AI application development.",
+    highlights: [
+      "Maintaining an 8.92 CGPA while shipping independent full-stack and AI projects.",
+      "Active in technical and literary campus communities.",
+    ],
+  },
+  {
+    id: "schooling",
+    kind: "Education",
+    title: "Senior Secondary (XII) & Secondary (X) Foundations",
+    organization: "Ajmer (2024–2025) · Kuchaman City, Rajasthan (2022–2023)",
+    period: "Jul 2022 — 2025",
+    summary:
+      "Completed schooling across Kuchaman City and Ajmer, sparking an early curiosity for technology, problem-solving, and software.",
+    highlights: [
+      "Senior Secondary Education (Class XII), Ajmer · Jul 2024 – 2025.",
+      "Secondary Education (Class X), Kuchaman City · Jul 2022 – 2023.",
+    ],
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    title: "Designing Scalable RAG Pipelines",
+    issuer: "Scaler",
+    date: "Jun 2026",
+    fileUrl: "/certificates/rag-pipelines.png",
+  },
+  {
+    title: "Generative AI for Developers",
+    issuer: "Physics Wallah (PW)",
+    date: "Jun 2026",
+    fileUrl: "/certificates/pw-genai.png",
+  },
+  {
+    title: "HackMatrix Hackathon — 1st Prize",
+    issuer: "CompuCom Institute, Jaipur",
+    date: "Apr 2026",
+    fileUrl: "/certificates/hackmatrix.png",
+  },
+  {
+    title: "The Next Big UI Hackathon — 2nd Prize",
+    issuer: "TechVerse Solutions",
+    date: "2026",
+    fileUrl: "/certificates/next-big-ui.png",
+  },
+  {
+    title: "Build in AI for India (7-Day Hackathon)",
+    issuer: "Build in AI for India",
+    date: "Jul 2026",
+    fileUrl: "/certificates/build-in-ai.png",
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    label: "Frontend & Full-Stack",
+    items: [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Tailwind CSS",
+      "Vite",
+      "Supabase",
+      "Firebase",
+      "HTML5 / CSS3",
+    ],
+  },
+  {
+    label: "AI, Data & Core CS",
+    items: [
+      "Python",
+      "Google Gemini API",
+      "LLM API Integration",
+      "Prompt Engineering",
+      "AST & Repo Analysis",
+      "OCR",
+      "SQL & Relational DBs",
+      "C & DSA",
+      "Automated Testing",
     ],
   },
 ];

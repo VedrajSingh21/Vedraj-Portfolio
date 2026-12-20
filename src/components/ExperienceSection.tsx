@@ -1,75 +1,416 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
-import { EXPERIENCES } from "../data/portfolioData";
+import { Award, ExternalLink, GraduationCap, Sparkles, Trophy, Users } from "lucide-react";
+import {
+  CERTIFICATES,
+  CERTIFICATES_DRIVE_URL,
+  JOURNEY_MILESTONES,
+  SKILL_GROUPS,
+  type JourneyMilestone,
+} from "../data/portfolioData";
+
+const MARQUEE_TEXT =
+  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ CAFFEINE → CODE → DEPLOY ✦ APPLIED AI & FULL-STACK BUILDER ";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const CERT_THEMES = [
+  {
+    bg: "linear-gradient(155deg, #C94D20 0%, #9E3814 100%)",
+    text: "#F8E4C5",
+    seal: "#E6B45D",
+    rotate: -12,
+    y: 28,
+  },
+  {
+    bg: "linear-gradient(155deg, #71351F 0%, #4E2212 100%)",
+    text: "#F8E4C5",
+    seal: "#E99A37",
+    rotate: -5,
+    y: 6,
+  },
+  {
+    bg: "linear-gradient(155deg, #FBF0DC 0%, #F4C49B 100%)",
+    text: "#3A1D13",
+    seal: "#C94D20",
+    rotate: 2,
+    y: 0,
+  },
+  {
+    bg: "linear-gradient(155deg, #B95B35 0%, #8E4123 100%)",
+    text: "#F8E4C5",
+    seal: "#E6B45D",
+    rotate: 8,
+    y: 14,
+  },
+  {
+    bg: "linear-gradient(155deg, #3A1D13 0%, #241009 100%)",
+    text: "#F8E4C5",
+    seal: "#E99A37",
+    rotate: 14,
+    y: 34,
+  },
+];
+
+const KindIcon: React.FC<{ kind: JourneyMilestone["kind"] }> = ({ kind }) => {
+  switch (kind) {
+    case "Leadership":
+      return <Users className="h-4 w-4 text-cream" />;
+    case "Hackathon":
+      return <Trophy className="h-4 w-4 text-cream" />;
+    case "Education":
+      return <GraduationCap className="h-4 w-4 text-cream" />;
+    default:
+      return <Sparkles className="h-4 w-4 text-cream" />;
+  }
+};
 
 export const ExperienceSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion || !progressLineRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        progressLineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          transformOrigin: "top center",
+          scrollTrigger: {
+            trigger: ".journey-timeline-wrap",
+            start: "top 75%",
+            end: "bottom 65%",
+            scrub: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="experience"
-      aria-labelledby="experience-heading"
-      className="relative border-t border-rust/15 bg-cream px-6 py-24 md:px-12 lg:px-16 lg:py-32"
+      aria-labelledby="journey-heading"
+      className="relative overflow-hidden border-t border-rust/15 bg-cream px-6 pt-24 pb-16 md:px-12 lg:px-16 lg:pt-32 lg:pb-20"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-[1360px]">
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
-          <span className="font-hand text-2xl font-bold text-burnt-orange">
-            Journey &amp; Practice
-          </span>
-          <h2
-            id="experience-heading"
-            className="mt-2 font-serif text-4xl font-extrabold tracking-tight text-chocolate sm:text-5xl"
-          >
-            Experience
-          </h2>
+          <div>
+            <span className="font-hand text-2xl font-bold text-burnt-orange">
+              Education, Leadership &amp; Hackathons
+            </span>
+            <h2
+              id="journey-heading"
+              className="mt-1.5 font-serif text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.08] font-extrabold tracking-[-0.025em] text-chocolate"
+              style={{ fontVariationSettings: '"opsz" 96' }}
+            >
+              My{" "}
+              <span className="font-bold italic text-burnt-orange">
+                Journey
+              </span>{" "}
+              so far.
+            </h2>
+          </div>
+
+          <p className="max-w-md text-sm leading-relaxed text-rust">
+            A fresher&apos;s path of learning in public—from BCA fundamentals
+            in Jaipur to winning hackathons, organizing AI challenges, and
+            building real software.
+          </p>
         </motion.div>
 
-        <div className="mt-12 space-y-8 border-l-2 border-terracotta/35 pl-6 sm:pl-8">
-          {EXPERIENCES.map((exp, idx) => (
-            <motion.article
-              key={exp.role}
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.55,
-                delay: idx * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative rounded-2xl border border-rust/20 bg-peach/30 p-7"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute top-8 -left-[33px] h-3.5 w-3.5 rounded-full border-2 border-cream bg-burnt-orange sm:-left-[41px]"
-              />
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-serif text-2xl font-bold text-chocolate">
-                  {exp.role}
-                </h3>
-                <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-rust">
-                  {exp.period}
+        {/* =========================================================
+            ANIMATED JOURNEY TIMELINE
+           ========================================================= */}
+        <div className="journey-timeline-wrap relative mt-14 pl-8 sm:pl-12">
+          <div
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-3.5 w-[2px] border-l-2 border-dashed border-terracotta/30 sm:left-5"
+          />
+          <div
+            ref={progressLineRef}
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-3.5 w-[3px] rounded-full bg-burnt-orange sm:left-5"
+          />
+
+          <div className="space-y-8">
+            {JOURNEY_MILESTONES.map((item, idx) => (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.55,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative rounded-3xl border border-rust/20 bg-peach/30 p-6 shadow-[0_8px_24px_rgba(58,29,19,0.05)] sm:p-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-7 -left-[33px] flex h-8 w-8 items-center justify-center rounded-full border-2 border-cream bg-burnt-orange shadow-sm sm:-left-[45px]"
+                >
+                  <KindIcon kind={item.kind} />
                 </span>
-              </div>
-              <p className="mt-1 text-sm font-semibold text-burnt-orange">
-                {exp.organization}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-rust">
-                {exp.summary}
-              </p>
-              <ul className="mt-4 space-y-1.5 text-sm text-chocolate">
-                {exp.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-burnt-orange" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.article>
-          ))}
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-burnt-orange/12 px-3 py-0.5 text-[11px] font-bold tracking-wider text-burnt-orange uppercase">
+                    {item.kind}
+                  </span>
+                  <span className="rounded-full border border-rust/20 bg-cream px-3 py-1 font-mono text-xs font-semibold text-rust">
+                    {item.period}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 font-serif text-2xl font-bold text-chocolate">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-terracotta">
+                  {item.organization}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#5E2D1B] sm:text-base">
+                  {item.summary}
+                </p>
+
+                <ul className="mt-4 space-y-1.5 text-sm text-chocolate">
+                  {item.highlights.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-burnt-orange" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </div>
         </div>
+
+        {/* =========================================================
+            FANNED-OUT CERTIFICATES COLLECTION (Inspired by Reference)
+           ========================================================= */}
+        <div className="mt-24 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="font-hand text-2xl font-bold text-burnt-orange">
+              Verified Credentials &amp; Wins
+            </span>
+            <h3 className="mt-1 font-serif text-3xl font-extrabold tracking-tight text-chocolate sm:text-5xl">
+              My Collection of{" "}
+              <span className="font-bold italic text-burnt-orange">
+                Certificates
+              </span>
+            </h3>
+          </motion.div>
+
+          {/* Fanned Certificate Cards (Clickable to open real certificate) */}
+          <div className="mt-14 flex flex-wrap items-center justify-center gap-6 px-2 pb-8 lg:flex-nowrap lg:gap-4">
+            {CERTIFICATES.map((cert, idx) => {
+              const theme = CERT_THEMES[idx % CERT_THEMES.length];
+              return (
+                <motion.a
+                  key={cert.title}
+                  href={cert.fileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${cert.title} certificate`}
+                  initial={{ opacity: 0, y: 36, rotate: theme.rotate }}
+                  whileInView={{ opacity: 1, y: theme.y, rotate: theme.rotate }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileHover={{
+                    y: -18,
+                    rotate: 0,
+                    scale: 1.06,
+                    zIndex: 30,
+                  }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)]"
+                  style={{ background: theme.bg }}
+                >
+                  {/* Decorative Swirl */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 220 200"
+                    className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+                    fill="none"
+                  >
+                    <path
+                      d="M-20,55 C60,15 115,125 230,75"
+                      stroke={theme.seal}
+                      strokeWidth="2.4"
+                    />
+                    <circle
+                      cx="185"
+                      cy="38"
+                      r="28"
+                      stroke={theme.seal}
+                      strokeWidth="1.6"
+                      strokeDasharray="4 4"
+                    />
+                  </svg>
+
+                  {/* Top Seal & Label */}
+                  <div className="relative z-10 flex flex-col items-center px-5 pt-6 text-center">
+                    <div
+                      className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chocolate/30 shadow-sm"
+                      style={{ backgroundColor: theme.seal }}
+                    >
+                      <Award className="h-5 w-5 text-chocolate" />
+                    </div>
+                    <p
+                      className="mt-3 font-serif text-lg leading-tight font-extrabold"
+                      style={{ color: theme.text }}
+                    >
+                      Certificate of Achievement
+                    </p>
+                    <p
+                      className="mt-3 text-[9px] font-bold tracking-widest uppercase opacity-75"
+                      style={{ color: theme.text }}
+                    >
+                      Proudly Presented To
+                    </p>
+                    <p
+                      className="mt-1 rounded-md border border-current/20 px-3 py-1 font-serif text-sm font-bold italic"
+                      style={{ color: theme.text }}
+                    >
+                      Vedraj Singh
+                    </p>
+                  </div>
+
+                  {/* Bottom Cream Footer Band */}
+                  <div className="relative z-10 border-t border-rust/20 bg-cream px-4 py-3.5 text-left">
+                    <p className="line-clamp-2 text-xs leading-snug font-extrabold text-chocolate">
+                      {cert.title}
+                    </p>
+                    <div className="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-rust">
+                      <span className="truncate pr-2">{cert.issuer}</span>
+                      <span className="shrink-0 font-mono text-burnt-orange">
+                        {cert.date}
+                      </span>
+                    </div>
+                  </div>
+                </motion.a>
+              );
+            })}
+          </div>
+
+          {/* Google Drive Full Folder Link */}
+          <div className="mt-4 flex justify-center">
+            <a
+              href={CERTIFICATES_DRIVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-rust/30 bg-[#FBF0DC] px-5 py-2 text-xs font-bold text-chocolate no-underline shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
+            >
+              <span>View All 17 Certificates on Google Drive</span>
+              <ExternalLink className="h-3.5 w-3.5 text-burnt-orange" />
+            </a>
+          </div>
+        </div>
+
+        {/* =========================================================
+            CURVED GOLDEN ARCH MARQUEE UNDER CERTIFICATES
+           ========================================================= */}
+        <div
+          aria-hidden="true"
+          className="relative -mx-6 mt-12 overflow-hidden md:-mx-12 lg:-mx-16"
+        >
+          <svg
+            viewBox="0 0 1440 190"
+            className="h-auto w-full overflow-visible"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <path
+                id="cert-curved-marquee"
+                d="M -120,165 Q 720,-45 1560,165"
+                fill="none"
+              />
+            </defs>
+            <path
+              d="M -80,155 Q 720,-45 1520,155"
+              stroke="#E6B45D"
+              strokeWidth="58"
+              fill="none"
+            />
+            <text
+              fill="#3A1D13"
+              fontFamily="Plus Jakarta Sans, sans-serif"
+              fontSize="21"
+              fontWeight="800"
+              letterSpacing="1.5"
+              dy="7"
+            >
+              <textPath href="#cert-curved-marquee" startOffset="0%">
+                {MARQUEE_TEXT + MARQUEE_TEXT}
+                <animate
+                  attributeName="startOffset"
+                  from="0%"
+                  to="-50%"
+                  dur="18s"
+                  repeatCount="indefinite"
+                />
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        {/* =========================================================
+            TECHNICAL TOOLKIT (From Resume)
+           ========================================================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="mt-14 rounded-3xl border border-rust/20 bg-[#FBF0DC] p-7 sm:p-9"
+        >
+          <h3 className="font-serif text-2xl font-bold text-chocolate">
+            Technical Toolkit
+          </h3>
+          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.label}>
+                <p className="text-xs font-bold tracking-wider text-burnt-orange uppercase">
+                  {group.label}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-rust/20 bg-cream px-3 py-1 text-xs font-semibold text-chocolate"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

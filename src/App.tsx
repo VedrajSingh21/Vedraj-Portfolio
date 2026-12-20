@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroSection } from "./components/HeroSection";
 import { IntroSequence } from "./components/IntroSequence";
+import { Navbar } from "./components/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,8 +93,9 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-cream text-chocolate">
         {!introDone && <IntroSequence onComplete={handleIntroComplete} />}
+        <Navbar activeSection={activeSection} />
         <main>
-          <HeroSection activeSection={activeSection} />
+          <HeroSection />
           <Suspense
             fallback={
               <div className="py-24 text-center text-sm text-rust">

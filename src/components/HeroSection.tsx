@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Navbar } from "./Navbar";
 import { HeroHeadline } from "./HeroHeadline";
 import { HeroActions } from "./HeroActions";
 import { BackgroundTypography } from "./BackgroundTypography";
@@ -14,11 +13,7 @@ import { WorkspaceElements } from "./WorkspaceElements";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface HeroSectionProps {
-  activeSection: string;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
+export const HeroSection: React.FC = () => {
   const [characterInForeground, setCharacterInForeground] =
     useState<boolean>(false);
 
@@ -203,11 +198,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ activeSection }) => {
         </svg>
       </div>
 
-      {/* NAVIGATION BAR */}
-      <Navbar activeSection={activeSection} />
-
-      {/* UPPER-MIDDLE EDITORIAL COPY */}
-      <div className="relative z-[15] mt-[clamp(8px,1.6vh,24px)] flex max-w-[820px] flex-col items-center px-6">
+      {/* UPPER-MIDDLE EDITORIAL COPY (padded for fixed sticky navbar) */}
+      <div className="relative z-[15] mt-[clamp(72px,9.5vh,104px)] flex max-w-[820px] flex-col items-center px-6">
         <HeroHeadline />
         <HeroActions />
       </div>

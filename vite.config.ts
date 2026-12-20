@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     watch: {
-      ignored: ["**/Vedraj Singh_resume.pdf"],
+      ignored: ["**/Vedraj Singh_resume.pdf", "**/Certificates-*/**"],
     },
   },
 });

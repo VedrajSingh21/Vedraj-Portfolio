@@ -1,45 +1,74 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Mail, Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 
 export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-rust/15 bg-[#F4D9B2]/65 px-6 py-24 md:px-12 lg:px-16 lg:py-28"
+      className="relative overflow-hidden bg-chocolate py-24 text-cream lg:py-32"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-3xl rounded-3xl border border-rust/25 bg-cream p-8 text-center shadow-[0_12px_36px_rgba(58,29,19,0.08)] sm:p-12"
-      >
-        <span className="font-hand text-2xl font-bold text-burnt-orange">
-          Say Hello
-        </span>
-        <h2
-          id="contact-heading"
-          className="mt-2 font-serif text-4xl font-extrabold tracking-tight text-chocolate sm:text-5xl"
+      {/* =========================================================
+          BOLD "LET'S WORK TOGETHER" EDITORIAL CTA
+         ========================================================= */}
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative inline-block"
         >
-          Let’s explore an idea{" "}
-          <span className="font-bold italic text-burnt-orange">together.</span>
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-rust">
-          Open to Applied AI Engineering roles, research collaborations, and
-          interesting technical rabbit holes.
+          <h2
+            id="contact-heading"
+            className="font-serif text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.95] font-black tracking-tight text-cream uppercase"
+          >
+            Let&apos;s Work
+            <br />
+            Together
+          </h2>
+
+          {/* Overlapping Warm Amber "Hire Me" Circle Badge */}
+          <motion.a
+            href="mailto:vedraj.singh.in@gmail.com"
+            whileHover={{ scale: 1.1, rotate: -6 }}
+            whileTap={{ scale: 0.95 }}
+            animate={{ y: [0, -5, 0] }}
+            transition={{
+              y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
+            }}
+            className="absolute top-1/2 left-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-chocolate bg-amber text-sm font-extrabold text-chocolate no-underline shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-28 sm:w-28 sm:text-base"
+          >
+            Hire Me
+          </motion.a>
+        </motion.div>
+
+        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-peach/85 sm:text-base">
+          Open to Applied AI &amp; Full-Stack internships, fresher developer
+          roles, and meaningful collaborative builds.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        {/* Contact Pills */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <motion.a
-            href="mailto:vedrajsingh@example.com"
+            href="mailto:vedraj.singh.in@gmail.com"
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-rust bg-burnt-orange px-6 py-3 text-sm font-semibold text-cream no-underline shadow-[0_6px_16px_rgba(201,77,32,0.22)] transition-colors hover:bg-[#b44219]"
+            className="inline-flex items-center gap-2 rounded-full border border-peach/35 bg-chocolate px-5 py-2.5 text-sm font-semibold text-cream no-underline transition-colors hover:border-amber hover:bg-rust"
           >
-            <Mail className="h-4 w-4" />
-            <span>Send an Email</span>
+            <Mail className="h-4 w-4 text-amber" />
+            <span>vedraj.singh.in@gmail.com</span>
+          </motion.a>
+
+          <motion.a
+            href="tel:+918690808341"
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 rounded-full border border-peach/35 bg-chocolate px-5 py-2.5 text-sm font-semibold text-cream no-underline transition-colors hover:border-amber hover:bg-rust"
+          >
+            <Phone className="h-4 w-4 text-amber" />
+            <span>+91 8690808341</span>
           </motion.a>
 
           <motion.a
@@ -48,9 +77,9 @@ export const ContactSection: React.FC = () => {
             rel="noopener noreferrer"
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-terracotta/65 bg-peach/70 px-6 py-3 text-sm font-semibold text-chocolate no-underline transition-colors hover:border-rust hover:bg-amber"
+            className="inline-flex items-center gap-2 rounded-full border border-peach/35 bg-chocolate px-5 py-2.5 text-sm font-semibold text-cream no-underline transition-colors hover:border-amber hover:bg-rust"
           >
-            <Github className="h-4 w-4" />
+            <Github className="h-4 w-4 text-amber" />
             <span>GitHub</span>
           </motion.a>
 
@@ -60,13 +89,13 @@ export const ContactSection: React.FC = () => {
             rel="noopener noreferrer"
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-terracotta/65 bg-peach/70 px-6 py-3 text-sm font-semibold text-chocolate no-underline transition-colors hover:border-rust hover:bg-amber"
+            className="inline-flex items-center gap-2 rounded-full border border-peach/35 bg-chocolate px-5 py-2.5 text-sm font-semibold text-cream no-underline transition-colors hover:border-amber hover:bg-rust"
           >
-            <Linkedin className="h-4 w-4" />
+            <Linkedin className="h-4 w-4 text-amber" />
             <span>LinkedIn</span>
           </motion.a>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
