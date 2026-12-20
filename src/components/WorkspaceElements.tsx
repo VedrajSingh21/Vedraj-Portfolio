@@ -138,7 +138,7 @@ export const WorkspaceElements: React.FC = () => {
           fontWeight="700"
           letterSpacing="0.3"
         >
-          Machine Learning
+          AI Foundations
         </text>
       </g>
 

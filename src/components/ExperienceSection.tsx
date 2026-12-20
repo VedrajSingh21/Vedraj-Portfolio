@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
@@ -7,12 +7,20 @@ import {
   CERTIFICATES,
   CERTIFICATES_DRIVE_URL,
   JOURNEY_MILESTONES,
+  type CertificateCategory,
   type JourneyMilestone,
 } from "../data/portfolioData";
 import { TechnicalToolkit } from "./TechnicalToolkit";
 
 const MARQUEE_TEXT =
-  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ CAFFEINE → CODE → DEPLOY ✦ APPLIED AI & SOFTWARE BUILDER ";
+  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ CAFFEINE → CODE → DEPLOY ✦ ASPIRING SOFTWARE & APPLIED AI DEVELOPER ";
+
+const CERT_CATEGORIES: CertificateCategory[] = [
+  "All",
+  "Hackathons & Wins",
+  "AI & Tech Workshops",
+  "Academic & Campus",
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,6 +79,12 @@ export const ExperienceSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
   const certTrackRef = useRef<HTMLDivElement>(null);
+  const [certCategory, setCertCategory] = useState<CertificateCategory>("All");
+
+  const filteredCertificates =
+    certCategory === "All"
+      ? CERTIFICATES
+      : CERTIFICATES.filter((c) => c.category === certCategory);
 
   const scrollCertificates = (direction: "left" | "right") => {
     if (!certTrackRef.current) return;
@@ -139,9 +153,9 @@ export const ExperienceSection: React.FC = () => {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-rust">
-            A fresher&apos;s path of learning in public—from BCA fundamentals
-            in Jaipur to winning hackathons, organizing AI challenges, and
-            building real software.
+            A BCA student&apos;s journey—from core CS fundamentals in Jaipur to
+            hackathon wins, leading an independent AI event, and building
+            software while following a structured AI learning roadmap.
           </p>
         </motion.div>
 
@@ -248,32 +262,58 @@ export const ExperienceSection: React.FC = () => {
             </h3>
           </motion.div>
 
-          {/* Horizontal Fanned Certificate Track + Prev/Next Controls */}
+          {/* Horizontal Fanned Certificate Track + Category Grouping & Prev/Next Controls */}
           <div className="relative mt-10">
-            <div className="mb-3 flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => scrollCertificates("left")}
-                aria-label="Scroll certificates left"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rust/30 bg-[#FBF0DC] text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCertificates("right")}
-                aria-label="Scroll certificates right"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rust/30 bg-[#FBF0DC] text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {CERT_CATEGORIES.map((category) => {
+                  const isActive = certCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => {
+                        setCertCategory(category);
+                        certTrackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+                      }}
+                      className={[
+                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors",
+                        isActive
+                          ? "border-burnt-orange bg-burnt-orange text-cream shadow-xs"
+                          : "border-rust/25 bg-[#FBF0DC] text-chocolate hover:border-burnt-orange hover:bg-peach/65",
+                      ].join(" ")}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollCertificates("left")}
+                  aria-label="Scroll certificates left"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rust/30 bg-[#FBF0DC] text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCertificates("right")}
+                  aria-label="Scroll certificates right"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rust/30 bg-[#FBF0DC] text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div
               ref={certTrackRef}
               className="flex items-center gap-6 overflow-x-auto px-6 pt-8 pb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {CERTIFICATES.map((cert, idx) => {
+              {filteredCertificates.map((cert, idx) => {
                 const theme = CERT_THEMES[idx % CERT_THEMES.length];
                 return (
                   <motion.a

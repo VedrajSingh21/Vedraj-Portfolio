@@ -247,24 +247,27 @@ export const AboutSection: React.FC = () => {
                 />
                 Vedraj Singh
               </span>
-              , a BCA student from Jaipur, India, with an interest in software
-              engineering and artificial intelligence.
+              , a BCA student from Jaipur, India, focused on building practical
+              software and recently following a structured learning roadmap
+              toward Applied AI Engineering.
             </p>
             <p>
-              I&apos;m naturally curious about how things work. I often find
-              myself exploring unfamiliar technologies, researching ideas,
-              experimenting with different approaches, and figuring out how to
-              make things work. That curiosity is what draws me towards building
-              software and exploring the possibilities of AI.
+              I learn best by building things from scratch—whether that means
+              shipping React and TypeScript web applications backed by Firebase
+              or Supabase, designing relational datasets, or experimenting with
+              hosted AI APIs like Google Gemini to automate everyday workflows.
             </p>
             <p>
-              I&apos;m still learning, improving my engineering skills, and
-              figuring out where I can create the most meaningful work. I enjoy
-              taking on challenges that push me beyond what I already know.
+              Right now, I&apos;m strengthening my core software engineering
+              fundamentals, learning Python through hands-on developer tools
+              like Workee, and testing myself in hackathons and student-led
+              tech events.
             </p>
             <p>
-              Outside of coding, I&apos;m interested in emerging technology, new
-              ideas, and understanding how the world around us is changing.
+              My immediate goal is to join a team as a software development or
+              entry-level AI intern where I can contribute to real codebases,
+              learn from experienced engineers, and grow through meaningful
+              problems.
             </p>
           </div>
         </motion.div>

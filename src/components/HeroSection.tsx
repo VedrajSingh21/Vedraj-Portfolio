@@ -78,7 +78,7 @@ export const HeroSection: React.FC = () => {
       ref={heroRef}
       id="home"
       aria-label="Vedraj Singh Portfolio Hero"
-      className="hero-backdrop relative flex h-screen max-h-[1120px] min-h-[680px] w-full flex-col items-center overflow-x-clip"
+      className="hero-backdrop relative flex min-h-[100svh] w-full flex-col items-center overflow-x-clip pb-[250px] sm:pb-[300px] lg:h-screen lg:max-h-[1120px] lg:min-h-[680px] lg:pb-0"
     >
       {/* LAYER 1: Warm Textured Parchment Background & Sunlight */}
       <div

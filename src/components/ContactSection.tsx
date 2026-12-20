@@ -22,7 +22,7 @@ export const ContactSection: React.FC = () => {
         >
           <h2
             id="contact-heading"
-            className="font-serif text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.95] font-black tracking-tight text-cream uppercase"
+            className="font-serif text-[clamp(2.35rem,7vw,5.8rem)] leading-[0.95] font-black tracking-tight text-cream uppercase"
           >
             Let&apos;s Work
             <br />
@@ -38,15 +38,30 @@ export const ContactSection: React.FC = () => {
             transition={{
               y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="absolute top-1/2 left-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-chocolate bg-amber text-sm font-extrabold text-chocolate no-underline shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-28 sm:w-28 sm:text-base"
+            className="absolute top-1/2 left-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-chocolate bg-amber text-xs font-extrabold text-chocolate no-underline shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-28 sm:w-28 sm:text-base"
           >
             Hire Me
           </motion.a>
         </motion.div>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-peach/85 sm:text-base">
-          Open to Applied AI &amp; Software Development internships, fresher
-          developer roles, and meaningful collaborative builds.
+        <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-peach/90 sm:text-base">
+          Currently looking for{" "}
+          <span className="font-semibold text-cream">
+            software development internships
+          </span>
+          ,{" "}
+          <span className="font-semibold text-cream">
+            entry-level AI internships
+          </span>{" "}
+          fit for my current experience,{" "}
+          <span className="font-semibold text-cream">
+            fresher developer roles
+          </span>
+          , and{" "}
+          <span className="font-semibold text-cream">
+            meaningful technical collaborations
+          </span>
+          .
         </p>
 
         {/* Contact Pills */}

@@ -38,10 +38,12 @@ export const ProjectsSection: React.FC = () => {
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".forge-project-card");
 
+      const xOffset = window.innerWidth >= 768 ? 52 : 0;
+
       cards.forEach((card, idx) => {
         gsap.fromTo(
           card,
-          { x: 52, y: 24, opacity: 0.3, scale: 0.97 },
+          { x: xOffset, y: 24, opacity: 0.3, scale: 0.97 },
           {
             x: 0,
             y: 0,
@@ -89,7 +91,7 @@ export const ProjectsSection: React.FC = () => {
       ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-rust/15 bg-[#F4D9B2]/55 px-6 py-24 md:px-12 lg:px-16 lg:py-28"
+      className="relative overflow-x-clip border-t border-rust/15 bg-[#F4D9B2]/55 px-5 py-20 sm:px-6 md:px-12 lg:px-16 lg:py-28"
     >
       {/* Subtle warm corner paper cutouts */}
       <div
@@ -306,8 +308,8 @@ export const ProjectsSection: React.FC = () => {
             </article>
           </div>
 
-          {/* RIGHT: Sticky Interactive "Project Forge" Radio Machine */}
-          <aside className="lg:sticky lg:top-24 lg:col-span-5">
+          {/* RIGHT: Sticky Interactive "Project Forge" Radio Machine (hidden on mobile, shown on tablet/laptop/desktop) */}
+          <aside className="hidden md:block lg:sticky lg:top-24 lg:col-span-5">
             <div className="relative overflow-hidden rounded-[28px] border-2 border-rust/30 bg-cream p-7 shadow-[0_20px_54px_rgba(58,29,19,0.12)]">
               <div className="flex items-center justify-between">
                 <span className="font-hand text-xl font-bold text-burnt-orange">

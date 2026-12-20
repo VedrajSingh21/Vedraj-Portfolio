@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { Github, Linkedin } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "../data/portfolioData";
 
 interface NavbarProps {
@@ -9,6 +9,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,27 +28,28 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className={[
         "fixed top-0 right-0 left-0 z-40 transition-all duration-300",
-        scrolled
-          ? "border-b border-rust/15 bg-cream/88 shadow-[0_6px_22px_rgba(58,29,19,0.07)] backdrop-blur-md"
+        scrolled || mobileOpen
+          ? "border-b border-rust/15 bg-cream/92 shadow-[0_6px_22px_rgba(58,29,19,0.07)] backdrop-blur-md"
           : "bg-transparent",
       ].join(" ")}
     >
       <div
         className={[
-          "mx-auto flex w-full max-w-[1760px] items-center justify-between px-6 transition-all duration-300 md:px-12 lg:px-16",
-          scrolled ? "py-3" : "pt-5 pb-2 lg:pt-7",
+          "mx-auto flex w-full max-w-[1760px] items-center justify-between px-4 transition-all duration-300 sm:px-6 md:px-12 lg:px-16",
+          scrolled ? "py-3" : "pt-4 pb-2 sm:pt-5 lg:pt-7",
         ].join(" ")}
       >
         {/* Left: Custom V Lettermark + Divider + Name */}
         <a
           href="#home"
+          onClick={() => setMobileOpen(false)}
           aria-label="Vedraj Singh Home"
-          className="group inline-flex items-center gap-3.5 text-chocolate no-underline"
+          className="group inline-flex items-center gap-2.5 text-chocolate no-underline sm:gap-3.5"
         >
           <motion.span
             whileHover={{ rotate: -5, scale: 1.05 }}
             transition={{ type: "spring", stiffness: 360, damping: 20 }}
-            className="inline-flex h-8.5 w-8.5 items-center justify-center"
+            className="inline-flex h-8 w-8 items-center justify-center sm:h-8.5 sm:w-8.5"
             aria-hidden="true"
           >
             <svg viewBox="0 0 36 36" fill="none" className="h-full w-full">
@@ -77,12 +79,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             aria-hidden="true"
           />
 
-          <span className="text-[0.98rem] font-bold tracking-[-0.015em] text-chocolate">
+          <span className="text-[0.94rem] font-bold tracking-[-0.015em] text-chocolate sm:text-[0.98rem]">
             Vedraj Singh
           </span>
         </a>
 
-        {/* Right: Navigation Links + GitHub + LinkedIn */}
+        {/* Right: Desktop Navigation Links + Socials + Mobile Menu Toggle */}
         <nav
           aria-label="Primary Navigation"
           className="flex items-center gap-1.5 sm:gap-2.5"
@@ -95,10 +97,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={[
-                  "relative rounded-full px-4 py-2 text-[0.9rem] no-underline transition-colors duration-200",
+                  "relative hidden rounded-full px-4 py-2 text-[0.9rem] no-underline transition-colors duration-200 md:inline-block",
                   isActive
                     ? "font-semibold text-cream"
-                    : "hidden font-medium text-rust hover:bg-peach/45 hover:text-chocolate md:inline-block",
+                    : "font-medium text-rust hover:bg-peach/45 hover:text-chocolate",
                 ].join(" ")}
               >
                 {isActive && (
@@ -126,9 +128,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             title="GitHub"
             whileHover={{ y: -1.5, scale: 1.04 }}
             whileTap={{ scale: 0.94 }}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach"
+            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach sm:h-9 sm:w-9"
           >
-            <Github className="h-4.5 w-4.5" strokeWidth={1.9} />
+            <Github className="h-4 w-4 sm:h-4.5 sm:w-4.5" strokeWidth={1.9} />
           </motion.a>
 
           <motion.a
@@ -139,12 +141,57 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             title="LinkedIn"
             whileHover={{ y: -1.5, scale: 1.04 }}
             whileTap={{ scale: 0.94 }}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach"
+            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach sm:h-9 sm:w-9"
           >
-            <Linkedin className="h-4.5 w-4.5" strokeWidth={1.9} />
+            <Linkedin className="h-4 w-4 sm:h-4.5 sm:w-4.5" strokeWidth={1.9} />
           </motion.a>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full border border-rust/25 bg-cream/75 text-chocolate md:hidden"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </nav>
       </div>
+
+      {/* Mobile Dropdown Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden border-t border-rust/15 bg-cream/95 px-4 pb-4 md:hidden"
+          >
+            <div className="flex flex-col gap-1.5 pt-3">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={[
+                      "rounded-xl px-4 py-2.5 text-sm font-semibold no-underline transition-colors",
+                      isActive
+                        ? "bg-burnt-orange text-cream"
+                        : "text-chocolate hover:bg-peach/50",
+                    ].join(" ")}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 };

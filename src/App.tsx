@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -7,33 +7,26 @@ import { HeroSection } from "./components/HeroSection";
 import { IntroSequence } from "./components/IntroSequence";
 import { Navbar } from "./components/Navbar";
 import { SectionMarquee } from "./components/SectionMarquee";
+import { AboutSection } from "./components/AboutSection";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { ExperienceSection } from "./components/ExperienceSection";
+import { ContactSection } from "./components/ContactSection";
+import { Footer } from "./components/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const AboutSection = lazy(() =>
-  import("./components/AboutSection").then((m) => ({ default: m.AboutSection }))
-);
-const ProjectsSection = lazy(() =>
-  import("./components/ProjectsSection").then((m) => ({
-    default: m.ProjectsSection,
-  }))
-);
-const ExperienceSection = lazy(() =>
-  import("./components/ExperienceSection").then((m) => ({
-    default: m.ExperienceSection,
-  }))
-);
-const ContactSection = lazy(() =>
-  import("./components/ContactSection").then((m) => ({
-    default: m.ContactSection,
-  }))
-);
-const Footer = lazy(() =>
-  import("./components/Footer").then((m) => ({ default: m.Footer }))
-);
-
 export const App: React.FC = () => {
-  const [introDone, setIntroDone] = useState<boolean>(false);
+  const [introDone, setIntroDone] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    const params = new URLSearchParams(window.location.search);
+    const isAutomated =
+      Boolean(navigator.webdriver) ||
+      /bot|crawler|spider|headless|lighthouse|preview/i.test(
+        navigator.userAgent
+      );
+    return params.get("skipIntro") === "1" || isAutomated;
+  });
+
   const [activeSection, setActiveSection] = useState<string>("home");
 
   const { scrollYProgress } = useScroll();
@@ -75,7 +68,7 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Reliable live scroll-spy across lazy-loaded sections
+  // Live scroll-spy across all sections
   useEffect(() => {
     const sectionIds = ["home", "about", "projects", "experience", "contact"];
 
@@ -107,7 +100,7 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-cream text-chocolate">
+      <div className="min-h-screen w-full overflow-x-clip bg-cream text-chocolate">
         {/* Top Warm Scroll Progress Indicator */}
         <motion.div
           aria-hidden="true"
@@ -119,24 +112,14 @@ export const App: React.FC = () => {
         <Navbar activeSection={activeSection} />
         <main>
           <HeroSection />
-          <Suspense
-            fallback={
-              <div className="py-24 text-center text-sm text-rust">
-                Loading studio sections…
-              </div>
-            }
-          >
-            <SectionMarquee variant="tilted-tape" />
-            <AboutSection />
-            <SectionMarquee variant="dual-opposing" />
-            <ProjectsSection />
-            <ExperienceSection />
-            <ContactSection />
-          </Suspense>
+          <SectionMarquee variant="tilted-tape" />
+          <AboutSection />
+          <SectionMarquee variant="dual-opposing" />
+          <ProjectsSection />
+          <ExperienceSection />
+          <ContactSection />
         </main>
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
+        <Footer />
       </div>
     </MotionConfig>
   );
