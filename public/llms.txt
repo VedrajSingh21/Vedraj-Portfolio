@@ -1,0 +1,32 @@
+# Vedraj Singh — Portfolio
+
+> BCA student from Jaipur, India, focused on practical software development and following a structured learning roadmap toward Applied AI Engineering.
+
+## Overview
+- **Website:** https://vedraj-portfolio.vercel.app/
+- **GitHub:** https://github.com/VedrajSingh21
+- **LinkedIn:** https://www.linkedin.com/in/vedrajsingh/
+- **Email:** vedraj.singh.in@gmail.com
+- **Resume:** https://vedraj-portfolio.vercel.app/Vedraj%20Singh_resume.pdf
+
+## Main Sections
+- [Home](https://vedraj-portfolio.vercel.app/#home)
+- [About](https://vedraj-portfolio.vercel.app/#about)
+- [Projects](https://vedraj-portfolio.vercel.app/#projects)
+- [Journey & Toolkit](https://vedraj-portfolio.vercel.app/#experience)
+- [Contact](https://vedraj-portfolio.vercel.app/#contact)
+
+## Projects
+- **Workee** *(In Progress / Incomplete)* — Python tool experimenting with AST parsing to map repository files, outline task specs, and run validation scripts. Repo: https://github.com/VedrajSingh21/workee
+- **RootShala** *(Live)* — School management web app (React 19, TypeScript, Firebase) using Google Gemini API and OCR for timetable drafting and document parsing. Live: https://root-shala.vercel.app/ | Repo: https://github.com/VedrajSingh21/RootShala
+- **Yojana Saathi** *(Live)* — Citizen-focused web app simplifying government scheme discovery and eligibility guidance. Live: https://yojana-saathi-neon.vercel.app | Repo: https://github.com/VedrajSingh21/Yojana-Saathi
+- **DevData-01** — Synthetic B2B SaaS relational dataset (19,800 records across 6 SQL tables, $224,892 modeled transactions, zero orphan foreign keys). Repo: https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset
+- **EMS** *(Live)* — Role-based Employee Management System (React, Vite, Tailwind CSS, Supabase). Live: https://employee-management-system-theta-blue.vercel.app/ | Repo: https://github.com/VedrajSingh21/Employee-management-system
+- **OUTFYT** — Conversational outfit assistant using TypeScript and Google Gemini API. Repo: https://github.com/VedrajSingh21/OUTFYT
+- **Orbital Journeys** *(Live)* — Interactive TypeScript web experience. Live: https://workspace-lac-three-76.vercel.app | Repo: https://github.com/VedrajSingh21/orbital-journeys
+- **Apple Clone** *(Live)* — Responsive product showcase in JavaScript and CSS. Live: https://apple-clone-five-omega.vercel.app | Repo: https://github.com/VedrajSingh21/Apple-clone
+
+## Journey Highlights
+- **Founder & Event Lead — Build The AI For YOU** *(September 2026 – November 2026)*: Independent student-led AI hackathon and expert seminar initiative. Platform: https://craftora.tech/hackathons/build-the-ai-for-you-2026/
+- **Hackathons (2026)**: 1st Prize at HackMatrix Hackathon (Apr 2026), 2nd Prize at The Next Big UI Hackathon (2026), completed Build in AI for India (Jul 2026).
+- **Education**: Bachelor of Computer Applications (BCA), CompuCom Institute of Technology and Management, Jaipur (Jun 2025 – Present).
