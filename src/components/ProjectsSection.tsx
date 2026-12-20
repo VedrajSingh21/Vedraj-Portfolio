@@ -169,7 +169,7 @@ export const ProjectsSection: React.FC = () => {
                 <article
                   key={project.id}
                   id={`project-window-${project.id}`}
-                  className="forge-project-card group relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_14px_38px_rgba(58,29,19,0.08)] transition-colors hover:border-burnt-orange/55"
+                  className="forge-project-card group relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:border-burnt-orange/55 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]"
                 >
                   {/* Top Browser Chrome Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
@@ -262,7 +262,7 @@ export const ProjectsSection: React.FC = () => {
             })}
 
             {/* FINAL CARD: See All Projects on GitHub */}
-            <article className="forge-project-card relative overflow-hidden rounded-[22px] border-2 border-dashed border-burnt-orange/45 bg-gradient-to-br from-[#FBF0DC] to-[#F4C49B]/65 shadow-[0_14px_38px_rgba(58,29,19,0.08)]">
+            <article className="forge-project-card relative overflow-hidden rounded-[22px] border-2 border-dashed border-burnt-orange/45 bg-gradient-to-br from-[#FBF0DC] to-[#F4C49B]/65 shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:border-burnt-orange/70 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]">
               <div className="flex items-center justify-between border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full bg-burnt-orange/85" />

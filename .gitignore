@@ -1,11 +1,12 @@
 # Dependencies
 node_modules/
 
-# Build output
+# Build output & local temp
 dist/
 dist-ssr/
 *.local
 *.tsbuildinfo
+temp/
 
 # Environment variables
 .env

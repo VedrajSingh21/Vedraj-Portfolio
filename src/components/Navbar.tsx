@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           scrolled ? "py-3" : "pt-4 pb-2 sm:pt-5 lg:pt-7",
         ].join(" ")}
       >
-        {/* Left: Custom V Lettermark + Divider + Name */}
+        {/* Left: Custom Folded-Paper VS Monogram + Divider + Name */}
         <a
           href="#home"
           onClick={() => setMobileOpen(false)}
@@ -47,30 +47,100 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           className="group inline-flex items-center gap-2.5 text-chocolate no-underline sm:gap-3.5"
         >
           <motion.span
-            whileHover={{ rotate: -5, scale: 1.05 }}
+            whileHover={{ rotate: -4, scale: 1.06 }}
+            whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 360, damping: 20 }}
-            className="inline-flex h-8 w-8 items-center justify-center sm:h-8.5 sm:w-8.5"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-9.5 sm:w-9.5"
             aria-hidden="true"
           >
-            <svg viewBox="0 0 36 36" fill="none" className="h-full w-full">
-              <rect
-                x="1.5"
-                y="1.5"
-                width="33"
-                height="33"
-                rx="9"
-                fill="#F8E4C5"
-                stroke="#3A1D13"
-                strokeWidth="1.6"
-              />
+            <svg
+              viewBox="0 0 44 44"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-full w-full overflow-visible"
+            >
+              <defs>
+                {/* Transparent paper-gap mask where S spine crosses over V's right arm */}
+                <mask id="vs-ribbon-cut">
+                  <rect width="44" height="44" fill="white" />
+                  <path
+                    d="M21.2 16.8C24.5 19.2 31.8 20.4 34.4 24.8C36.8 28.8 34.2 34.8 28.2 36.2C23.5 37.3 19.8 35.5 18.2 32.6"
+                    stroke="black"
+                    strokeWidth="7.8"
+                    strokeLinecap="round"
+                  />
+                </mask>
+              </defs>
+
+              {/* Subtle soft paper drop shadow */}
               <path
-                d="M10.5 10.5L17.6 25.5H18.4L25.5 10.5"
-                stroke="#C94D20"
-                strokeWidth="2.4"
+                d="M5 10L15.5 36.5H20.5L27.5 17.5"
+                stroke="#3A1D13"
+                strokeOpacity="0.14"
+                strokeWidth="6.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                transform="translate(0.8, 1.8)"
               />
-              <circle cx="25.5" cy="10.5" r="1.5" fill="#E99A37" />
+
+              {/* V Ribbon Group (masked cleanly behind S spine with transparent gap) */}
+              <g mask="url(#vs-ribbon-cut)">
+                {/* V — Right ascending ribbon arm */}
+                <path
+                  d="M14.8 35.5L20.5 35.5L29.2 12.2L23.8 11.2L14.8 35.5Z"
+                  fill="#71351F"
+                />
+                <path
+                  d="M17.4 35.5L20.5 35.5L29.2 12.2L26.6 11.7L17.4 35.5Z"
+                  fill="#B95B35"
+                />
+
+                {/* V — Left descending ribbon arm (front sunlit terracotta/burnt orange) */}
+                <path
+                  d="M4.5 9.2L10.6 8.2L20.5 35.5L14.8 35.5L4.5 9.2Z"
+                  fill="#C94D20"
+                />
+                <path
+                  d="M4.5 9.2L10.6 8.2L12 12L6.1 13.2L4.5 9.2Z"
+                  fill="#E99A37"
+                  fillOpacity="0.55"
+                />
+
+                {/* V — Bottom origami fold triangle */}
+                <path
+                  d="M14.8 35.5L20.5 35.5L18.1 28.8L14.8 35.5Z"
+                  fill="#3A1D13"
+                />
+              </g>
+
+              {/* S — Top folded ribbon loop (deep warm brown, curling behind/into V) */}
+              <path
+                d="M38.2 11.8C36.6 7.4 31.8 5.6 26.8 6.8C21.8 8 19.3 11.7 20.6 15.6C21.4 18 23.8 19.6 27.6 21.1L30.2 16.4C27.2 15.2 26 14.2 25.7 13C25.3 11.5 26.8 10.4 29 10C31.3 9.6 33.1 10.6 33.9 12.9L38.2 11.8Z"
+                fill="#3A1D13"
+              />
+              {/* S — Top-right folded paper tab underside */}
+              <path
+                d="M33.9 12.9L38.2 11.8L36.5 16.2L32.8 15.1L33.9 12.9Z"
+                fill="#71351F"
+              />
+
+              {/* S — Middle spine & lower ribbon curve (terracotta / burnt orange) */}
+              <path
+                d="M20.6 15.6C22.4 19.6 28.2 20.6 31.8 23.1C34.2 24.8 34.8 27.4 33.6 29.8C32.2 32.4 28.8 33.6 25.5 33C23.2 32.6 21.8 31.4 20.9 29.7L16.8 32.2C18.5 35.8 22.8 38.2 28.1 37.5C34.6 36.7 39.2 31.6 38.8 26.2C38.4 21.4 34.2 18.4 28.4 16.3L20.6 15.6Z"
+                fill="#C94D20"
+              />
+
+              {/* S — Lower fold shadow & crease depth */}
+              <path
+                d="M29.4 21.7C32.8 23.6 34.4 26.5 33.6 29.8C32.7 31.6 31.1 32.7 29.1 33.1L31.4 36.9C35.8 35.6 39 31.3 38.8 26.2C38.5 22.7 36.1 20 32.4 18.1L29.4 21.7Z"
+                fill="#71351F"
+              />
+
+              {/* S — Bottom-left folded ribbon tip */}
+              <path
+                d="M20.9 29.7L16.8 32.2L19.6 27.4L20.9 29.7Z"
+                fill="#3A1D13"
+              />
             </svg>
           </motion.span>
 
