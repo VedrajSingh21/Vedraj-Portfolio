@@ -37,7 +37,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "An applied AI retrieval pipeline combining dense vector embeddings with lightweight knowledge-graph traversal for verifiable, source-grounded answers.",
     tags: ["Python", "PyTorch", "FastAPI", "Vector Search"],
-    repoUrl: "https://github.com/vedrajsingh",
+    repoUrl: "https://github.com/VedrajSingh21",
     year: "2026",
     highlight: "Applied AI",
   },
@@ -47,7 +47,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Deterministic regression suite and latency profiler for multi-step tool-calling agents, tracking prompt drift and structured output fidelity.",
     tags: ["TypeScript", "React", "Evals", "Observability"],
-    repoUrl: "https://github.com/vedrajsingh",
+    repoUrl: "https://github.com/VedrajSingh21",
     year: "2026",
     highlight: "Tooling",
   },
@@ -57,7 +57,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Translates hand-drawn entity-relationship sketches into validated PostgreSQL migrations and typed TypeScript models.",
     tags: ["Vision Models", "TypeScript", "PostgreSQL"],
-    repoUrl: "https://github.com/vedrajsingh",
+    repoUrl: "https://github.com/VedrajSingh21",
     year: "2025",
     highlight: "Experiment",
   },

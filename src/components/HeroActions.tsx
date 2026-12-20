@@ -37,7 +37,7 @@ export const HeroActions: React.FC = () => {
       </motion.a>
 
       <motion.a
-        href="/resume.pdf"
+        href="/resume.html"
         target="_blank"
         rel="noopener noreferrer"
         whileHover={{ y: -2, scale: 1.015 }}

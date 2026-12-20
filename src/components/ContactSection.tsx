@@ -43,7 +43,7 @@ export const ContactSection: React.FC = () => {
           </motion.a>
 
           <motion.a
-            href="https://github.com/vedrajsingh"
+            href="https://github.com/VedrajSingh21"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ y: -2, scale: 1.02 }}
@@ -55,7 +55,7 @@ export const ContactSection: React.FC = () => {
           </motion.a>
 
           <motion.a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/vedrajsingh/"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ y: -2, scale: 1.02 }}

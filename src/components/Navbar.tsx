@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Github } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { NAV_ITEMS } from "../data/portfolioData";
 
 interface NavbarProps {
@@ -90,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         />
 
         <motion.a
-          href="https://github.com/vedrajsingh"
+          href="https://github.com/VedrajSingh21"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub Profile"
@@ -100,6 +100,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach"
         >
           <Github className="h-4.5 w-4.5" strokeWidth={1.9} />
+        </motion.a>
+
+        <motion.a
+          href="https://www.linkedin.com/in/vedrajsingh/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn Profile"
+          title="LinkedIn"
+          whileHover={{ y: -1.5, scale: 1.04 }}
+          whileTap={{ scale: 0.94 }}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach"
+        >
+          <Linkedin className="h-4.5 w-4.5" strokeWidth={1.9} />
         </motion.a>
       </nav>
     </motion.header>
