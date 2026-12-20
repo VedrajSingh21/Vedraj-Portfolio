@@ -7,12 +7,12 @@ import {
   CERTIFICATES,
   CERTIFICATES_DRIVE_URL,
   JOURNEY_MILESTONES,
-  SKILL_GROUPS,
   type JourneyMilestone,
 } from "../data/portfolioData";
+import { TechnicalToolkit } from "./TechnicalToolkit";
 
 const MARQUEE_TEXT =
-  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ CAFFEINE → CODE → DEPLOY ✦ APPLIED AI & FULL-STACK BUILDER ";
+  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ CAFFEINE → CODE → DEPLOY ✦ APPLIED AI & SOFTWARE BUILDER ";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -163,13 +163,13 @@ export const ExperienceSection: React.FC = () => {
             {JOURNEY_MILESTONES.map((item, idx) => (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.55,
+                  duration: 0.7,
                   delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 className="relative rounded-3xl border border-rust/20 bg-peach/30 p-6 shadow-[0_8px_24px_rgba(58,29,19,0.05)] sm:p-8"
               >
@@ -207,6 +207,21 @@ export const ExperienceSection: React.FC = () => {
                     </li>
                   ))}
                 </ul>
+
+                {item.linkUrl && item.linkLabel && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-rust">
+                    <span>Event Platform:</span>
+                    <a
+                      href={item.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full border border-burnt-orange/35 bg-cream px-3 py-1 font-bold text-burnt-orange no-underline transition-colors hover:bg-burnt-orange hover:text-cream"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                )}
               </motion.article>
             ))}
           </div>
@@ -410,38 +425,9 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         {/* =========================================================
-            TECHNICAL TOOLKIT (From Resume)
+            INTERACTIVE TECHNICAL TOOLKIT CAPABILITY MAP
            ========================================================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          className="mt-14 rounded-3xl border border-rust/20 bg-[#FBF0DC] p-7 sm:p-9"
-        >
-          <h3 className="font-serif text-2xl font-bold text-chocolate">
-            Technical Toolkit
-          </h3>
-          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {SKILL_GROUPS.map((group) => (
-              <div key={group.label}>
-                <p className="text-xs font-bold tracking-wider text-burnt-orange uppercase">
-                  {group.label}
-                </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-rust/20 bg-cream px-3 py-1 text-xs font-semibold text-chocolate"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+        <TechnicalToolkit />
       </div>
     </section>
   );

@@ -95,12 +95,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={[
-                  "rounded-full px-4 py-2 text-[0.9rem] transition-colors duration-200",
+                  "relative rounded-full px-4 py-2 text-[0.9rem] no-underline transition-colors duration-200",
                   isActive
-                    ? "bg-burnt-orange font-semibold text-cream shadow-[0_4px_12px_rgba(201,77,32,0.22)]"
+                    ? "font-semibold text-cream"
                     : "hidden font-medium text-rust hover:bg-peach/45 hover:text-chocolate md:inline-block",
                 ].join(" ")}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-burnt-orange shadow-[0_4px_12px_rgba(201,77,32,0.24)]"
+                  />
+                )}
                 {item.label}
               </a>
             );

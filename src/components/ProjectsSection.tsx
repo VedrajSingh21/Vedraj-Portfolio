@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   CheckCircle2,
   ExternalLink,
+  FolderGit2,
   Github,
   Hammer,
   Zap,
@@ -20,7 +21,14 @@ export const ProjectsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [leverPulled, setLeverPulled] = useState<boolean>(false);
 
-  // GSAP ScrollTrigger: Parallax entrance & active project tracking on scroll
+  // Trigger a brief mechanical pulse on the Forge radio whenever the active project changes
+  useEffect(() => {
+    setLeverPulled(true);
+    const timer = setTimeout(() => setLeverPulled(false), 320);
+    return () => clearTimeout(timer);
+  }, [activeIndex]);
+
+  // GSAP ScrollTrigger: Smooth Wispr-inspired parallax & active project tracking
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -31,32 +39,34 @@ export const ProjectsSection: React.FC = () => {
       const cards = gsap.utils.toArray<HTMLElement>(".forge-project-card");
 
       cards.forEach((card, idx) => {
-        // Parallax slide from the right-side Forge Machine toward the left
         gsap.fromTo(
           card,
-          { x: 64, opacity: 0.35, scale: 0.96 },
+          { x: 52, y: 24, opacity: 0.3, scale: 0.97 },
           {
             x: 0,
+            y: 0,
             opacity: 1,
             scale: 1,
-            ease: "power2.out",
+            ease: "power3.out",
             scrollTrigger: {
               trigger: card,
               start: "top 88%",
               end: "top 50%",
-              scrub: 0.6,
+              scrub: 0.65,
             },
           }
         );
 
-        // Accurate center-viewport active project tracking for the Forge radio
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 52%",
-          end: "bottom 48%",
-          onEnter: () => setActiveIndex(idx),
-          onEnterBack: () => setActiveIndex(idx),
-        });
+        // Accurate center-viewport active tracking for the Forge radio
+        if (idx < PROJECTS.length) {
+          ScrollTrigger.create({
+            trigger: card,
+            start: "top 52%",
+            end: "bottom 48%",
+            onEnter: () => setActiveIndex(idx),
+            onEnterBack: () => setActiveIndex(idx),
+          });
+        }
       });
     }, sectionRef);
 
@@ -65,8 +75,6 @@ export const ProjectsSection: React.FC = () => {
 
   const scrollToProject = (idx: number) => {
     setActiveIndex(idx);
-    setLeverPulled(true);
-    setTimeout(() => setLeverPulled(false), 380);
     const el = document.getElementById(`project-window-${PROJECTS[idx].id}`);
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
@@ -114,10 +122,10 @@ export const ProjectsSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1440px]">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div>
@@ -143,8 +151,8 @@ export const ProjectsSection: React.FC = () => {
 
         {/* =========================================================
             SPLIT LAYOUT:
-            LEFT (7 cols): Parallax Browser-Window Project Cards
-            RIGHT (5 cols): Sticky Interactive "Project Forge" Dispenser
+            LEFT (7 cols): Parallax Browser-Window Project Cards + GitHub Card
+            RIGHT (5 cols): Sticky Interactive "Project Forge" Machine
            ========================================================= */}
         <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* LEFT: Parallax Browser-Window Project Stack */}
@@ -161,7 +169,7 @@ export const ProjectsSection: React.FC = () => {
                   id={`project-window-${project.id}`}
                   className="forge-project-card group relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_14px_38px_rgba(58,29,19,0.08)] transition-colors hover:border-burnt-orange/55"
                 >
-                  {/* EXACT USER-REQUESTED TOP BROWSER CHROME BAR */}
+                  {/* Top Browser Chrome Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
                     <div className="flex items-center gap-2">
                       <span className="h-3 w-3 rounded-full bg-burnt-orange/85" />
@@ -250,22 +258,78 @@ export const ProjectsSection: React.FC = () => {
                 </article>
               );
             })}
+
+            {/* FINAL CARD: See All Projects on GitHub */}
+            <article className="forge-project-card relative overflow-hidden rounded-[22px] border-2 border-dashed border-burnt-orange/45 bg-gradient-to-br from-[#FBF0DC] to-[#F4C49B]/65 shadow-[0_14px_38px_rgba(58,29,19,0.08)]">
+              <div className="flex items-center justify-between border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-3 w-3 rounded-full bg-burnt-orange/85" />
+                  <span className="h-3 w-3 rounded-full bg-amber" />
+                  <span className="h-3 w-3 rounded-full bg-golden" />
+                </div>
+                <span className="font-mono text-xs font-medium text-rust">
+                  github.com/VedrajSingh21?tab=repositories
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-burnt-orange/15 px-3 py-0.5 text-[11px] font-bold text-burnt-orange">
+                  Archive
+                </span>
+              </div>
+
+              <div className="flex flex-col items-start justify-between gap-6 p-7 sm:flex-row sm:items-center sm:p-9">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 font-hand text-xl font-bold text-burnt-orange">
+                    <FolderGit2 className="h-4 w-4" />
+                    More Experiments &amp; Code
+                  </span>
+                  <h3 className="mt-1 font-serif text-2xl font-extrabold text-chocolate sm:text-3xl">
+                    See All Projects on GitHub
+                  </h3>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5E2D1B]">
+                    Explore every repository, experiment, and open-source
+                    sandbox I&apos;ve shipped on GitHub.
+                  </p>
+                </div>
+
+                <motion.a
+                  href="https://github.com/VedrajSingh21?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -2, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border-[1.5px] border-rust bg-burnt-orange px-6 py-3 text-sm font-bold text-cream no-underline shadow-[0_8px_20px_rgba(201,77,32,0.24)] hover:bg-[#b44219]"
+                >
+                  <Github className="h-4 w-4" />
+                  <span>Explore GitHub</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </motion.a>
+              </div>
+            </article>
           </div>
 
-          {/* RIGHT: Sticky Interactive "Project Forge" Machine & Developer */}
+          {/* RIGHT: Sticky Interactive "Project Forge" Radio Machine */}
           <aside className="lg:sticky lg:top-24 lg:col-span-5">
             <div className="relative overflow-hidden rounded-[28px] border-2 border-rust/30 bg-cream p-7 shadow-[0_20px_54px_rgba(58,29,19,0.12)]">
               <div className="flex items-center justify-between">
                 <span className="font-hand text-xl font-bold text-burnt-orange">
                   Project Forge · Active Feed
                 </span>
-                <span className="rounded-full bg-burnt-orange px-3 py-1 font-mono text-xs font-bold text-cream">
+                <motion.span
+                  key={activeIndex}
+                  initial={{ scale: 0.85, opacity: 0.6 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                  className="rounded-full bg-burnt-orange px-3 py-1 font-mono text-xs font-bold text-cream"
+                >
                   {String(activeIndex + 1).padStart(2, "0")} / 08
-                </span>
+                </motion.span>
               </div>
 
-              {/* Illustrated Interactive Forge Machine & Ejecting Beam */}
-              <div className="relative mt-4 flex items-center justify-center rounded-2xl border border-rust/20 bg-[#FBF0DC] p-4">
+              {/* Illustrated Interactive Forge Machine (Animates on Project Change) */}
+              <motion.div
+                animate={{ scale: leverPulled ? 1.025 : 1 }}
+                transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                className="relative mt-4 flex items-center justify-center rounded-2xl border border-rust/20 bg-[#FBF0DC] p-4"
+              >
                 <svg
                   viewBox="0 0 380 220"
                   className="h-auto w-full"
@@ -320,7 +384,7 @@ export const ProjectsSection: React.FC = () => {
                     strokeWidth="2.4"
                   />
 
-                  {/* Live Machine Terminal Readout (fits all titles cleanly) */}
+                  {/* Live Machine Terminal Readout */}
                   <text
                     x="224"
                     y="80"
@@ -332,17 +396,28 @@ export const ProjectsSection: React.FC = () => {
                   >
                     NOW FORGING:
                   </text>
-                  <text
-                    x="224"
-                    y="108"
-                    textAnchor="middle"
-                    fill="#F8E4C5"
-                    fontFamily="Fraunces, serif"
-                    fontSize={PROJECTS[activeIndex].title.length > 11 ? "14.5" : "17"}
-                    fontWeight="800"
-                  >
-                    {PROJECTS[activeIndex].title}
-                  </text>
+
+                  {/* Animated Project Title Switch inside Radio Screen */}
+                  <AnimatePresence mode="wait">
+                    <motion.text
+                      key={PROJECTS[activeIndex].id}
+                      x="224"
+                      y="108"
+                      textAnchor="middle"
+                      fill="#F8E4C5"
+                      fontFamily="Fraunces, serif"
+                      fontSize={
+                        PROJECTS[activeIndex].title.length > 11 ? "14.5" : "17"
+                      }
+                      fontWeight="800"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      {PROJECTS[activeIndex].title}
+                    </motion.text>
+                  </AnimatePresence>
 
                   {/* Spinning Brass Gear */}
                   <motion.g
@@ -365,18 +440,21 @@ export const ProjectsSection: React.FC = () => {
                     <circle cx="168" cy="162" r="4" fill="#3A1D13" />
                   </motion.g>
 
-                  {/* Pulsing Energy Core */}
+                  {/* Pulsing Energy Core (flashes brighter on project change) */}
                   <motion.circle
                     cx="280"
                     cy="162"
                     r="10"
-                    fill="#E99A37"
+                    fill={leverPulled ? "#C94D20" : "#E99A37"}
                     stroke="#3A1D13"
                     strokeWidth="2.2"
-                    animate={{ scale: [1, 1.18, 1], opacity: [0.75, 1, 0.75] }}
+                    animate={{
+                      scale: leverPulled ? [1, 1.35, 1] : [1, 1.18, 1],
+                      opacity: [0.75, 1, 0.75],
+                    }}
                     transition={{
-                      duration: 1.8,
-                      repeat: Infinity,
+                      duration: leverPulled ? 0.35 : 1.8,
+                      repeat: leverPulled ? 0 : Infinity,
                       ease: "easeInOut",
                     }}
                     style={{ transformOrigin: "280px 162px" }}
@@ -407,7 +485,7 @@ export const ProjectsSection: React.FC = () => {
                     />
                   </motion.g>
                 </svg>
-              </div>
+              </motion.div>
 
               {/* Interactive Launch Next Button */}
               <motion.button

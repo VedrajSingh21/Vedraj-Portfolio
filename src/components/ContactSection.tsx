@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export const ContactSection: React.FC = () => {
   return (
@@ -14,10 +14,10 @@ export const ContactSection: React.FC = () => {
          ========================================================= */}
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="relative inline-block"
         >
           <h2
@@ -45,8 +45,8 @@ export const ContactSection: React.FC = () => {
         </motion.div>
 
         <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-peach/85 sm:text-base">
-          Open to Applied AI &amp; Full-Stack internships, fresher developer
-          roles, and meaningful collaborative builds.
+          Open to Applied AI &amp; Software Development internships, fresher
+          developer roles, and meaningful collaborative builds.
         </p>
 
         {/* Contact Pills */}
@@ -59,16 +59,6 @@ export const ContactSection: React.FC = () => {
           >
             <Mail className="h-4 w-4 text-amber" />
             <span>vedraj.singh.in@gmail.com</span>
-          </motion.a>
-
-          <motion.a
-            href="tel:+918690808341"
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full border border-peach/35 bg-chocolate px-5 py-2.5 text-sm font-semibold text-cream no-underline transition-colors hover:border-amber hover:bg-rust"
-          >
-            <Phone className="h-4 w-4 text-amber" />
-            <span>+91 8690808341</span>
           </motion.a>
 
           <motion.a

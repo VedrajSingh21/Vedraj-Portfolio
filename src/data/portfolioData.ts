@@ -4,7 +4,7 @@ export interface NavItem {
   id: string;
 }
 
-export type ProjectCategory = "All" | "Applied AI" | "Full-Stack" | "Data & Tools";
+export type ProjectCategory = "All" | "Applied AI" | "Software" | "Data & Tools";
 
 export interface ProjectItem {
   id: string;
@@ -30,6 +30,8 @@ export interface JourneyMilestone {
   period: string;
   summary: string;
   highlights: string[];
+  linkLabel?: string;
+  linkUrl?: string;
 }
 
 export interface CertificateItem {
@@ -42,9 +44,25 @@ export interface CertificateItem {
 export const CERTIFICATES_DRIVE_URL =
   "https://drive.google.com/drive/folders/1ysjHmprYjXL131E26W5n1zLgYWDnQD77?usp=drive_link";
 
-export interface SkillGroup {
-  label: string;
-  items: string[];
+export type SkillFamiliarity =
+  | "Used in Projects"
+  | "Practical Familiarity"
+  | "Currently Learning";
+
+export interface ToolkitSkill {
+  id: string;
+  name: string;
+  familiarity: SkillFamiliarity;
+  emphasis?: "primary" | "standard";
+  note: string;
+  projectIds?: string[];
+}
+
+export interface ToolkitCluster {
+  id: string;
+  title: string;
+  subtitle: string;
+  skills: ToolkitSkill[];
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -77,7 +95,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "AI-Powered Educational ERP",
     description:
       "Developed an AI-powered school management platform integrating Google Gemini API to automate administrative workflows, generate conflict-free timetables, and process documents using OCR.",
-    category: "Full-Stack",
+    category: "Software",
     language: "TypeScript",
     tags: ["React 19", "TypeScript", "Firebase", "Google Gemini API", "OCR"],
     repoUrl: "https://github.com/VedrajSingh21/RootShala",
@@ -92,7 +110,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Civic Scheme Discovery & Guidance Companion",
     description:
       "A citizen-focused web application simplifying discovery and eligibility understanding for government schemes with clear, guided navigation.",
-    category: "Full-Stack",
+    category: "Software",
     language: "JavaScript",
     tags: ["JavaScript", "React", "Civic Tech", "Vercel"],
     repoUrl: "https://github.com/VedrajSingh21/Yojana-Saathi",
@@ -122,7 +140,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Employee Management System",
     description:
       "Role-based Employee Management System built with React, Vite, Tailwind CSS, and Supabase for managing employees, task assignments, and status workflows.",
-    category: "Full-Stack",
+    category: "Software",
     language: "JavaScript",
     tags: ["React", "Supabase", "Tailwind CSS", "RBAC"],
     repoUrl: "https://github.com/VedrajSingh21/Employee-management-system",
@@ -151,7 +169,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Interactive Space & Trajectory Experience",
     description:
       "A TypeScript-powered interactive web experience exploring orbital journeys with rich visual storytelling and responsive motion.",
-    category: "Full-Stack",
+    category: "Software",
     language: "TypeScript",
     tags: ["TypeScript", "Interactive UI", "Motion", "Vercel"],
     repoUrl: "https://github.com/VedrajSingh21/orbital-journeys",
@@ -166,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Precision Product Showcase & Motion Craft",
     description:
       "A high-craft interactive product showcase recreating Apple-grade visual hierarchy, smooth transitions, and responsive layout precision.",
-    category: "Full-Stack",
+    category: "Software",
     language: "JavaScript",
     tags: ["JavaScript", "UI Craft", "Responsive", "Vercel"],
     repoUrl: "https://github.com/VedrajSingh21/Apple-clone",
@@ -181,15 +199,17 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     id: "ai-event-lead",
     kind: "Leadership",
-    title: "Event Lead & Founder — Build The AI For YOU 2026",
-    organization: "Independent Student-Led Open Innovation Challenge",
-    period: "Sep 2026 — Present",
+    title: "Founder & Event Lead — Build The AI For YOU",
+    organization: "Independent AI Hackathon & Expert Seminar",
+    period: "September 2026 – November 2026",
     summary:
-      "Conceptualized and led a student-driven AI hackathon—managing event planning, team coordination, participant engagement, industry partnerships, and execution.",
+      "Founded and led an independent AI-focused hackathon and expert seminar, bringing together participants, mentors, and industry partners to encourage practical AI learning and innovation.",
     highlights: [
       "Created a platform for students to identify real-world problems and build AI-powered solutions.",
-      "Coordinated cross-functional student teams and external industry mentors.",
+      "Coordinated participants, expert speakers, mentors, and industry partners.",
     ],
+    linkLabel: "Craftora – Registration & Submissions",
+    linkUrl: "https://craftora.tech/hackathons/build-the-ai-for-you-2026/",
   },
   {
     id: "hackathons-2026",
@@ -212,9 +232,9 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     organization: "CompuCom Institute of Technology and Management · Sitapura, Jaipur",
     period: "Jun 2025 — Present",
     summary:
-      "Building strong computer science fundamentals in C, DSA, relational databases, software engineering, and modern full-stack & AI application development.",
+      "Building strong computer science fundamentals in C, DSA, relational databases, software engineering, and modern AI application development.",
     highlights: [
-      "Maintaining an 8.92 CGPA while shipping independent full-stack and AI projects.",
+      "Maintaining an 8.92 CGPA while shipping independent software and AI projects.",
       "Active in technical and literary campus communities.",
     ],
   },
@@ -340,33 +360,171 @@ export const CERTIFICATES: CertificateItem[] = [
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const TOOLKIT_CLUSTERS: ToolkitCluster[] = [
   {
-    label: "Frontend & Full-Stack",
-    items: [
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Node.js",
-      "Tailwind CSS",
-      "Vite",
-      "Supabase",
-      "Firebase",
-      "HTML5 / CSS3",
+    id: "frontend",
+    title: "Frontend & UI",
+    subtitle: "Interactive interfaces & responsive web engineering",
+    skills: [
+      {
+        id: "react",
+        name: "React",
+        familiarity: "Used in Projects",
+        emphasis: "primary",
+        note: "Built component-driven interfaces, role-based dashboards, and interactive workflows across multiple web applications.",
+        projectIds: ["root-shala", "ems", "yojana-saathi"],
+      },
+      {
+        id: "typescript",
+        name: "TypeScript",
+        familiarity: "Used in Projects",
+        emphasis: "primary",
+        note: "Used for type-safe React applications, structured data models, and maintainable frontend state.",
+        projectIds: ["root-shala", "outfyt", "orbital-journeys"],
+      },
+      {
+        id: "javascript",
+        name: "JavaScript",
+        familiarity: "Used in Projects",
+        note: "Core language for interactive web apps, DOM logic, and client-side state.",
+        projectIds: ["yojana-saathi", "ems", "apple-clone"],
+      },
+      {
+        id: "tailwind",
+        name: "Tailwind CSS",
+        familiarity: "Used in Projects",
+        emphasis: "primary",
+        note: "Styled responsive layouts, custom warm color systems, and tactile editorial components.",
+        projectIds: ["root-shala", "ems"],
+      },
+      {
+        id: "vite",
+        name: "Vite",
+        familiarity: "Used in Projects",
+        note: "Fast local development and production bundling for React + TypeScript projects.",
+        projectIds: ["root-shala", "ems"],
+      },
+      {
+        id: "html-css",
+        name: "HTML5 & CSS3",
+        familiarity: "Practical Familiarity",
+        note: "Semantic markup, responsive layouts, SVG layering, and accessible document structure.",
+        projectIds: ["apple-clone"],
+      },
     ],
   },
   {
-    label: "AI, Data & Core CS",
-    items: [
-      "Python",
-      "Google Gemini API",
-      "LLM API Integration",
-      "Prompt Engineering",
-      "AST & Repo Analysis",
-      "OCR",
-      "SQL & Relational DBs",
-      "C & DSA",
-      "Automated Testing",
+    id: "backend-db",
+    title: "Backend & Databases",
+    subtitle: "Data persistence, auth & relational modeling",
+    skills: [
+      {
+        id: "supabase",
+        name: "Supabase",
+        familiarity: "Used in Projects",
+        emphasis: "primary",
+        note: "Implemented role-based employee & task workflows with authentication and database queries.",
+        projectIds: ["ems"],
+      },
+      {
+        id: "firebase",
+        name: "Firebase",
+        familiarity: "Used in Projects",
+        note: "Used Realtime Database for live school management records and dashboard updates.",
+        projectIds: ["root-shala"],
+      },
+      {
+        id: "sql-rdb",
+        name: "SQL & Relational Databases",
+        familiarity: "Used in Projects",
+        emphasis: "primary",
+        note: "Designed a 6-table relational schema with strict foreign-key referential integrity across 19,800 synthetic records.",
+        projectIds: ["devdata-01"],
+      },
+      {
+        id: "nodejs",
+        name: "Node.js",
+        familiarity: "Practical Familiarity",
+        note: "Familiar with server-side JavaScript tooling, package ecosystems, and backend integration.",
+      },
+    ],
+  },
+  {
+    id: "ai-integration",
+    title: "AI & Integration",
+    subtitle: "Applying LLM APIs & multimodal tools in real apps",
+    skills: [
+      {
+        id: "gemini-api",
+        name: "Google Gemini API",
+        familiarity: "Used in Projects",
+        emphasis: "primary",
+        note: "Integrated Gemini for automated timetable generation, document workflows, and conversational outfit feedback.",
+        projectIds: ["root-shala", "outfyt"],
+      },
+      {
+        id: "llm-integration",
+        name: "LLM API Integration",
+        familiarity: "Practical Familiarity",
+        note: "Connecting hosted LLM APIs into web applications with structured prompts and clear user flows.",
+        projectIds: ["root-shala", "outfyt"],
+      },
+      {
+        id: "prompt-eng",
+        name: "Prompt Engineering",
+        familiarity: "Practical Familiarity",
+        note: "Crafting structured prompts for reliable JSON/schedule outputs and assistant behavior.",
+        projectIds: ["root-shala"],
+      },
+      {
+        id: "ocr",
+        name: "OCR",
+        familiarity: "Used in Projects",
+        note: "Applied OCR document processing to extract structured information inside RootShala.",
+        projectIds: ["root-shala"],
+      },
+    ],
+  },
+  {
+    id: "devtools",
+    title: "Developer Tools & Engineering",
+    subtitle: "Code analysis, testing & ongoing language study",
+    skills: [
+      {
+        id: "python",
+        name: "Python",
+        familiarity: "Currently Learning",
+        emphasis: "primary",
+        note: "Part of my ongoing learning journey—using Python fundamentals for dataset generation and repository analysis experiments.",
+        projectIds: ["workee", "devdata-01"],
+      },
+      {
+        id: "ast-analysis",
+        name: "AST & Repository Analysis",
+        familiarity: "Used in Projects",
+        note: "Exploring AST-based code parsing to map repository architecture and generate task specs in Workee.",
+        projectIds: ["workee"],
+      },
+      {
+        id: "automated-testing",
+        name: "Automated Testing",
+        familiarity: "Practical Familiarity",
+        note: "Building verification-first validation checks for coding benchmark tasks.",
+        projectIds: ["workee"],
+      },
+    ],
+  },
+  {
+    id: "cs-foundations",
+    title: "Computer Science Foundations",
+    subtitle: "Core BCA academics & problem-solving",
+    skills: [
+      {
+        id: "c-dsa",
+        name: "C & Data Structures & Algorithms",
+        familiarity: "Practical Familiarity",
+        note: "Practicing core problem solving, memory concepts, and foundational data structures alongside my BCA coursework.",
+      },
     ],
   },
 ];

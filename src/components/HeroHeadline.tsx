@@ -112,12 +112,12 @@ export const HeroHeadline: React.FC = () => {
           {headlineLines.map((line, index) => (
             <span key={line.text} className="block overflow-hidden pb-1">
               <motion.span
-                initial={{ y: "105%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
+                initial={{ y: "105%", opacity: 0, filter: "blur(6px)" }}
+                animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
                 transition={{
-                  duration: 0.72,
+                  duration: 0.8,
                   delay: 0.1 + index * 0.11,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 className={[
                   "relative inline-block",

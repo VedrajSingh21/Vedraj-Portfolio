@@ -196,10 +196,10 @@ export const AboutSection: React.FC = () => {
 
         {/* RIGHT: Headline "So, who am I?" & Bio with Highlighted Name */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col lg:col-span-7 lg:pl-12"
         >
           <div className="relative inline-block self-start">
