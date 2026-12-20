@@ -233,36 +233,110 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   },
 ];
 
+const CERT_DIR = "/Certificates-20261218T051737Z-1-001/Certificates";
+
 export const CERTIFICATES: CertificateItem[] = [
   {
     title: "Designing Scalable RAG Pipelines",
     issuer: "Scaler",
     date: "Jun 2026",
-    fileUrl: "/certificates/rag-pipelines.png",
+    fileUrl: `${CERT_DIR}/RAG%20certificate.png`,
   },
   {
     title: "Generative AI for Developers",
     issuer: "Physics Wallah (PW)",
     date: "Jun 2026",
-    fileUrl: "/certificates/pw-genai.png",
+    fileUrl: `${CERT_DIR}/PW%20Generative%20ai%20for%20developers.png`,
   },
   {
     title: "HackMatrix Hackathon — 1st Prize",
     issuer: "CompuCom Institute, Jaipur",
     date: "Apr 2026",
-    fileUrl: "/certificates/hackmatrix.png",
+    fileUrl: `${CERT_DIR}/Participation%20in%20hackmatrix%20hackathon.png`,
   },
   {
     title: "The Next Big UI Hackathon — 2nd Prize",
     issuer: "TechVerse Solutions",
     date: "2026",
-    fileUrl: "/certificates/next-big-ui.png",
+    fileUrl: `${CERT_DIR}/The%20Next%20Big%20UI.png`,
   },
   {
     title: "Build in AI for India (7-Day Hackathon)",
     issuer: "Build in AI for India",
     date: "Jul 2026",
-    fileUrl: "/certificates/build-in-ai.png",
+    fileUrl: `${CERT_DIR}/BuildInAIForIndia_Certificate_Vedraj_Singh.png`,
+  },
+  {
+    title: "AI for Educators",
+    issuer: "Claude / Anthropic",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/claude%20certificate%20of%20ai%20for%20educators.png`,
+  },
+  {
+    title: "Gemini Cup 1.0",
+    issuer: "Google Gemini",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Gemini%20cup%201.0.png`,
+  },
+  {
+    title: "Gemini Cup 2.0",
+    issuer: "Google Gemini",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Gemini%20Cup%202.0.png`,
+  },
+  {
+    title: "Generative AI Basics",
+    issuer: "AI Foundations",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Gen%20AI%20Basics.png`,
+  },
+  {
+    title: "FutureReady Participation",
+    issuer: "FutureReady",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/futureready%20participation.png`,
+  },
+  {
+    title: "TradeHacks Hackathon",
+    issuer: "TradeHacks",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Tradehacks.jpg`,
+  },
+  {
+    title: "QuizVerse Competition",
+    issuer: "QuizVerse",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Quiz%20verse.jpg`,
+  },
+  {
+    title: "On-the-Job Training (1st Year)",
+    issuer: "CompuCom Institute",
+    date: "2025",
+    fileUrl: `${CERT_DIR}/on%20job%20training%201st%20year.jpg`,
+  },
+  {
+    title: "On-the-Job Training (2nd Year)",
+    issuer: "CompuCom Institute",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/on%20job%20training%202nd%20year.jpg`,
+  },
+  {
+    title: "Literary Club Certificate",
+    issuer: "CompuCom Institute",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Litrary%20club%20certificate.png`,
+  },
+  {
+    title: "Extempore Competition",
+    issuer: "CompuCom Institute",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/participation%20of%20extempre%20compedition.png`,
+  },
+  {
+    title: "Participation Certificate",
+    issuer: "Campus Tech Event",
+    date: "2026",
+    fileUrl: `${CERT_DIR}/Participation%20certificate.jpg`,
   },
 ];
 

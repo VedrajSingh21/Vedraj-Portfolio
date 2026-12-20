@@ -42,14 +42,21 @@ export const ProjectsSection: React.FC = () => {
             ease: "power2.out",
             scrollTrigger: {
               trigger: card,
-              start: "top 86%",
-              end: "top 44%",
+              start: "top 88%",
+              end: "top 50%",
               scrub: 0.6,
-              onEnter: () => setActiveIndex(idx),
-              onEnterBack: () => setActiveIndex(idx),
             },
           }
         );
+
+        // Accurate center-viewport active project tracking for the Forge radio
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top 52%",
+          end: "bottom 48%",
+          onEnter: () => setActiveIndex(idx),
+          onEnterBack: () => setActiveIndex(idx),
+        });
       });
     }, sectionRef);
 
@@ -260,7 +267,7 @@ export const ProjectsSection: React.FC = () => {
               {/* Illustrated Interactive Forge Machine & Ejecting Beam */}
               <div className="relative mt-4 flex items-center justify-center rounded-2xl border border-rust/20 bg-[#FBF0DC] p-4">
                 <svg
-                  viewBox="0 0 360 220"
+                  viewBox="0 0 380 220"
                   className="h-auto w-full"
                   fill="none"
                   role="img"
@@ -268,7 +275,7 @@ export const ProjectsSection: React.FC = () => {
                 >
                   {/* Left-shooting Launch Beam */}
                   <motion.path
-                    d="M120 112 L10 112"
+                    d="M92 112 L8 112"
                     stroke="#C94D20"
                     strokeWidth="3.5"
                     strokeDasharray="8 6"
@@ -280,43 +287,43 @@ export const ProjectsSection: React.FC = () => {
                       ease: "linear",
                     }}
                   />
-                  <polygon points="16,105 2,112 16,119" fill="#C94D20" />
+                  <polygon points="14,105 0,112 14,119" fill="#C94D20" />
 
                   {/* Output Chute Funnel on Left of Machine */}
                   <path
-                    d="M118 90 L146 98 L146 126 L118 134 Z"
+                    d="M90 90 L118 98 L118 126 L90 134 Z"
                     fill="#71351F"
                     stroke="#3A1D13"
                     strokeWidth="2.6"
                     strokeLinejoin="round"
                   />
 
-                  {/* Main Warm Terracotta & Brass Machine Body */}
+                  {/* Larger Terracotta & Brass Machine Body */}
                   <rect
-                    x="146"
-                    y="46"
-                    width="156"
-                    height="136"
+                    x="118"
+                    y="38"
+                    width="212"
+                    height="148"
                     rx="18"
                     fill="#B95B35"
                     stroke="#3A1D13"
                     strokeWidth="3"
                   />
                   <rect
-                    x="160"
-                    y="60"
-                    width="128"
-                    height="78"
+                    x="132"
+                    y="52"
+                    width="184"
+                    height="84"
                     rx="10"
                     fill="#3A1D13"
                     stroke="#241009"
                     strokeWidth="2.4"
                   />
 
-                  {/* Live Machine Terminal Readout */}
+                  {/* Live Machine Terminal Readout (fits all titles cleanly) */}
                   <text
                     x="224"
-                    y="88"
+                    y="80"
                     textAnchor="middle"
                     fill="#E99A37"
                     fontFamily="monospace"
@@ -327,11 +334,11 @@ export const ProjectsSection: React.FC = () => {
                   </text>
                   <text
                     x="224"
-                    y="112"
+                    y="108"
                     textAnchor="middle"
                     fill="#F8E4C5"
                     fontFamily="Fraunces, serif"
-                    fontSize="17"
+                    fontSize={PROJECTS[activeIndex].title.length > 11 ? "14.5" : "17"}
                     fontWeight="800"
                   >
                     {PROJECTS[activeIndex].title}
@@ -345,23 +352,23 @@ export const ProjectsSection: React.FC = () => {
                       repeat: Infinity,
                       ease: "linear",
                     }}
-                    style={{ transformOrigin: "184px 160px" }}
+                    style={{ transformOrigin: "168px 162px" }}
                   >
                     <circle
-                      cx="184"
-                      cy="160"
+                      cx="168"
+                      cy="162"
                       r="12"
                       fill="#E6B45D"
                       stroke="#3A1D13"
                       strokeWidth="2.2"
                     />
-                    <circle cx="184" cy="160" r="4" fill="#3A1D13" />
+                    <circle cx="168" cy="162" r="4" fill="#3A1D13" />
                   </motion.g>
 
                   {/* Pulsing Energy Core */}
                   <motion.circle
-                    cx="264"
-                    cy="160"
+                    cx="280"
+                    cy="162"
                     r="10"
                     fill="#E99A37"
                     stroke="#3A1D13"
@@ -372,26 +379,26 @@ export const ProjectsSection: React.FC = () => {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    style={{ transformOrigin: "264px 160px" }}
+                    style={{ transformOrigin: "280px 162px" }}
                   />
 
                   {/* Interactive Pull Lever on Right Side of Machine */}
                   <motion.g
                     animate={{ rotate: leverPulled ? 38 : 0 }}
                     transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                    style={{ transformOrigin: "302px 118px" }}
+                    style={{ transformOrigin: "330px 118px" }}
                   >
                     <line
-                      x1="302"
+                      x1="330"
                       y1="118"
-                      x2="334"
+                      x2="362"
                       y2="74"
                       stroke="#3A1D13"
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
                     <circle
-                      cx="336"
+                      cx="364"
                       cy="72"
                       r="9"
                       fill="#C94D20"

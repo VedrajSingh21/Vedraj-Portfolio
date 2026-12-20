@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
-import { Award, ExternalLink, GraduationCap, Sparkles, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, ExternalLink, GraduationCap, Sparkles, Trophy, Users } from "lucide-react";
 import {
   CERTIFICATES,
   CERTIFICATES_DRIVE_URL,
@@ -70,6 +70,13 @@ const KindIcon: React.FC<{ kind: JourneyMilestone["kind"] }> = ({ kind }) => {
 export const ExperienceSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
+  const certTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollCertificates = (direction: "left" | "right") => {
+    if (!certTrackRef.current) return;
+    const distance = direction === "left" ? -340 : 340;
+    certTrackRef.current.scrollBy({ left: distance, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -226,106 +233,130 @@ export const ExperienceSection: React.FC = () => {
             </h3>
           </motion.div>
 
-          {/* Fanned Certificate Cards (Clickable to open real certificate) */}
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-6 px-2 pb-8 lg:flex-nowrap lg:gap-4">
-            {CERTIFICATES.map((cert, idx) => {
-              const theme = CERT_THEMES[idx % CERT_THEMES.length];
-              return (
-                <motion.a
-                  key={cert.title}
-                  href={cert.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${cert.title} certificate`}
-                  initial={{ opacity: 0, y: 36, rotate: theme.rotate }}
-                  whileInView={{ opacity: 1, y: theme.y, rotate: theme.rotate }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  whileHover={{
-                    y: -18,
-                    rotate: 0,
-                    scale: 1.06,
-                    zIndex: 30,
-                  }}
-                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                  className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)]"
-                  style={{ background: theme.bg }}
-                >
-                  {/* Decorative Swirl */}
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 220 200"
-                    className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
-                    fill="none"
+          {/* Horizontal Fanned Certificate Track + Prev/Next Controls */}
+          <div className="relative mt-10">
+            <div className="mb-3 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => scrollCertificates("left")}
+                aria-label="Scroll certificates left"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rust/30 bg-[#FBF0DC] text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCertificates("right")}
+                aria-label="Scroll certificates right"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rust/30 bg-[#FBF0DC] text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div
+              ref={certTrackRef}
+              className="flex items-center gap-6 overflow-x-auto px-6 pt-8 pb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {CERTIFICATES.map((cert, idx) => {
+                const theme = CERT_THEMES[idx % CERT_THEMES.length];
+                return (
+                  <motion.a
+                    key={cert.title}
+                    href={cert.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${cert.title} certificate`}
+                    initial={{ opacity: 0, y: 24, rotate: theme.rotate }}
+                    whileInView={{ opacity: 1, y: theme.y, rotate: theme.rotate }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    whileHover={{
+                      y: -18,
+                      rotate: 0,
+                      scale: 1.06,
+                      zIndex: 30,
+                    }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                    className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)]"
+                    style={{ background: theme.bg }}
                   >
-                    <path
-                      d="M-20,55 C60,15 115,125 230,75"
-                      stroke={theme.seal}
-                      strokeWidth="2.4"
-                    />
-                    <circle
-                      cx="185"
-                      cy="38"
-                      r="28"
-                      stroke={theme.seal}
-                      strokeWidth="1.6"
-                      strokeDasharray="4 4"
-                    />
-                  </svg>
+                    {/* Decorative Swirl */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 220 200"
+                      className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+                      fill="none"
+                    >
+                      <path
+                        d="M-20,55 C60,15 115,125 230,75"
+                        stroke={theme.seal}
+                        strokeWidth="2.4"
+                      />
+                      <circle
+                        cx="185"
+                        cy="38"
+                        r="28"
+                        stroke={theme.seal}
+                        strokeWidth="1.6"
+                        strokeDasharray="4 4"
+                      />
+                    </svg>
 
-                  {/* Top Seal & Label */}
-                  <div className="relative z-10 flex flex-col items-center px-5 pt-6 text-center">
-                    <div
-                      className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chocolate/30 shadow-sm"
-                      style={{ backgroundColor: theme.seal }}
-                    >
-                      <Award className="h-5 w-5 text-chocolate" />
+                    {/* Top Seal & Label */}
+                    <div className="relative z-10 flex flex-col items-center px-5 pt-6 text-center">
+                      <div
+                        className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chocolate/30 shadow-sm"
+                        style={{ backgroundColor: theme.seal }}
+                      >
+                        <Award className="h-5 w-5 text-chocolate" />
+                      </div>
+                      <p
+                        className="mt-3 font-serif text-lg leading-tight font-extrabold"
+                        style={{ color: theme.text }}
+                      >
+                        Certificate of Achievement
+                      </p>
+                      <p
+                        className="mt-3 text-[9px] font-bold tracking-widest uppercase opacity-75"
+                        style={{ color: theme.text }}
+                      >
+                        Proudly Presented To
+                      </p>
+                      <p
+                        className="mt-1 rounded-md border border-current/20 px-3 py-1 font-serif text-sm font-bold italic"
+                        style={{ color: theme.text }}
+                      >
+                        Vedraj Singh
+                      </p>
                     </div>
-                    <p
-                      className="mt-3 font-serif text-lg leading-tight font-extrabold"
-                      style={{ color: theme.text }}
-                    >
-                      Certificate of Achievement
-                    </p>
-                    <p
-                      className="mt-3 text-[9px] font-bold tracking-widest uppercase opacity-75"
-                      style={{ color: theme.text }}
-                    >
-                      Proudly Presented To
-                    </p>
-                    <p
-                      className="mt-1 rounded-md border border-current/20 px-3 py-1 font-serif text-sm font-bold italic"
-                      style={{ color: theme.text }}
-                    >
-                      Vedraj Singh
-                    </p>
-                  </div>
 
-                  {/* Bottom Cream Footer Band */}
-                  <div className="relative z-10 border-t border-rust/20 bg-cream px-4 py-3.5 text-left">
-                    <p className="line-clamp-2 text-xs leading-snug font-extrabold text-chocolate">
-                      {cert.title}
-                    </p>
-                    <div className="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-rust">
-                      <span className="truncate pr-2">{cert.issuer}</span>
-                      <span className="shrink-0 font-mono text-burnt-orange">
-                        {cert.date}
-                      </span>
+                    {/* Bottom Cream Footer Band */}
+                    <div className="relative z-10 border-t border-rust/20 bg-cream px-4 py-3.5 text-left">
+                      <p className="line-clamp-2 text-xs leading-snug font-extrabold text-chocolate">
+                        {cert.title}
+                      </p>
+                      <div className="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-rust">
+                        <span className="truncate pr-2">{cert.issuer}</span>
+                        <span className="shrink-0 font-mono text-burnt-orange">
+                          {cert.date}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </motion.a>
-              );
-            })}
+                  </motion.a>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Google Drive Full Folder Link */}
-          <div className="mt-4 flex justify-center">
+          {/* Google Drive Full Folder Link (no hardcoded count) */}
+          <div className="mt-6 flex justify-center">
             <a
               href={CERTIFICATES_DRIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-rust/30 bg-[#FBF0DC] px-5 py-2 text-xs font-bold text-chocolate no-underline shadow-xs transition-colors hover:border-burnt-orange hover:bg-peach"
             >
-              <span>View All 17 Certificates on Google Drive</span>
+              <span>View All Certificates on Google Drive</span>
               <ExternalLink className="h-3.5 w-3.5 text-burnt-orange" />
             </a>
           </div>

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroSection } from "./components/HeroSection";
 import { IntroSequence } from "./components/IntroSequence";
 import { Navbar } from "./components/Navbar";
+import { SectionMarquee } from "./components/SectionMarquee";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -103,7 +104,9 @@ export const App: React.FC = () => {
               </div>
             }
           >
+            <SectionMarquee variant="tilted-tape" />
             <AboutSection />
+            <SectionMarquee variant="dual-opposing" />
             <ProjectsSection />
             <ExperienceSection />
             <ContactSection />
