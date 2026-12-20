@@ -159,6 +159,7 @@ export const AboutSection: React.FC = () => {
                   <img
                     src="/vedraj-photo.jpg"
                     alt="Vedraj Singh"
+                    decoding="async"
                     onError={() => setPhotoMissing(true)}
                     className="h-full w-full object-cover object-top"
                   />
@@ -202,6 +203,9 @@ export const AboutSection: React.FC = () => {
           transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col lg:col-span-7 lg:pl-12"
         >
+          <span className="mb-2 font-hand text-2xl font-bold text-burnt-orange">
+            BCA Student · Jaipur, India
+          </span>
           <div className="relative inline-block self-start">
             <h2
               id="about-heading"
@@ -247,27 +251,26 @@ export const AboutSection: React.FC = () => {
                 />
                 Vedraj Singh
               </span>
-              , a BCA student from Jaipur, India, focused on building practical
-              software and recently following a structured learning roadmap
-              toward Applied AI Engineering.
+              , a BCA student from Jaipur, India, who enjoys exploring
+              technology, experimenting with ideas, and building things to
+              understand how they work.
             </p>
             <p>
-              I learn best by building things from scratch—whether that means
-              shipping React and TypeScript web applications backed by Firebase
-              or Supabase, designing relational datasets, or experimenting with
-              hosted AI APIs like Google Gemini to automate everyday workflows.
+              Through personal projects and hackathons, I&apos;ve built
+              software applications using React, TypeScript, Firebase, and
+              Supabase, worked with relational datasets, and integrated hosted
+              AI APIs like Google Gemini into practical user flows.
             </p>
             <p>
-              Right now, I&apos;m strengthening my core software engineering
-              fundamentals, learning Python through hands-on developer tools
-              like Workee, and testing myself in hackathons and student-led
-              tech events.
+              I&apos;m still actively developing my core programming and
+              engineering foundations, and I&apos;ve recently started following
+              a structured learning roadmap to explore Applied AI Engineering
+              more systematically.
             </p>
             <p>
-              My immediate goal is to join a team as a software development or
-              entry-level AI intern where I can contribute to real codebases,
-              learn from experienced engineers, and grow through meaningful
-              problems.
+              Right now, I&apos;m looking for internships and collaborative
+              builds where I can contribute with what I already know, learn from
+              experienced engineers, and keep growing.
             </p>
           </div>
         </motion.div>

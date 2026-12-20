@@ -1,6 +1,6 @@
 # Vedraj Singh — Portfolio
 
-> BCA student from Jaipur, India, focused on practical software development and following a structured learning roadmap toward Applied AI Engineering.
+> BCA Student | Aspiring Applied AI Engineer from Jaipur, India — exploring software development, databases, and AI-integrated applications while following a structured Applied AI learning roadmap.
 
 ## Overview
 - **Website:** https://vedraj-portfolio.vercel.app/

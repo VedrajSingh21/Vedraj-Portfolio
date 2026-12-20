@@ -65,7 +65,7 @@ export const HeroHeadline: React.FC = () => {
           animate={{ opacity: 1, scale: 1, rotate: -5 }}
           transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
-          className="pointer-events-none absolute top-[26%] -left-46 hidden rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] md:block lg:-left-52"
+          className="pointer-events-none absolute top-[26%] -left-46 hidden rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] lg:block lg:-left-52"
           style={{
             background: "linear-gradient(155deg, #FBF0DC 0%, #E6B45D 165%)",
           }}
@@ -85,7 +85,7 @@ export const HeroHeadline: React.FC = () => {
           animate={{ opacity: 1, scale: 1, rotate: 5 }}
           transition={{ duration: 0.65, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
-          className="pointer-events-none absolute top-[18%] -right-44 hidden w-38 rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] md:block lg:-right-50"
+          className="pointer-events-none absolute top-[18%] -right-44 hidden w-38 rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] lg:block lg:-right-50"
           style={{
             background: "linear-gradient(160deg, #FBF0DC 0%, #F4C49B 150%)",
           }}

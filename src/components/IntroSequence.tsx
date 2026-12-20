@@ -161,7 +161,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
                   showSubtitle ? "opacity-100" : "opacity-0",
                 ].join(" ")}
               >
-                Aspiring Software &amp; Applied AI Developer
+                BCA Student | Aspiring Applied AI Engineer
               </p>
             </div>
 

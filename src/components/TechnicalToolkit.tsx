@@ -23,7 +23,7 @@ const FAMILIARITY_STYLES: Record<
     badge: "border-burnt-orange/40 bg-burnt-orange/12 text-burnt-orange",
     dot: "bg-burnt-orange",
   },
-  "Practical Familiarity": {
+  "Basic Familiarity": {
     badge: "border-rust/30 bg-peach/65 text-chocolate",
     dot: "bg-amber",
   },
@@ -33,17 +33,19 @@ const FAMILIARITY_STYLES: Record<
   },
 };
 
-const CLUSTER_SURFACES: Record<string, string> = {
-  frontend:
-    "border-rust/25 bg-cream shadow-[0_10px_28px_rgba(58,29,19,0.06)]",
-  "ai-integration":
-    "border-chocolate bg-chocolate text-cream shadow-[0_14px_34px_rgba(58,29,19,0.16)]",
-  "backend-db":
-    "border-terracotta/35 bg-peach/55 shadow-[0_10px_26px_rgba(58,29,19,0.06)]",
-  devtools:
-    "border-dashed border-rust/35 bg-[#FBF0DC] shadow-[0_10px_26px_rgba(58,29,19,0.06)]",
-  "cs-foundations":
-    "border-rust/30 bg-gradient-to-r from-[#FBF0DC] via-peach/45 to-[#FBF0DC] shadow-[0_8px_22px_rgba(58,29,19,0.05)]",
+const CLUSTER_SURFACES: Record<string, { card: string; eyebrow: string }> = {
+  "used-in-projects": {
+    card: "border-rust/25 bg-cream shadow-[0_10px_28px_rgba(58,29,19,0.06)]",
+    eyebrow: "Stage 01 · Demonstrated in Projects",
+  },
+  "basic-foundations": {
+    card: "border-terracotta/35 bg-peach/55 shadow-[0_10px_26px_rgba(58,29,19,0.06)]",
+    eyebrow: "Stage 02 · Foundations & Coursework",
+  },
+  "currently-learning": {
+    card: "border-chocolate bg-chocolate text-cream shadow-[0_14px_34px_rgba(58,29,19,0.16)]",
+    eyebrow: "Stage 03 · Recently Started Roadmap",
+  },
 };
 
 export const TechnicalToolkit: React.FC = () => {
@@ -88,7 +90,7 @@ export const TechnicalToolkit: React.FC = () => {
           {(
             [
               "Used in Projects",
-              "Practical Familiarity",
+              "Basic Familiarity",
               "Currently Learning",
             ] as SkillFamiliarity[]
           ).map((level) => (
@@ -109,14 +111,17 @@ export const TechnicalToolkit: React.FC = () => {
       </motion.div>
 
       {/* =========================================================
-          ASYMMETRIC CAPABILITY MAP (Left 7 cols) + FIELD NOTE INSPECTOR (Right 5 cols)
+          3-STAGE CAPABILITY MAP (Left 7 cols) + FIELD NOTE INSPECTOR (Right 5 cols)
          ========================================================= */}
       <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* LEFT: 5 Visually Distinct Domain Clusters */}
-        <div className="relative grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-7">
+        {/* LEFT: 3 Visually Distinct Learning-Stage Clusters */}
+        <div className="relative flex flex-col gap-5 lg:col-span-7">
           {TOOLKIT_CLUSTERS.map((cluster, clusterIdx) => {
-            const isDark = cluster.id === "ai-integration";
-            const isWide = cluster.id === "frontend";
+            const isDark = cluster.id === "currently-learning";
+            const surface = CLUSTER_SURFACES[cluster.id] ?? {
+              card: "border-rust/25 bg-cream",
+              eyebrow: `0${clusterIdx + 1} · Stage`,
+            };
 
             return (
               <motion.div
@@ -131,12 +136,11 @@ export const TechnicalToolkit: React.FC = () => {
                 }}
                 className={[
                   "relative rounded-[22px] border-2 p-5 sm:p-6",
-                  CLUSTER_SURFACES[cluster.id],
-                  isWide ? "md:col-span-2" : "",
+                  surface.card,
                 ].join(" ")}
               >
                 {/* Cluster Header */}
-                <div className="flex items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <span
                       className={[
@@ -144,7 +148,7 @@ export const TechnicalToolkit: React.FC = () => {
                         isDark ? "text-amber" : "text-burnt-orange",
                       ].join(" ")}
                     >
-                      0{clusterIdx + 1} · Domain
+                      {surface.eyebrow}
                     </span>
                     <h4
                       className={[
@@ -155,6 +159,11 @@ export const TechnicalToolkit: React.FC = () => {
                       {cluster.title}
                     </h4>
                   </div>
+                  {isDark && (
+                    <span className="rounded-full border border-amber/40 bg-amber/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-amber uppercase">
+                      Actively Studying · Not Yet Mastered
+                    </span>
+                  )}
                 </div>
                 <p
                   className={[
@@ -286,11 +295,11 @@ export const TechnicalToolkit: React.FC = () => {
                           key={proj.id}
                           type="button"
                           onClick={() => scrollToProject(proj.id)}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rust/25 bg-cream px-3.5 py-1.5 text-xs font-bold text-chocolate shadow-xs transition-colors hover:border-burnt-orange hover:bg-burnt-orange hover:text-cream"
+                          className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rust/25 bg-cream px-3.5 py-1.5 text-xs font-bold text-chocolate shadow-xs transition-all hover:border-burnt-orange hover:bg-burnt-orange hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange"
                         >
-                          <Sparkles className="h-3 w-3 text-burnt-orange group-hover:text-cream" />
+                          <Sparkles className="h-3 w-3 text-burnt-orange transition-colors group-hover:text-cream" />
                           <span>{proj.title}</span>
-                          <ArrowUpRight className="h-3 w-3" />
+                          <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </button>
                       ))}
                     </div>

@@ -13,7 +13,7 @@ import {
 import { TechnicalToolkit } from "./TechnicalToolkit";
 
 const MARQUEE_TEXT =
-  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ CAFFEINE → CODE → DEPLOY ✦ ASPIRING SOFTWARE & APPLIED AI DEVELOPER ";
+  "✦ SLEEP IS OPTIONAL, SHIPPING IS MANDATORY ✦ TURNING 47 TABS INTO REPOSITORIES ✦ BCA STUDENT ✦ EXPLORING APPLIED AI ✦ BUILDING PERSONAL PROJECTS ";
 
 const CERT_CATEGORIES: CertificateCategory[] = [
   "All",
@@ -185,7 +185,7 @@ export const ExperienceSection: React.FC = () => {
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="relative rounded-3xl border border-rust/20 bg-peach/30 p-6 shadow-[0_8px_24px_rgba(58,29,19,0.05)] sm:p-8"
+                className="relative rounded-3xl border border-rust/20 bg-peach/30 p-6 shadow-[0_8px_24px_rgba(58,29,19,0.05)] transition-colors duration-200 hover:border-burnt-orange/40 hover:bg-peach/45 sm:p-8"
               >
                 <span
                   aria-hidden="true"
@@ -277,7 +277,7 @@ export const ExperienceSection: React.FC = () => {
                         certTrackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                       }}
                       className={[
-                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors",
+                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",
                         isActive
                           ? "border-burnt-orange bg-burnt-orange text-cream shadow-xs"
                           : "border-rust/25 bg-[#FBF0DC] text-chocolate hover:border-burnt-orange hover:bg-peach/65",
@@ -332,7 +332,7 @@ export const ExperienceSection: React.FC = () => {
                       zIndex: 30,
                     }}
                     transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                    className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)]"
+                    className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange"
                     style={{ background: theme.bg }}
                   >
                     {/* Decorative Swirl */}
