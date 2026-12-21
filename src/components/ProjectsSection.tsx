@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { PROJECTS } from "../data/portfolioData";
+import { RetroForgeRadio } from "./RetroForgeRadio";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -169,7 +170,7 @@ export const ProjectsSection: React.FC = () => {
                 <article
                   key={project.id}
                   id={`project-window-${project.id}`}
-                  className="forge-project-card group relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:border-burnt-orange/55 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]"
+                  className="forge-project-card group relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-burnt-orange/55 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]"
                 >
                   {/* Top Browser Chrome Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
@@ -185,7 +186,14 @@ export const ProjectsSection: React.FC = () => {
 
                     {project.isCurrent ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-burnt-orange/40 bg-burnt-orange/12 px-3 py-0.5 text-[11px] font-bold text-burnt-orange">
-                        <Hammer className="h-3 w-3" />
+                        <motion.span
+                          aria-hidden="true"
+                          animate={{ rotate: [0, -14, 0] }}
+                          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                          className="inline-flex"
+                        >
+                          <Hammer className="h-3 w-3" />
+                        </motion.span>
                         In Progress
                       </span>
                     ) : (
@@ -312,7 +320,13 @@ export const ProjectsSection: React.FC = () => {
           <aside className="hidden md:block lg:sticky lg:top-24 lg:col-span-5">
             <div className="relative overflow-hidden rounded-[28px] border-2 border-rust/30 bg-cream p-7 shadow-[0_20px_54px_rgba(58,29,19,0.12)]">
               <div className="flex items-center justify-between">
-                <span className="font-hand text-xl font-bold text-burnt-orange">
+                <span className="inline-flex items-center gap-2 font-hand text-xl font-bold text-burnt-orange">
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ scale: [1, 1.35, 1], opacity: [0.65, 1, 0.65] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    className="h-2 w-2 rounded-full bg-burnt-orange"
+                  />
                   Project Forge · Active Feed
                 </span>
                 <motion.span
@@ -326,168 +340,13 @@ export const ProjectsSection: React.FC = () => {
                 </motion.span>
               </div>
 
-              {/* Illustrated Interactive Forge Machine (Animates on Project Change) */}
-              <motion.div
-                animate={{ scale: leverPulled ? 1.025 : 1 }}
-                transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                className="relative mt-4 flex items-center justify-center rounded-2xl border border-rust/20 bg-[#FBF0DC] p-4"
-              >
-                <svg
-                  viewBox="0 0 380 220"
-                  className="h-auto w-full"
-                  fill="none"
-                  role="img"
-                  aria-label="Interactive Project Forge machine launching projects onto the screen"
-                >
-                  {/* Left-shooting Launch Beam */}
-                  <motion.path
-                    d="M92 112 L8 112"
-                    stroke="#C94D20"
-                    strokeWidth="3.5"
-                    strokeDasharray="8 6"
-                    strokeLinecap="round"
-                    animate={{ strokeDashoffset: [0, -28] }}
-                    transition={{
-                      duration: 1.2,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  />
-                  <polygon points="14,105 0,112 14,119" fill="#C94D20" />
-
-                  {/* Output Chute Funnel on Left of Machine */}
-                  <path
-                    d="M90 90 L118 98 L118 126 L90 134 Z"
-                    fill="#71351F"
-                    stroke="#3A1D13"
-                    strokeWidth="2.6"
-                    strokeLinejoin="round"
-                  />
-
-                  {/* Larger Terracotta & Brass Machine Body */}
-                  <rect
-                    x="118"
-                    y="38"
-                    width="212"
-                    height="148"
-                    rx="18"
-                    fill="#B95B35"
-                    stroke="#3A1D13"
-                    strokeWidth="3"
-                  />
-                  <rect
-                    x="132"
-                    y="52"
-                    width="184"
-                    height="84"
-                    rx="10"
-                    fill="#3A1D13"
-                    stroke="#241009"
-                    strokeWidth="2.4"
-                  />
-
-                  {/* Live Machine Terminal Readout */}
-                  <text
-                    x="224"
-                    y="80"
-                    textAnchor="middle"
-                    fill="#E99A37"
-                    fontFamily="monospace"
-                    fontSize="11"
-                    fontWeight="700"
-                  >
-                    NOW FORGING:
-                  </text>
-
-                  {/* Animated Project Title Switch inside Radio Screen */}
-                  <AnimatePresence mode="wait">
-                    <motion.text
-                      key={PROJECTS[activeIndex].id}
-                      x="224"
-                      y="108"
-                      textAnchor="middle"
-                      fill="#F8E4C5"
-                      fontFamily="Fraunces, serif"
-                      fontSize={
-                        PROJECTS[activeIndex].title.length > 11 ? "14.5" : "17"
-                      }
-                      fontWeight="800"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      {PROJECTS[activeIndex].title}
-                    </motion.text>
-                  </AnimatePresence>
-
-                  {/* Spinning Brass Gear */}
-                  <motion.g
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 10,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    style={{ transformOrigin: "168px 162px" }}
-                  >
-                    <circle
-                      cx="168"
-                      cy="162"
-                      r="12"
-                      fill="#E6B45D"
-                      stroke="#3A1D13"
-                      strokeWidth="2.2"
-                    />
-                    <circle cx="168" cy="162" r="4" fill="#3A1D13" />
-                  </motion.g>
-
-                  {/* Pulsing Energy Core (flashes brighter on project change) */}
-                  <motion.circle
-                    cx="280"
-                    cy="162"
-                    r="10"
-                    fill={leverPulled ? "#C94D20" : "#E99A37"}
-                    stroke="#3A1D13"
-                    strokeWidth="2.2"
-                    animate={{
-                      scale: leverPulled ? [1, 1.35, 1] : [1, 1.18, 1],
-                      opacity: [0.75, 1, 0.75],
-                    }}
-                    transition={{
-                      duration: leverPulled ? 0.35 : 1.8,
-                      repeat: leverPulled ? 0 : Infinity,
-                      ease: "easeInOut",
-                    }}
-                    style={{ transformOrigin: "280px 162px" }}
-                  />
-
-                  {/* Interactive Pull Lever on Right Side of Machine */}
-                  <motion.g
-                    animate={{ rotate: leverPulled ? 38 : 0 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                    style={{ transformOrigin: "330px 118px" }}
-                  >
-                    <line
-                      x1="330"
-                      y1="118"
-                      x2="362"
-                      y2="74"
-                      stroke="#3A1D13"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                    />
-                    <circle
-                      cx="364"
-                      cy="72"
-                      r="9"
-                      fill="#C94D20"
-                      stroke="#3A1D13"
-                      strokeWidth="2.4"
-                    />
-                  </motion.g>
-                </svg>
-              </motion.div>
+              {/* Realistic 1970s 2.5D Skeuomorphic Vintage Radio */}
+              <RetroForgeRadio
+                projectId={PROJECTS[activeIndex].id}
+                projectTitle={PROJECTS[activeIndex].title}
+                activeIndex={activeIndex}
+                leverPulled={leverPulled}
+              />
 
               {/* Interactive Launch Next Button */}
               <motion.button
@@ -511,12 +370,19 @@ export const ProjectsSection: React.FC = () => {
                       type="button"
                       onClick={() => scrollToProject(idx)}
                       className={[
-                        "cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
+                        "relative isolate cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
                         isSelected
-                          ? "border-rust bg-chocolate text-cream"
+                          ? "border-rust text-cream"
                           : "border-rust/25 bg-peach/45 text-chocolate hover:bg-peach",
                       ].join(" ")}
                     >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="forge-active-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 -z-10 rounded-full bg-chocolate"
+                        />
+                      )}
                       {String(idx + 1).padStart(2, "0")} {proj.title}
                     </button>
                   );

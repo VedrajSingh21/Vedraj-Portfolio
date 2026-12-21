@@ -21,9 +21,11 @@ export const ContactSection: React.FC = () => {
       aria-labelledby="contact-heading"
       className="relative overflow-hidden bg-chocolate py-24 text-cream lg:py-32"
     >
-      {/* Subtle warm radial glow behind CTA */}
-      <div
+      {/* Subtle warm radial glow behind CTA (gentle breathing loop) */}
+      <motion.div
         aria-hidden="true"
+        animate={{ scale: [1, 1.1, 1], opacity: [0.65, 1, 0.65] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
         className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-burnt-orange/15 blur-3xl"
       />
       {/* =========================================================
@@ -31,6 +33,7 @@ export const ContactSection: React.FC = () => {
          ========================================================= */}
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <motion.div
+          data-bird-perch="contact"
           initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.3 }}
@@ -78,7 +81,13 @@ export const ContactSection: React.FC = () => {
         </p>
 
         {/* Contact Pills */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <motion.div
+          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+        >
           <div className="inline-flex items-center overflow-hidden rounded-full border border-peach/35 bg-chocolate transition-colors hover:border-amber">
             <motion.a
               href="mailto:vedraj.singh.in@gmail.com"
@@ -132,7 +141,7 @@ export const ContactSection: React.FC = () => {
             <Linkedin className="h-4 w-4 text-amber" />
             <span>LinkedIn</span>
           </motion.a>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

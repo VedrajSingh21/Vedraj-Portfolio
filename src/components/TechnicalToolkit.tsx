@@ -76,7 +76,14 @@ export const TechnicalToolkit: React.FC = () => {
       >
         <div>
           <span className="inline-flex items-center gap-1.5 font-hand text-2xl font-bold text-burnt-orange">
-            <Compass className="h-4.5 w-4.5" />
+            <motion.span
+              aria-hidden="true"
+              animate={{ rotate: [0, 12, 0, -10, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex"
+            >
+              <Compass className="h-4.5 w-4.5" />
+            </motion.span>
             Engineering Field Notes · Capability Map
           </span>
           <h3 className="mt-1 font-serif text-3xl font-extrabold tracking-tight text-chocolate sm:text-4xl">
@@ -101,7 +108,9 @@ export const TechnicalToolkit: React.FC = () => {
                 FAMILIARITY_STYLES[level].badge,
               ].join(" ")}
             >
-              <span
+              <motion.span
+                animate={{ scale: [1, 1.25, 1], opacity: [0.75, 1, 0.75] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
                 className={`h-2 w-2 rounded-full ${FAMILIARITY_STYLES[level].dot}`}
               />
               {level}
@@ -128,6 +137,7 @@ export const TechnicalToolkit: React.FC = () => {
                 key={cluster.id}
                 initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                whileHover={{ y: -2 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.65,
@@ -190,12 +200,12 @@ export const TechnicalToolkit: React.FC = () => {
                         whileTap={{ scale: 0.96 }}
                         aria-pressed={isSelected}
                         className={[
-                          "inline-flex cursor-pointer items-center gap-2 rounded-full border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",
+                          "relative isolate inline-flex cursor-pointer items-center gap-2 rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",
                           isPrimary
                             ? "px-4 py-2 text-xs font-extrabold sm:text-sm"
                             : "px-3 py-1.5 text-xs font-semibold",
                           isSelected
-                            ? "border-burnt-orange bg-burnt-orange text-cream shadow-[0_6px_16px_rgba(201,77,32,0.28)]"
+                            ? "border-burnt-orange text-cream shadow-[0_6px_16px_rgba(201,77,32,0.28)]"
                             : isDark
                               ? "border-peach/25 bg-chocolate/80 text-cream hover:border-amber hover:bg-rust"
                               : isLearning
@@ -203,6 +213,13 @@ export const TechnicalToolkit: React.FC = () => {
                                 : "border-rust/25 bg-cream/90 text-chocolate hover:border-burnt-orange hover:bg-peach/65",
                         ].join(" ")}
                       >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="toolkit-active-node"
+                            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                            className="absolute inset-0 -z-10 rounded-full bg-burnt-orange"
+                          />
+                        )}
                         <span
                           className={[
                             "h-2 w-2 shrink-0 rounded-full",
@@ -228,7 +245,10 @@ export const TechnicalToolkit: React.FC = () => {
 
         {/* RIGHT: Sticky Field Note Inspector */}
         <aside className="lg:sticky lg:top-24 lg:col-span-5">
-          <div className="relative rounded-[24px] border-2 border-rust/25 bg-[#FBF0DC] p-7 shadow-[0_18px_42px_rgba(58,29,19,0.1)]">
+          <div
+            data-bird-perch="toolkit"
+            className="relative rounded-[24px] border-2 border-rust/25 bg-[#FBF0DC] p-7 shadow-[0_18px_42px_rgba(58,29,19,0.1)]"
+          >
             {/* Washi Tape Accent */}
             <div
               aria-hidden="true"

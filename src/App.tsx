@@ -12,6 +12,7 @@ import { ProjectsSection } from "./components/ProjectsSection";
 import { ExperienceSection } from "./components/ExperienceSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
+import { PortfolioBird } from "./components/PortfolioBird";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ export const App: React.FC = () => {
   const [introDone, setIntroDone] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
     const params = new URLSearchParams(window.location.search);
+    if (params.get("forceIntro") === "1") return false;
     const isAutomated =
       Boolean(navigator.webdriver) ||
       /bot|crawler|spider|headless|lighthouse|preview/i.test(
@@ -109,6 +111,7 @@ export const App: React.FC = () => {
         />
 
         {!introDone && <IntroSequence onComplete={handleIntroComplete} />}
+        {introDone && <PortfolioBird />}
         <Navbar activeSection={activeSection} />
         <main>
           <HeroSection />

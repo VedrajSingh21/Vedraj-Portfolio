@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Award, ExternalLink, GraduationCap, Sparkles, Trophy, Users } from "lucide-react";
 import {
   CERTIFICATES,
@@ -179,6 +179,7 @@ export const ExperienceSection: React.FC = () => {
                 key={item.id}
                 initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                whileHover={{ y: -3 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
                   duration: 0.7,
@@ -187,12 +188,19 @@ export const ExperienceSection: React.FC = () => {
                 }}
                 className="relative rounded-3xl border border-rust/20 bg-peach/30 p-6 shadow-[0_8px_24px_rgba(58,29,19,0.05)] transition-colors duration-200 hover:border-burnt-orange/40 hover:bg-peach/45 sm:p-8"
               >
-                <span
+                <motion.span
                   aria-hidden="true"
+                  animate={{ scale: [1, 1.07, 1] }}
+                  transition={{
+                    duration: 3.4,
+                    delay: idx * 0.4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                   className="absolute top-7 -left-[33px] flex h-8 w-8 items-center justify-center rounded-full border-2 border-cream bg-burnt-orange shadow-sm sm:-left-[45px]"
                 >
                   <KindIcon kind={item.kind} />
-                </span>
+                </motion.span>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-burnt-orange/12 px-3 py-0.5 text-[11px] font-bold tracking-wider text-burnt-orange uppercase">
@@ -277,12 +285,19 @@ export const ExperienceSection: React.FC = () => {
                         certTrackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                       }}
                       className={[
-                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",
+                        "relative isolate cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",
                         isActive
-                          ? "border-burnt-orange bg-burnt-orange text-cream shadow-xs"
+                          ? "border-burnt-orange text-cream shadow-xs"
                           : "border-rust/25 bg-[#FBF0DC] text-chocolate hover:border-burnt-orange hover:bg-peach/65",
                       ].join(" ")}
                     >
+                      {isActive && (
+                        <motion.span
+                          layoutId="cert-filter-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 -z-10 rounded-full bg-burnt-orange"
+                        />
+                      )}
                       {category}
                     </button>
                   );
@@ -313,28 +328,31 @@ export const ExperienceSection: React.FC = () => {
               ref={certTrackRef}
               className="flex items-center gap-6 overflow-x-auto px-6 pt-8 pb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {filteredCertificates.map((cert, idx) => {
-                const theme = CERT_THEMES[idx % CERT_THEMES.length];
-                return (
-                  <motion.a
-                    key={cert.title}
-                    href={cert.fileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${cert.title} certificate`}
-                    initial={{ opacity: 0, y: 24, rotate: theme.rotate }}
-                    whileInView={{ opacity: 1, y: theme.y, rotate: theme.rotate }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    whileHover={{
-                      y: -18,
-                      rotate: 0,
-                      scale: 1.06,
-                      zIndex: 30,
-                    }}
-                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                    className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange"
-                    style={{ background: theme.bg }}
-                  >
+              <AnimatePresence mode="popLayout">
+                {filteredCertificates.map((cert, idx) => {
+                  const theme = CERT_THEMES[idx % CERT_THEMES.length];
+                  return (
+                    <motion.a
+                      layout
+                      key={cert.title}
+                      href={cert.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${cert.title} certificate`}
+                      initial={{ opacity: 0, scale: 0.92, y: 20, rotate: theme.rotate }}
+                      whileInView={{ opacity: 1, scale: 1, y: theme.y, rotate: theme.rotate }}
+                      exit={{ opacity: 0, scale: 0.88, y: 12 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      whileHover={{
+                        y: -18,
+                        rotate: 0,
+                        scale: 1.06,
+                        zIndex: 30,
+                      }}
+                      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                      className="group relative flex h-[305px] w-[235px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 border-chocolate/20 no-underline shadow-[0_18px_40px_rgba(58,29,19,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange"
+                      style={{ background: theme.bg }}
+                    >
                     {/* Decorative Swirl */}
                     <svg
                       aria-hidden="true"
@@ -359,12 +377,19 @@ export const ExperienceSection: React.FC = () => {
 
                     {/* Top Seal & Label */}
                     <div className="relative z-10 flex flex-col items-center px-5 pt-6 text-center">
-                      <div
+                      <motion.div
+                        animate={{ scale: [1, 1.06, 1] }}
+                        transition={{
+                          duration: 4.2,
+                          delay: (idx % 4) * 0.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
                         className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chocolate/30 shadow-sm"
                         style={{ backgroundColor: theme.seal }}
                       >
                         <Award className="h-5 w-5 text-chocolate" />
-                      </div>
+                      </motion.div>
                       <p
                         className="mt-3 font-serif text-lg leading-tight font-extrabold"
                         style={{ color: theme.text }}
@@ -396,10 +421,11 @@ export const ExperienceSection: React.FC = () => {
                           {cert.date}
                         </span>
                       </div>
-                    </div>
-                  </motion.a>
-                );
-              })}
+                      </div>
+                    </motion.a>
+                  );
+                })}
+              </AnimatePresence>
             </div>
           </div>
 

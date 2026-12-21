@@ -62,8 +62,18 @@ export const HeroHeadline: React.FC = () => {
         {/* Small sticky note near the word "rabbit" with a Hello World program */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
-          animate={{ opacity: 1, scale: 1, rotate: -5 }}
-          transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            y: [0, -4, 0],
+            rotate: [-5, -3.8, -5],
+          }}
+          transition={{
+            opacity: { duration: 0.65, delay: 0.5 },
+            scale: { duration: 0.65, delay: 0.5 },
+            y: { duration: 5.4, repeat: Infinity, ease: "easeInOut" },
+            rotate: { duration: 5.4, repeat: Infinity, ease: "easeInOut" },
+          }}
           aria-hidden="true"
           className="pointer-events-none absolute top-[26%] -left-46 hidden rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] lg:block lg:-left-52"
           style={{
@@ -82,8 +92,18 @@ export const HeroHeadline: React.FC = () => {
         {/* Small quirky sticky note on the right side */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, rotate: 9 }}
-          animate={{ opacity: 1, scale: 1, rotate: 5 }}
-          transition={{ duration: 0.65, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            y: [0, -5, 0],
+            rotate: [5, 6.2, 5],
+          }}
+          transition={{
+            opacity: { duration: 0.65, delay: 0.56 },
+            scale: { duration: 0.65, delay: 0.56 },
+            y: { duration: 6.1, delay: 0.4, repeat: Infinity, ease: "easeInOut" },
+            rotate: { duration: 6.1, delay: 0.4, repeat: Infinity, ease: "easeInOut" },
+          }}
           aria-hidden="true"
           className="pointer-events-none absolute top-[18%] -right-44 hidden w-38 rounded-[3px] border border-rust/25 px-3 pt-3.5 pb-2.5 text-left shadow-[4px_8px_16px_var(--paper-shadow)] lg:block lg:-right-50"
           style={{

@@ -7,12 +7,20 @@ export const DecorativeElements: React.FC = () => {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[4] hidden xl:block"
     >
-      {/* LEFT: Pinned Handwritten Paper Note */}
+      {/* LEFT: Pinned Handwritten Paper Note (gentle looped float) */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute top-[clamp(235px,31vh,350px)] left-[clamp(28px,6vw,120px)] w-[clamp(136px,10.5vw,178px)] -rotate-4.5 rounded-[3px] border border-rust/25 px-4.5 pt-5.5 pb-4.5 shadow-[4px_8px_18px_var(--paper-shadow)]"
+        animate={{
+          opacity: 1,
+          y: [0, -5, 0],
+          rotate: [-4.5, -3.4, -4.5],
+        }}
+        transition={{
+          opacity: { duration: 0.7, delay: 0.5 },
+          y: { duration: 5.8, repeat: Infinity, ease: "easeInOut" },
+          rotate: { duration: 5.8, repeat: Infinity, ease: "easeInOut" },
+        }}
+        className="absolute top-[clamp(235px,31vh,350px)] left-[clamp(28px,6vw,120px)] w-[clamp(136px,10.5vw,178px)] rounded-[3px] border border-rust/25 px-4.5 pt-5.5 pb-4.5 shadow-[4px_8px_18px_var(--paper-shadow)]"
         style={{
           background: "linear-gradient(160deg, #FBF0DC 0%, #F4C49B 145%)",
         }}
@@ -42,13 +50,15 @@ export const DecorativeElements: React.FC = () => {
         viewBox="0 0 240 240"
         fill="none"
       >
-        <path
+        <motion.path
           d="M24 44 C78 24, 118 68, 108 118 C100 156, 148 176, 196 154"
           stroke="#71351F"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeDasharray="5 6"
           opacity="0.65"
+          animate={{ strokeDashoffset: [0, -22] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: "linear" }}
         />
         <path
           d="M188 147 L199 153 L191 164"
@@ -58,15 +68,19 @@ export const DecorativeElements: React.FC = () => {
           strokeLinejoin="round"
           opacity="0.65"
         />
-        <path
+        <motion.path
           d="M168 38 L171 48 L181 51 L171 54 L168 64 L165 54 L155 51 L165 48 Z"
           fill="#E99A37"
-          opacity="0.85"
+          animate={{ scale: [1, 1.24, 1], opacity: [0.6, 1, 0.6] }}
+          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "168px 51px" }}
         />
-        <path
+        <motion.path
           d="M48 158 L50 164 L56 166 L50 168 L48 174 L46 168 L40 166 L46 164 Z"
           fill="#C94D20"
-          opacity="0.7"
+          animate={{ scale: [1, 1.22, 1], opacity: [0.5, 0.9, 0.5] }}
+          transition={{ duration: 2.8, delay: 0.9, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "48px 166px" }}
         />
         <text
           x="58"
@@ -81,12 +95,20 @@ export const DecorativeElements: React.FC = () => {
         </text>
       </motion.svg>
 
-      {/* RIGHT: Pinned Vintage Landscape Photograph */}
+      {/* RIGHT: Pinned Vintage Landscape Photograph (gentle looped sway) */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute top-[clamp(175px,23.5vh,270px)] right-[clamp(28px,6.2vw,125px)] w-[clamp(148px,11.5vw,198px)] rotate-5"
+        animate={{
+          opacity: 1,
+          y: [0, -6, 0],
+          rotate: [5, 3.8, 5],
+        }}
+        transition={{
+          opacity: { duration: 0.75, delay: 0.55 },
+          y: { duration: 6.4, repeat: Infinity, ease: "easeInOut" },
+          rotate: { duration: 6.4, repeat: Infinity, ease: "easeInOut" },
+        }}
+        className="absolute top-[clamp(175px,23.5vh,270px)] right-[clamp(28px,6.2vw,125px)] w-[clamp(148px,11.5vw,198px)]"
       >
         <div className="absolute -top-2.5 left-1/2 z-[2] h-4.5 w-13.5 -translate-x-1/2 -rotate-3 border border-rust/20 bg-golden/55" />
         <div className="flex flex-col gap-1.5 rounded-[3px] border border-rust/28 bg-[#FBF0DC] p-2.5 pb-3 shadow-[-4px_10px_22px_var(--paper-shadow)]">

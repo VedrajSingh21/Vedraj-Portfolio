@@ -57,14 +57,17 @@ export const AboutSection: React.FC = () => {
             opacity="0.58"
           />
 
-          {/* Flowing Wavy Burnt-Orange Divider Line (starts organically from left edge, no hard top collision) */}
-          <path
+          {/* Flowing Wavy Burnt-Orange Divider Line (draws in smoothly on scroll) */}
+          <motion.path
             d="M0,45 C310,60 660,72 792,198 C862,268 765,415 720,535 C674,668 836,812 738,1080"
             stroke="#C94D20"
             strokeWidth="10"
             strokeLinecap="round"
             fill="none"
-            opacity="0.88"
+            initial={{ pathLength: 0, opacity: 0.25 }}
+            whileInView={{ pathLength: 1, opacity: 0.88 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
           />
 
           {/* Soft top parchment blend so Hero flows into About without a seam */}
@@ -149,6 +152,7 @@ export const AboutSection: React.FC = () => {
 
             {/* Sticky-Note / Polaroid Paper Card */}
             <div
+              data-bird-perch="about"
               className="rounded-[4px] border border-rust/25 p-4 pb-6 shadow-[-6px_16px_32px_rgba(58,29,19,0.16)]"
               style={{
                 background: "linear-gradient(165deg, #FBF0DC 0%, #F7DFBC 100%)",
@@ -236,7 +240,12 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <div className="mt-7 max-w-[650px] space-y-5 text-[clamp(1rem,1.08vw,1.12rem)] leading-[1.72] text-[#4B2416]">
-            <p>
+            <motion.p
+              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            >
               I&apos;m{" "}
               <span className="relative inline-block px-1 font-bold text-chocolate">
                 <motion.span
@@ -254,24 +263,39 @@ export const AboutSection: React.FC = () => {
               , a BCA student from Jaipur, India, who enjoys exploring
               technology, experimenting with ideas, and building things to
               understand how they work.
-            </p>
-            <p>
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            >
               Through personal projects and hackathons, I&apos;ve built
               software applications using React, TypeScript, Firebase, and
               Supabase, worked with relational datasets, and integrated hosted
               AI APIs like Google Gemini into practical user flows.
-            </p>
-            <p>
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
               I&apos;m still actively developing my core programming and
               engineering foundations, and I&apos;ve recently started following
               a structured learning roadmap to explore Applied AI Engineering
               more systematically.
-            </p>
-            <p>
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
               Right now, I&apos;m looking for internships and collaborative
               builds where I can contribute with what I already know, learn from
               experienced engineers, and keep growing.
-            </p>
+            </motion.p>
           </div>
         </motion.div>
       </div>
