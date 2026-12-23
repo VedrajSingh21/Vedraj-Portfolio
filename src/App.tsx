@@ -14,6 +14,7 @@ import { ExperienceSection } from "./components/ExperienceSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 import { PortfolioBird } from "./components/PortfolioBird";
+import { MotionEnabledContext, useSystemReducedMotion } from "./motionPolicy";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,6 +33,18 @@ export const App: React.FC = () => {
     return params.get("skipIntro") === "1" || isAutomated;
   });
 
+  const systemReduced = useSystemReducedMotion();
+  const [motionPaused, setMotionPaused] = useState(() => {
+    try { return typeof window !== "undefined" && sessionStorage.getItem("vedraj-motion-paused") === "1"; }
+    catch { return false; }
+  });
+  const motionEnabled = !systemReduced && !motionPaused;
+  const toggleMotion = () => {
+    const paused = !motionPaused;
+    setMotionPaused(paused);
+    try { sessionStorage.setItem("vedraj-motion-paused", paused ? "1" : "0"); } catch {}
+  };
+
   const [activeSection, setActiveSection] = useState<string>("home");
 
   const { scrollYProgress } = useScroll();
@@ -48,15 +61,13 @@ export const App: React.FC = () => {
 
   // Lenis smooth scroll synced with GSAP ScrollTrigger, respecting prefers-reduced-motion
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (!motionEnabled || !introDone) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 0.75,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      anchors: { duration: 0.6 },
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -72,7 +83,7 @@ export const App: React.FC = () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [motionEnabled, introDone]);
 
   // Live scroll-spy across all sections
   useEffect(() => {
@@ -105,8 +116,9 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full overflow-x-clip bg-cream text-chocolate">
+    <MotionEnabledContext.Provider value={motionEnabled}>
+      <MotionConfig reducedMotion={motionEnabled ? "user" : "always"} transition={{ duration: motionEnabled ? 0.3 : 0 }}>
+      <div data-motion={motionEnabled ? "on" : "off"} className="min-h-screen w-full overflow-x-clip bg-cream text-chocolate">
         {/* Top Warm Scroll Progress Indicator */}
         <motion.div
           aria-hidden="true"
@@ -115,9 +127,9 @@ export const App: React.FC = () => {
         />
 
         {!introDone && <IntroSequence onComplete={handleIntroComplete} />}
-        {introDone && <PortfolioBird />}
+        {introDone && motionEnabled && <PortfolioBird />}
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-cream focus:px-4 focus:py-3 focus:text-chocolate">Skip to main content</a>
-        <Navbar activeSection={activeSection} />
+        <Navbar activeSection={activeSection} motionEnabled={motionEnabled} systemReduced={systemReduced} onToggleMotion={toggleMotion} />
         <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <SectionMarquee variant="tilted-tape" />
@@ -130,7 +142,8 @@ export const App: React.FC = () => {
         <Footer />
         <Analytics />
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </MotionEnabledContext.Provider>
   );
 };
 

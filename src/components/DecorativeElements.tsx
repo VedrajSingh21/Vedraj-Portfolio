@@ -17,8 +17,8 @@ export const DecorativeElements: React.FC = () => {
         }}
         transition={{
           opacity: { duration: 0.7, delay: 0.5 },
-          y: { duration: 5.8, repeat: Infinity, ease: "easeInOut" },
-          rotate: { duration: 5.8, repeat: Infinity, ease: "easeInOut" },
+          y: { duration: 5.8, repeat: 0, ease: "easeInOut" },
+          rotate: { duration: 5.8, repeat: 0, ease: "easeInOut" },
         }}
         className="absolute top-[clamp(235px,31vh,350px)] left-[clamp(28px,6vw,120px)] w-[clamp(136px,10.5vw,178px)] rounded-[3px] border border-rust/25 px-4.5 pt-5.5 pb-4.5 shadow-[4px_8px_18px_var(--paper-shadow)]"
         style={{
@@ -58,7 +58,7 @@ export const DecorativeElements: React.FC = () => {
           strokeDasharray="5 6"
           opacity="0.65"
           animate={{ strokeDashoffset: [0, -22] }}
-          transition={{ duration: 3.6, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 3.6, repeat: 0, ease: "linear" }}
         />
         <path
           d="M188 147 L199 153 L191 164"
@@ -72,14 +72,14 @@ export const DecorativeElements: React.FC = () => {
           d="M168 38 L171 48 L181 51 L171 54 L168 64 L165 54 L155 51 L165 48 Z"
           fill="#E99A37"
           animate={{ scale: [1, 1.24, 1], opacity: [0.6, 1, 0.6] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 3.2, repeat: 0, ease: "easeInOut" }}
           style={{ transformOrigin: "168px 51px" }}
         />
         <motion.path
           d="M48 158 L50 164 L56 166 L50 168 L48 174 L46 168 L40 166 L46 164 Z"
           fill="#C94D20"
           animate={{ scale: [1, 1.22, 1], opacity: [0.5, 0.9, 0.5] }}
-          transition={{ duration: 2.8, delay: 0.9, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2.8, delay: 0.9, repeat: 0, ease: "easeInOut" }}
           style={{ transformOrigin: "48px 166px" }}
         />
         <text
@@ -105,8 +105,8 @@ export const DecorativeElements: React.FC = () => {
         }}
         transition={{
           opacity: { duration: 0.75, delay: 0.55 },
-          y: { duration: 6.4, repeat: Infinity, ease: "easeInOut" },
-          rotate: { duration: 6.4, repeat: Infinity, ease: "easeInOut" },
+          y: { duration: 6.4, repeat: 0, ease: "easeInOut" },
+          rotate: { duration: 6.4, repeat: 0, ease: "easeInOut" },
         }}
         className="absolute top-[clamp(175px,23.5vh,270px)] right-[clamp(28px,6.2vw,125px)] w-[clamp(148px,11.5vw,198px)]"
       >

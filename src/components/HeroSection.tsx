@@ -10,10 +10,12 @@ import {
   DeveloperIllustration,
 } from "./DeveloperIllustration";
 import { WorkspaceElements } from "./WorkspaceElements";
+import { useMotionEnabled } from "../motionPolicy";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const HeroSection: React.FC = () => {
+  const motionEnabled = useMotionEnabled();
   const [characterInForeground, setCharacterInForeground] =
     useState<boolean>(false);
 
@@ -24,54 +26,51 @@ export const HeroSection: React.FC = () => {
   const chairRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (!motionEnabled || window.innerWidth < 768) return;
 
     const ctx = gsap.context(() => {
       if (bgShapesRef.current) {
         gsap.to(bgShapesRef.current, {
-          yPercent: 10,
+          yPercent: 3,
           ease: "none",
           scrollTrigger: {
             trigger: heroRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.3,
           },
         });
       }
 
       if (resourcefulRef.current) {
         gsap.to(resourcefulRef.current, {
-          yPercent: 18,
+          yPercent: 7,
           ease: "none",
           scrollTrigger: {
             trigger: heroRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.3,
           },
         });
       }
 
       if (workspaceRef.current) {
         gsap.to(workspaceRef.current, {
-          yPercent: -6,
+          yPercent: -2,
           ease: "none",
           scrollTrigger: {
             trigger: heroRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.3,
           },
         });
       }
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [motionEnabled]);
 
   return (
     <section
@@ -95,8 +94,8 @@ export const HeroSection: React.FC = () => {
           <filter id="parchment-noise">
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.78"
-              numOctaves="4"
+              baseFrequency="0.6"
+              numOctaves="2"
               stitchTiles="stitch"
             />
             <feColorMatrix
@@ -199,7 +198,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* UPPER-MIDDLE EDITORIAL COPY (padded for fixed sticky navbar) */}
-      <div className="relative z-[15] mt-[clamp(72px,9.5vh,104px)] flex max-w-[820px] flex-col items-center px-6">
+      <div className="relative z-[15] mt-[clamp(80px,10vh,110px)] flex max-w-[820px] flex-col items-center px-6">
         <HeroHeadline />
         <HeroActions />
       </div>

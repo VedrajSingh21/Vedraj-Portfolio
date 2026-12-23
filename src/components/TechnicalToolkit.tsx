@@ -79,7 +79,7 @@ export const TechnicalToolkit: React.FC = () => {
             <motion.span
               aria-hidden="true"
               animate={{ rotate: [0, 12, 0, -10, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 8, repeat: 0, ease: "easeInOut" }}
               className="inline-flex"
             >
               <Compass className="h-4.5 w-4.5" />
@@ -110,7 +110,7 @@ export const TechnicalToolkit: React.FC = () => {
             >
               <motion.span
                 animate={{ scale: [1, 1.25, 1], opacity: [0.75, 1, 0.75] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 2.6, repeat: 0, ease: "easeInOut" }}
                 className={`h-2 w-2 rounded-full ${FAMILIARITY_STYLES[level].dot}`}
               />
               {level}

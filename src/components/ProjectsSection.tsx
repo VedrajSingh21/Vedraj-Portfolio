@@ -1,3 +1,4 @@
+import { useMotionEnabled } from "../motionPolicy";
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -24,68 +25,58 @@ const FEATURED_TRAILS = [
 ] as const;
 
 export const ProjectsSection: React.FC = () => {
+  const motionEnabled = useMotionEnabled();
   const sectionRef = useRef<HTMLElement>(null);
   const cardsStackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [leverPulled, setLeverPulled] = useState<boolean>(false);
 
-  // Trigger a brief mechanical pulse on the Forge radio whenever the active project changes
+  const requestedProject = useRef<number | null>(null);
+  const jumpTimer = useRef<number | undefined>(undefined);
+
+  // Brief tactile response to selection; no perpetual radio flicker.
   useEffect(() => {
+    if (!motionEnabled) { setLeverPulled(false); return; }
     setLeverPulled(true);
-    const timer = setTimeout(() => setLeverPulled(false), 320);
-    return () => clearTimeout(timer);
-  }, [activeIndex]);
+    const timer = window.setTimeout(() => setLeverPulled(false), 240);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, motionEnabled]);
 
-  // GSAP ScrollTrigger: Smooth Wispr-inspired parallax & active project tracking
+  useEffect(() => () => window.clearTimeout(jumpTimer.current), []);
+
+  // Once-only, low-amplitude reveal: do not scrub cards back into invisibility.
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".forge-project-card");
-
-      const xOffset = window.innerWidth >= 768 ? 52 : 0;
-
       cards.forEach((card, idx) => {
-        if (!prefersReducedMotion) gsap.fromTo(
-          card,
-          { x: xOffset, y: 24, opacity: 0.3, scale: 0.97 },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              end: "top 50%",
-              scrub: 0.65,
-            },
+        if (motionEnabled) gsap.fromTo(card,
+          { y: 8, opacity: 0.9 },
+          { y: 0, opacity: 1, duration: 0.38, ease: "power2.out", clearProps: "transform,opacity",
+            scrollTrigger: { trigger: card, start: "top 94%", once: true }
           }
         );
-
-        // Accurate center-viewport active tracking for the Forge radio
-        if (idx < PROJECTS.length) {
-          ScrollTrigger.create({
-            trigger: card,
-            start: "top 52%",
-            end: "bottom 48%",
-            onEnter: () => setActiveIndex(idx),
-            onEnterBack: () => setActiveIndex(idx),
-          });
-        }
+        const activate = () => {
+          if (requestedProject.current !== null && requestedProject.current !== idx) return;
+          requestedProject.current = null;
+          setActiveIndex(idx);
+        };
+        if (idx < PROJECTS.length) ScrollTrigger.create({
+          trigger: card, start: "top 52%", end: "bottom 48%",
+          onEnter: activate, onEnterBack: activate,
+        });
       });
     }, sectionRef);
-
     return () => ctx.revert();
-  }, []);
+  }, [motionEnabled]);
 
   const scrollToProject = (idx: number) => {
     setActiveIndex(idx);
-    const el = document.getElementById(`project-window-${PROJECTS[idx].id}`);
-    el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+    requestedProject.current = idx;
+    window.clearTimeout(jumpTimer.current);
+    jumpTimer.current = window.setTimeout(() => { requestedProject.current = null; }, 1000);
+    document.getElementById(`project-window-${PROJECTS[idx].id}`)?.scrollIntoView({
+      behavior: motionEnabled ? "smooth" : "instant", block: "start"
+    });
   };
 
   const handleLaunchNext = () => {
@@ -131,16 +122,19 @@ export const ProjectsSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1440px]">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: motionEnabled ? 0.38 : 0, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div>
-            <span className="font-hand text-2xl font-bold text-burnt-orange">
-              Project Forge · {String(PROJECTS.filter(p => p.isCurrent).length).padStart(2, "0")} In Progress · {String(PROJECTS.filter(p => !p.isCurrent).length).padStart(2, "0")} Showcased
-            </span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-hand text-2xl font-bold text-burnt-orange">Project Forge</span>
+              <span className="rounded-full border border-rust/20 bg-[#FBF0DC]/75 px-3 py-1 font-mono text-[10px] font-bold tracking-wide text-rust">
+                {String(PROJECTS.filter(p => p.isCurrent).length).padStart(2, "0")} IN PROGRESS · {String(PROJECTS.filter(p => !p.isCurrent).length).padStart(2, "0")} SHOWCASED
+              </span>
+            </div>
             <h2
               id="projects-heading"
               className="mt-1.5 font-serif text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.08] font-extrabold tracking-[-0.025em] text-chocolate"
@@ -158,7 +152,7 @@ export const ProjectsSection: React.FC = () => {
           </p>
         </motion.div>
 
-        <nav aria-label="Featured engineering trails" className="mt-8 rounded-[22px] border border-rust/20 bg-cream/70 p-4 sm:p-5">
+        <nav aria-label="Featured engineering trails" className="mt-8 rounded-[20px] border border-rust/20 bg-[#FBF0DC]/80 p-4 shadow-[0_6px_18px_rgba(58,29,19,0.05)] sm:p-5">
           <p className="font-hand text-xl font-bold text-burnt-orange">Start with the evidence.</p>
           <p className="mt-1 text-sm leading-relaxed text-chocolate">Three ways into my work, from code quality to applied AI and relational data.</p>
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -204,7 +198,8 @@ export const ProjectsSection: React.FC = () => {
                 <article
                   key={project.id}
                   id={`project-window-${project.id}`}
-                  className="forge-project-card group scroll-mt-24 relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-burnt-orange/55 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]"
+                  data-selected={idx === activeIndex ? "true" : "false"}
+                  className="forge-project-card project-paper group scroll-mt-24 relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] "
                 >
                   {/* Top Browser Chrome Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
@@ -214,7 +209,7 @@ export const ProjectsSection: React.FC = () => {
                       <span className="h-3 w-3 rounded-full bg-golden" />
                     </div>
 
-                    <span className="truncate font-mono text-xs font-medium text-rust">
+                    <span className="min-w-0 max-w-full truncate font-mono text-[11px] font-medium text-rust">
                       {domainLabel}
                     </span>
 
@@ -222,8 +217,8 @@ export const ProjectsSection: React.FC = () => {
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-burnt-orange/40 bg-burnt-orange/12 px-3 py-0.5 text-[11px] font-bold text-burnt-orange">
                         <motion.span
                           aria-hidden="true"
-                          animate={{ rotate: [0, -14, 0] }}
-                          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                          animate={{ rotate: 0 }}
+                          transition={{ duration: 1.8, repeat: 0, ease: "easeInOut" }}
                           className="inline-flex"
                         >
                           <Hammer className="h-3 w-3" />
@@ -239,7 +234,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
 
                   {/* Project Window Body */}
-                  <div className="p-6 sm:p-8">
+                  <div className="p-5 sm:p-8">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-xs font-bold text-burnt-orange">
                         {num} · {project.category}
@@ -249,7 +244,7 @@ export const ProjectsSection: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-serif text-2xl font-extrabold tracking-tight text-chocolate sm:text-3xl">
+                    <h3 className="mt-3 font-serif text-[clamp(1.7rem,3vw,2.25rem)] font-extrabold tracking-tight text-chocolate">
                       {project.title}
                     </h3>
                     <p className="mt-1 text-xs font-bold tracking-wider text-terracotta uppercase">
@@ -265,7 +260,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
 
                     {project.highlight && (
-                      <p className="mt-4 rounded-lg border-l-2 border-burnt-orange bg-peach/30 px-3 py-2 text-sm leading-relaxed text-chocolate">
+                      <p className="mt-5 rounded-lg border-l-2 border-burnt-orange bg-[#FBF0DC]/85 px-4 py-3 text-sm leading-relaxed text-chocolate">
                         <strong>Engineering highlight:</strong> {project.highlight}
                       </p>
                     )}
@@ -372,22 +367,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* RIGHT: Sticky Interactive "Project Forge" Radio Machine (shown only when the two-column layout fits) */}
           <aside className="hidden lg:block lg:sticky lg:top-24 lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[28px] border-2 border-rust/30 bg-cream p-7 shadow-[0_20px_54px_rgba(58,29,19,0.12)]">
+            <div className="forge-console relative overflow-hidden rounded-[24px] border border-rust/35 bg-[#FBF0DC] p-6 shadow-[0_18px_45px_rgba(58,29,19,0.13)]">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-hand text-xl font-bold text-burnt-orange">
                   <motion.span
                     aria-hidden="true"
-                    animate={{ scale: [1, 1.35, 1], opacity: [0.65, 1, 0.65] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 2, repeat: 0, ease: "easeInOut" }}
                     className="h-2 w-2 rounded-full bg-burnt-orange"
                   />
                   Project Forge · Active Feed
                 </span>
                 <motion.span
                   key={activeIndex}
-                  initial={{ scale: 0.85, opacity: 0.6 }}
+                  initial={motionEnabled ? { opacity: 0.6 } : false}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                  transition={{ duration: motionEnabled ? 0.2 : 0 }}
                   className="rounded-full bg-burnt-orange px-3 py-1 font-mono text-xs font-bold text-cream"
                 >
                   {String(activeIndex + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
@@ -424,6 +419,7 @@ export const ProjectsSection: React.FC = () => {
                       type="button"
                       onClick={() => scrollToProject(idx)}
                       aria-pressed={isSelected}
+                      aria-controls={`project-window-${proj.id}`}
                       className={[
                         "relative isolate cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
                         isSelected
@@ -433,8 +429,8 @@ export const ProjectsSection: React.FC = () => {
                     >
                       {isSelected && (
                         <motion.span
-                          layoutId="forge-active-pill"
-                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          layoutId={motionEnabled ? "forge-active-pill" : undefined}
+                          transition={{ duration: motionEnabled ? 0.25 : 0, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute inset-0 -z-10 rounded-full bg-chocolate"
                         />
                       )}

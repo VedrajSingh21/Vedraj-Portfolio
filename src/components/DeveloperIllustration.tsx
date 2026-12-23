@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { motion } from "motion/react";
+import { useMotionEnabled } from "../motionPolicy";
 
 export type CharacterStoryState =
   | "working"
@@ -38,6 +39,7 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
   chairRef,
   onForegroundChange,
 }) => {
+  const motionEnabled = useMotionEnabled();
   const [storyState, setStoryState] = useState<CharacterStoryState>("working");
 
   const rootRef = useRef<SVGGElement>(null);
@@ -66,15 +68,8 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
   const lightbulbRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) {
-      setStoryState("working");
-      onForegroundChange?.(false);
-      return;
-    }
-
+    let observer: IntersectionObserver | undefined;
+    let visibilityListener: (() => void) | undefined;
     const ctx = gsap.context(() => {
       // Resting desk positions beside the laptop, bottom edge flush with desk top (y=368)
       gsap.set(notebookClosedRef.current, {
@@ -106,7 +101,22 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         svgOrigin: "640 32",
       });
 
-      const tl = gsap.timeline({ repeat: -1 });
+      if (!motionEnabled) {
+        setStoryState("working");
+        onForegroundChange?.(false);
+        return;
+      }
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.15 });
+      // The complete character story remains intact, but pauses when it is not visible.
+      let inView = true;
+      const syncPlayback = () => tl.paused(!inView || document.hidden);
+      observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayback();
+      }, { threshold: 0.05 });
+      if (rootRef.current) observer.observe(rootRef.current);
+      visibilityListener = syncPlayback;
+      document.addEventListener("visibilitychange", syncPlayback);
 
       // =========================================================
       // STATE 1: WORKING AT THE DESK (0s -> 5.0s)
@@ -543,8 +553,12 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         .call(() => onForegroundChange?.(false), [], 20.75);
     }, rootRef);
 
-    return () => ctx.revert();
-  }, [chairRef, onForegroundChange]);
+    return () => {
+      observer?.disconnect();
+      if (visibilityListener) document.removeEventListener("visibilitychange", visibilityListener);
+      ctx.revert();
+    };
+  }, [chairRef, onForegroundChange, motionEnabled]);
 
   const isSmiling = storyState === "breakthrough";
 
@@ -809,11 +823,11 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
           {/* Eyes + Motion Eyelids Blink */}
           <g ref={eyesRef}>
             <motion.g
-              animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+              animate={motionEnabled ? { scaleY: [1, 1, 0.1, 1, 1] } : { scaleY: 1 }}
               transition={{
                 duration: 4.6,
                 times: [0, 0.91, 0.94, 0.97, 1],
-                repeat: Infinity,
+                repeat: motionEnabled ? Infinity : 0,
                 ease: "easeInOut",
               }}
               style={{ transformOrigin: "640px 174px" }}
