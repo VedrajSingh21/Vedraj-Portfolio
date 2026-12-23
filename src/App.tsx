@@ -3,6 +3,7 @@ import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Analytics } from "@vercel/analytics/react";
 import { HeroSection } from "./components/HeroSection";
 import { IntroSequence } from "./components/IntroSequence";
 import { Navbar } from "./components/Navbar";
@@ -123,6 +124,7 @@ export const App: React.FC = () => {
           <ContactSection />
         </main>
         <Footer />
+        <Analytics />
       </div>
     </MotionConfig>
   );
