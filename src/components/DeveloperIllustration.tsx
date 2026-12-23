@@ -573,27 +573,27 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
       <defs>
         {/* Hand-inked editorial palette: left-hand desk light and restrained tonal shading. */}
         <linearGradient id="dev-skin" x1="0" y1="0" x2="1" y2=".9" gradientUnits="objectBoundingBox">
-          <stop offset="0" stopColor="#E3B28A" />
-          <stop offset=".5" stopColor="#CA9068" />
-          <stop offset="1" stopColor="#B77451" />
+          <stop offset="0" stopColor="#E1A979" />
+          <stop offset=".5" stopColor="#C58B60" />
+          <stop offset="1" stopColor="#A76A45" />
         </linearGradient>
         <linearGradient id="dev-jacket" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop offset="0" stopColor="#73806A" />
-          <stop offset=".52" stopColor="#53604B" />
-          <stop offset="1" stopColor="#394536" />
+          <stop offset="0" stopColor="#45413D" />
+          <stop offset=".52" stopColor="#33302F" />
+          <stop offset="1" stopColor="#211F20" />
         </linearGradient>
         <linearGradient id="dev-sleeve" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop offset="0" stopColor="#697660" />
-          <stop offset="1" stopColor="#404B3B" />
+          <stop offset="0" stopColor="#423E3D" />
+          <stop offset="1" stopColor="#292627" />
         </linearGradient>
         <linearGradient id="dev-trousers" x1="0" y1="0" x2="1" y2=".8" gradientUnits="objectBoundingBox">
           <stop offset="0" stopColor="#4C4037" />
           <stop offset="1" stopColor="#302720" />
         </linearGradient>
         <linearGradient id="dev-hair" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop offset="0" stopColor="#493024" />
-          <stop offset=".55" stopColor="#30221B" />
-          <stop offset="1" stopColor="#211712" />
+          <stop offset="0" stopColor="#39312D" />
+          <stop offset=".55" stopColor="#25211F" />
+          <stop offset="1" stopColor="#171515" />
         </linearGradient>
       </defs>
 
@@ -602,65 +602,71 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
             The hip pivots remain at the original animation coordinates. */}
         <g id="character-legs" stroke="#322820" strokeWidth="2.1" strokeLinejoin="round">
           <g ref={leftLegRef}>
-            <path d="M596 351 Q613 345 634 353 L631 404 Q629 427 628 454 L606 456 Q602 426 600 408 Z" fill="url(#dev-trousers)" />
-            <path d="M612 361 Q608 397 613 430 L615 450" stroke="#776252" strokeWidth="1.5" fill="none" opacity=".65" />
-            <path d="M605 451 L628 451 L632 458 Q640 463 636 468 L598 468 Q593 467 597 461 Z" fill="#544339" />
-            <path d="M597 466 L637 466 L636 471 L598 471 Q593 470 597 466 Z" fill="#E5C6A4" />
-            <path d="M615 456 L626 458 M612 459 L624 461" stroke="#D4A97E" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M603 351 Q616 347 634 353 L630 404 Q628 429 626 454 L610 456 Q606 429 604 408 Z" fill="url(#dev-trousers)" />
+            <path d="M617 361 Q612 397 616 430 L617 450" stroke="#776252" strokeWidth="1.5" fill="none" opacity=".65" />
+            <path d="M608 452 L626 452 L630 458 Q636 463 632 468 L604 468 Q598 467 602 461 Z" fill="#544339" />
+            <path d="M602 466 L633 466 L632 471 L603 471 Q599 470 602 466 Z" fill="#E5C6A4" />
+            <path d="M616 456 L625 458 M614 459 L623 461" stroke="#D4A97E" strokeWidth="1.2" strokeLinecap="round" />
           </g>
           <g ref={rightLegRef}>
-            <path d="M646 353 Q664 345 683 351 L679 409 Q674 431 674 455 L652 456 Q649 428 649 405 Z" fill="url(#dev-trousers)" />
-            <path d="M661 361 Q665 399 659 430 L658 450" stroke="#776252" strokeWidth="1.5" fill="none" opacity=".55" />
-            <path d="M652 451 L675 451 L683 459 Q691 463 686 468 L648 468 Q643 467 646 461 Z" fill="#544339" />
-            <path d="M646 466 L687 466 L686 471 L647 471 Q642 470 646 466 Z" fill="#E5C6A4" />
-            <path d="M663 456 L674 458 M660 459 L672 461" stroke="#D4A97E" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M646 353 Q664 347 677 351 L675 409 Q671 431 670 455 L654 456 Q651 428 651 405 Z" fill="url(#dev-trousers)" />
+            <path d="M663 361 Q665 399 661 430 L660 450" stroke="#776252" strokeWidth="1.5" fill="none" opacity=".55" />
+            <path d="M654 452 L671 452 L678 459 Q684 463 680 468 L650 468 Q646 467 650 461 Z" fill="#544339" />
+            <path d="M649 466 L681 466 L680 471 L650 471 Q645 470 649 466 Z" fill="#E5C6A4" />
+            <path d="M663 456 L671 458 M661 459 L670 461" stroke="#D4A97E" strokeWidth="1.2" strokeLinecap="round" />
           </g>
         </g>
 
-        {/* Tailored olive overshirt: a quiet complementary color against the terracotta desk.
-            Broad but relaxed shoulders, tapering into a natural waist. */}
+        {/* Slim charcoal blazer over a plain ivory crew-neck tee.
+            Sculpted shoulders and a narrower waist keep the adult silhouette. */}
         <g ref={torsoRef}>
-          <path d="M557 277 Q570 258 605 252 L622 247 L658 247 L675 252 Q710 257 723 277
-                   L711 318 Q696 347 691 367 Q640 375 589 367 Q584 347 569 318 Z"
-            fill="url(#dev-jacket)" stroke="#302A23" strokeWidth="2.6" strokeLinejoin="round" />
-          <path d="M622 250 L640 274 L658 250 Q647 246 640 245 Q632 246 622 250 Z" fill="#D8BE9D" stroke="#3D382E" strokeWidth="1.7" />
-          <path d="M605 254 L622 246 L642 274 L626 281 L609 270 Z" fill="#879078" stroke="#3D483A" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M658 246 L675 254 L671 270 L654 281 L638 274 Z" fill="#69745F" stroke="#3D483A" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M640 276 L641 368 M644 280 L645 365" stroke="#313A2E" strokeWidth="1.4" fill="none" opacity=".75" />
-          <path d="M579 290 Q591 306 591 329 M701 290 Q689 309 690 330 M601 350 Q617 355 630 353 M650 353 Q666 355 680 350" stroke="#364333" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity=".68" />
-          <path d="M582 267 Q607 255 616 253 M590 310 Q604 313 617 310" stroke="#A2AB8B" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity=".6" />
-          <path d="M665 291 L690 289 L689 311 Q677 319 665 311 Z" fill="#59684F" stroke="#3B4836" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M665 292 L690 290 M676 295 L676 302" stroke="#9DA887" strokeWidth="1" fill="none" opacity=".7" />
-          {[291,313,335,357].map(y => <circle key={y} cx="642" cy={y} r="1.6" fill="#D1B38E" stroke="#3C4434" strokeWidth=".5" />)}
-          <path d="M589 363 Q641 370 691 363" stroke="#333B2F" strokeWidth="1.7" fill="none" />
+          <path d="M568 277 Q579 261 604 254 L623 247 L657 247 L676 254 Q701 261 712 277
+                   L701 319 Q688 345 678 366 Q640 372 602 366 Q592 345 579 319 Z"
+            fill="url(#dev-jacket)" stroke="#252122" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M616 251 Q640 260 664 251 L658 302 L650 368 L630 368 L621 301 Z"
+            fill="#F8E7CD" stroke="#CDB89B" strokeWidth="1.3" strokeLinejoin="round" />
+          <path d="M618 252 Q640 269 662 252 L662 258 Q640 274 618 258 Z"
+            fill="#D9C8AA" opacity=".7" />
+          <path d="M605 253 L619 247 L632 278 L625 294 L636 368 L618 346 L607 301 L613 286 L600 278 Z"
+            fill="#494242" stroke="#221F20" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M661 247 L675 253 L680 278 L667 286 L673 301 L662 346 L644 368 L655 294 L648 278 Z"
+            fill="#3E383A" stroke="#221F20" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M578 275 Q595 264 606 261 M703 277 Q689 265 675 261 M600 331 Q610 346 618 350"
+            stroke="#77716D" strokeWidth="1.35" opacity=".62" fill="none" strokeLinecap="round"/>
+          <path d="M669 300 L687 298 M663 338 L685 336 M595 336 L615 338"
+            stroke="#171718" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M670 302 L687 300 M663 340 L685 338 M595 338 L615 340"
+            stroke="#6D6662" strokeWidth=".9" strokeLinecap="round" fill="none" opacity=".62" />
+          <circle cx="657" cy="345" r="2" fill="#1B191A" stroke="#625B59" strokeWidth=".75" />
+          <path d="M604 364 Q640 369 678 364" stroke="#211F20" strokeWidth="1.5" fill="none" />
         </g>
 
         {/* Articulated sleeves with overlap at elbow joints, cuffs and individual finger marks.
             Keep the original shoulder/elbow pivots so typing and writing stay connected. */}
         <g ref={leftUpperArmRef}>
-          <path d="M560 266 Q549 269 542 281 Q528 302 530 326 L550 332 Q552 306 570 284 Q574 273 560 266Z"
+          <path d="M567 270 Q554 270 547 283 Q534 303 533 326 L548 331 Q551 308 575 285 Q578 275 567 270Z"
             fill="url(#dev-sleeve)" stroke="#302A23" strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M552 279 Q541 297 539 315" stroke="#96A184" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".68" />
+          <path d="M560 282 Q547 300 542 317" stroke="#77716C" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".68" />
           <g ref={leftForearmRef}>
-            <circle cx="540" cy="326" r="10" fill="#56624F" />
-            <path d="M530 322 Q530 343 546 352 Q559 361 576 361 L594 359 L594 343 L569 343 Q555 343 551 324 Z"
+            <circle cx="540" cy="326" r="10" fill="#363233" />
+            <path d="M533 323 Q534 342 548 351 Q559 359 576 359 L594 357 L594 345 L570 345 Q557 344 548 324 Z"
               fill="url(#dev-sleeve)" stroke="#302A23" strokeWidth="2.1" strokeLinejoin="round" />
-            <path d="M537 330 Q546 349 566 351" stroke="#98A184" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".6" />
-            <path d="M580 343 L595 343 L596 359 L580 360 Z" fill="#77856B" stroke="#364033" strokeWidth="1.4" />
+            <path d="M537 330 Q546 349 566 351" stroke="#6E6764" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".6" />
+            <path d="M582 345 L595 345 L596 357 L582 358 Z" fill="#3C3838" stroke="#211F21" strokeWidth="1.4" />
             <path d="M594 344 Q601 342 606 346 L616 352 Q620 355 616 359 L600 360 Q595 360 592 356 Z" fill="url(#dev-skin)" stroke="#5C3928" strokeWidth="1.6" strokeLinejoin="round" />
             <path d="M603 349 L611 353 M602 353 L610 356" stroke="#8B573D" strokeWidth="1" strokeLinecap="round" />
           </g>
         </g>
         <g ref={rightUpperArmRef}>
-          <path d="M720 266 Q731 269 738 281 Q752 302 750 326 L730 332 Q728 306 710 284 Q706 273 720 266Z"
+          <path d="M713 270 Q726 270 733 283 Q746 303 747 326 L732 331 Q729 308 705 285 Q702 275 713 270Z"
             fill="url(#dev-sleeve)" stroke="#302A23" strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M728 279 Q739 297 741 315" stroke="#89977C" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity=".65" />
+          <path d="M720 282 Q733 300 738 317" stroke="#706865" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity=".65" />
           <g ref={rightForearmRef}>
-            <circle cx="740" cy="326" r="10" fill="#4B5746" />
-            <path d="M750 322 Q750 343 734 352 Q721 361 704 361 L686 359 L686 343 L711 343 Q725 343 729 324 Z"
+            <circle cx="740" cy="326" r="10" fill="#302D2F" />
+            <path d="M747 323 Q746 342 732 351 Q721 359 704 359 L686 357 L686 345 L710 345 Q723 344 732 324 Z"
               fill="url(#dev-sleeve)" stroke="#302A23" strokeWidth="2.1" strokeLinejoin="round" />
-            <path d="M743 330 Q734 349 714 351" stroke="#89977C" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".55" />
-            <path d="M700 343 L685 343 L684 359 L700 360 Z" fill="#67755E" stroke="#364033" strokeWidth="1.4" />
+            <path d="M743 330 Q734 349 714 351" stroke="#706865" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".55" />
+            <path d="M698 345 L685 345 L684 357 L698 358 Z" fill="#363233" stroke="#211F21" strokeWidth="1.4" />
             <path d="M686 344 Q679 342 674 346 L664 352 Q660 355 664 359 L680 360 Q685 360 688 356 Z" fill="url(#dev-skin)" stroke="#5C3928" strokeWidth="1.6" strokeLinejoin="round" />
             <path d="M677 349 L669 353 M678 353 L670 356" stroke="#8B573D" strokeWidth="1" strokeLinecap="round" />
           </g>
@@ -670,20 +676,20 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
             Smaller head, quieter expression, fine outlines and warmer natural skin tones. */}
         <path d="M623 217 L623 250 Q640 262 657 250 L657 217 Z" fill="url(#dev-skin)" stroke="#5C3928" strokeWidth="1.9" />
         <path d="M624 222 Q640 240 656 222 L656 234 Q640 244 624 235 Z" fill="#986043" opacity=".62" />
-        <path d="M613 254 L623 246 Q640 262 657 246 L668 254" stroke="#3D483A" strokeWidth="1.7" fill="none" />
+        <path d="M613 254 L623 246 Q640 262 657 246 L668 254" stroke="#2A2526" strokeWidth="1.7" fill="none" />
         <g ref={headRef}>
           <path d="M602 173 Q589 168 589 183 Q590 195 602 195" fill="#C48A63" stroke="#62412E" strokeWidth="1.8" />
           <path d="M678 173 Q691 168 691 182 Q690 195 678 195" fill="#AE704C" stroke="#62412E" strokeWidth="1.8" />
           <path d="M597 176 Q593 181 599 187 M683 176 Q687 181 681 187" stroke="#925B3E" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-          <path d="M598 160 Q598 135 612 126 Q640 109 668 126 Q682 137 682 160
-                   L679 185 Q676 205 661 218 L650 226 Q640 231 630 226 L619 219 Q604 209 601 187 Z"
+          <path d="M599 160 Q599 135 613 126 Q640 110 667 126 Q681 138 681 161
+                   L677 187 Q674 205 659 217 L648 225 Q640 229 632 225 L621 217 Q606 205 603 187 Z"
             fill="url(#dev-skin)" stroke="#543629" strokeWidth="2.1" strokeLinejoin="round" />
           {/* Angular but natural cheekbone and jaw planes, not an oversized circular face. */}
           <path d="M667 133 Q683 146 679 176 L676 193 Q671 211 650 225 L641 228 Q649 214 656 206 Q666 193 667 175 Z"
             fill="#A96C4C" opacity=".23" />
           <path d="M606 161 Q603 181 610 194 Q615 205 625 211" stroke="#F0C69D" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity=".58"/>
           <path d="M611 192 Q619 196 626 193 M654 193 Q662 196 670 191" stroke="#A46549" strokeWidth="1.2" fill="none" opacity=".55" strokeLinecap="round" />
-          <path d="M610 161 Q619 157 629 161 M651 161 Q661 157 670 161"
+          <path d="M610 161 Q619 156 629 160 M651 160 Q661 156 670 161"
             stroke="#3C2A22" strokeWidth="2.5" strokeLinecap="round" fill="none" />
 
           {/* Focused almond-shaped eyes; preserve the blink animation's original pivot. */}
@@ -701,35 +707,32 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
               <circle cx="661" cy="172.3" r=".95" fill="#FFF1DC" />
             </motion.g>
           </g>
-          {/* Fine rounded rectangular acetate frames, no oversized circles. */}
-          <path d="M606 165 Q620 162 634 166 L633 178 Q632 184 625 185 L614 185 Q608 184 607 178 Z
-                   M646 166 Q660 162 674 165 L673 178 Q672 184 666 185 L655 185 Q648 184 647 178 Z"
-            fill="#F5DEBD" fillOpacity=".09" stroke="#352720" strokeWidth="2.1" strokeLinejoin="round" />
-          <path d="M634 169 Q640 166 646 169 M606 168 L599 166 M674 168 L681 166"
-            stroke="#352720" strokeWidth="1.9" strokeLinecap="round" fill="none" />
-          <path d="M611 167 L618 166 M651 167 L658 166" stroke="#FBE8CA" strokeWidth="1.2" strokeLinecap="round" opacity=".78" />
           <path d="M639 174 Q637 183 634 189 Q638 192 644 190 M644 190 Q646 188 648 189"
             stroke="#936046" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M628 197 Q634 194 639 196 Q644 194 652 197" stroke="#61412F" strokeWidth="1.5" strokeLinecap="round" opacity=".78" fill="none" />
+          <path d="M624 212 Q632 220 640 221 Q648 220 656 212" stroke="#674631" strokeWidth="1.55" strokeLinecap="round" opacity=".53" fill="none" />
+          <path d="M635 213 Q640 215 645 213" stroke="#674631" strokeWidth="1.35" strokeLinecap="round" opacity=".58" fill="none" />
           {isSmiling ? (
             <g>
               <path d="M628 200 Q640 205 652 199 Q647 211 639 210 Q632 209 628 200Z" fill="#70432E" stroke="#65412E" strokeWidth=".8" />
               <path d="M631 201 Q640 204 649 201 L647 205 Q640 207 633 204 Z" fill="#F4DDBD" />
             </g>
           ) : (
-            <path d="M630 202 Q639 204 650 201 M636 207 Q641 209 645 207" stroke="#75482F" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+            <path d="M630 202 Q640 206 650 202 M636 207 Q641 209 645 207" stroke="#75482F" strokeWidth="1.5" strokeLinecap="round" fill="none" />
           )}
           <path d="M628 218 Q640 222 651 217" stroke="#B17A54" strokeWidth="1.1" opacity=".55" fill="none" strokeLinecap="round" />
 
-          {/* Adult swept hairstyle with understated brush strokes and a tapered sides. */}
-          <path d="M597 170 Q590 158 592 144 Q590 128 602 117 Q609 104 624 104
-                   Q639 98 653 104 Q669 103 678 114 Q691 123 688 143 L683 168 L676 158
-                   L675 143 Q668 136 660 130 Q650 143 633 146 Q616 145 607 154 L604 168 Z"
-            fill="url(#dev-hair)" stroke="#261B15" strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M601 139 Q610 115 634 113 Q648 109 663 119 M607 143 Q622 132 643 131 Q655 129 663 121
-                   M672 129 Q681 138 679 152" stroke="#79523B" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity=".65" />
-          <path d="M617 112 Q633 104 648 109 M610 122 Q621 115 633 116"
-            stroke="#A37450" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity=".48" />
-          <path d="M602 154 L600 163 M678 150 L681 163" stroke="#2A1D17" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Reference-inspired black quiff: lifted front, swept top and tapered sides. */}
+          <path d="M598 170 Q591 159 593 143 Q587 130 596 117 Q604 103 621 98
+                   Q636 88 654 91 Q670 89 681 104 Q694 114 689 137 L683 167 L677 158
+                   L675 140 Q666 128 651 126 Q635 126 622 139 Q611 146 607 156 L605 167 Z"
+            fill="url(#dev-hair)" stroke="#211C1B" strokeWidth="2.1" strokeLinejoin="round" />
+          <path d="M598 133 Q607 110 631 105 Q652 99 672 109 M602 140 Q615 119 638 115 Q655 109 676 120
+                   M612 132 Q632 119 650 120 M680 129 Q683 142 680 153"
+            stroke="#51443C" strokeWidth="1.65" fill="none" strokeLinecap="round" opacity=".75" />
+          <path d="M614 109 Q633 98 651 101 M623 114 Q640 104 661 109"
+            stroke="#756052" strokeWidth="1.05" fill="none" strokeLinecap="round" opacity=".48" />
+          <path d="M602 153 L601 163 M678 150 L681 163" stroke="#211B19" strokeWidth="2.8" strokeLinecap="round" />
         </g>
 
         {/* Small Artistic Warm Amber Lightbulb Accent (State 6: Breakthrough) */}
