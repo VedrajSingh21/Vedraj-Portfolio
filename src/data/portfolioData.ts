@@ -22,6 +22,8 @@ export interface ProjectItem {
   liveUrl?: string;
   evidenceUrl?: string;
   evidenceLabel?: string;
+  resourceUrl?: string;
+  resourceLabel?: string;
   highlight?: string;
   year: string;
   metric: string;
@@ -100,7 +102,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/VedrajSingh21/workee",
     year: "2026",
     metric: "In Active Development",
-    highlight: "Implemented local scanning, Python AST analysis, static quality checks and pytest task generation; AI reasoning remains optional and permission-gated.",
+    highlight: "Combines Python AST and JavaScript/TypeScript static checks with executable pytest generation, diff-scoped PR review and reproducible task packages. Offline analysis is deterministic; AI reasoning is optional and permission-gated.",
     evidenceUrl: "https://github.com/VedrajSingh21/workee#4-current-verified-implementation-status",
     evidenceLabel: "Implementation & validation",
     isCurrent: true,
@@ -119,7 +121,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://root-shala.vercel.app/",
     year: "2026",
     metric: "Live Web App",
-    highlight: "Led role-based dashboard and administrative module implementation, connecting Firebase data with Gemini-assisted timetable drafting and document extraction.",
+    highlight: "Built role-specific dashboards and administrative workflows around Firebase, with constraint-based timetable drafting and Gemini-assisted document extraction. The repository includes a guide for its demo roles.",
     evidenceUrl: "https://github.com/VedrajSingh21/RootShala#readme",
     evidenceLabel: "Architecture & demo guide",
     accentColor: "#B95B35",
@@ -137,9 +139,11 @@ export const PROJECTS: ProjectItem[] = [
       "https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset",
     year: "2026",
     metric: "19,800 Records",
-    highlight: "Built a deterministic, seed-based synthetic data generator for six tables and verified zero orphan foreign keys. Published under CC BY 4.0.",
-    evidenceUrl: "https://www.kaggle.com/datasets/vedrajsingh/devdata-01-synthetic-saas-dataset",
-    evidenceLabel: "Dataset on Kaggle",
+    highlight: "Built a deterministic, seed-based generator for six related tables. The published audit reports 19,800 rows, zero duplicate primary keys, zero orphan foreign keys and zero cross-tenant ticket leakage.",
+    evidenceUrl: "https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/blob/main/docs/DATA_QUALITY_REPORT.md",
+    evidenceLabel: "Data quality audit",
+    resourceUrl: "https://www.kaggle.com/datasets/vedrajsingh/devdata-01-synthetic-saas-dataset",
+    resourceLabel: "Dataset on Kaggle",
     accentColor: "#71351F",
   },
   {
@@ -154,7 +158,10 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/VedrajSingh21/Yojana-Saathi",
     liveUrl: "https://yojana-saathi-neon.vercel.app",
     year: "2026",
-    metric: "Live Web App",
+    metric: "Civic-tech Prototype",
+    highlight: "Implemented a hash-routed React prototype with scheme discovery, eligibility comparisons, family views and language-aware navigation. It is not an official government service.",
+    evidenceUrl: "https://github.com/VedrajSingh21/Yojana-Saathi/blob/main/src/App.jsx",
+    evidenceLabel: "Application workflow",
     accentColor: "#E99A37",
   },
   {
@@ -169,7 +176,10 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/VedrajSingh21/Employee-management-system",
     liveUrl: "https://employee-management-system-theta-blue.vercel.app/",
     year: "2026",
-    metric: "Live on Vercel",
+    metric: "Admin & Employee Roles",
+    highlight: "Designed an administrator-to-employee task lifecycle with status transitions, Supabase data persistence and a local demo fallback. The repository documents auth and database-policy hardening required before real employee data is used.",
+    evidenceUrl: "https://github.com/VedrajSingh21/Employee-management-system#how-it-works",
+    evidenceLabel: "Task workflow",
     accentColor: "#C94D20",
   },
   {
@@ -183,7 +193,10 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["TypeScript", "Gemini API", "Multimodal", "Web UI"],
     repoUrl: "https://github.com/VedrajSingh21/OUTFYT",
     year: "2026",
-    metric: "Gemini API App",
+    metric: "Multimodal Prototype",
+    highlight: "Explored Gemini live-session integration through a dedicated client and Live Mirror UI, alongside the conversational styling experience.",
+    evidenceUrl: "https://github.com/VedrajSingh21/OUTFYT/blob/main/src/app/pages/LiveMirror.tsx",
+    evidenceLabel: "Live Mirror implementation",
     accentColor: "#E6B45D",
   },
   {
@@ -213,7 +226,10 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/VedrajSingh21/Apple-clone",
     liveUrl: "https://apple-clone-five-omega.vercel.app",
     year: "2026",
-    metric: "Live Web App",
+    metric: "Frontend Craft Study",
+    highlight: "Separated the product grid, hero, navigation and Apple TV slider into reusable React components for a focused interaction and composition exercise.",
+    evidenceUrl: "https://github.com/VedrajSingh21/Apple-clone/blob/main/src/App.jsx",
+    evidenceLabel: "Component structure",
     accentColor: "#71351F",
   },
 ];
