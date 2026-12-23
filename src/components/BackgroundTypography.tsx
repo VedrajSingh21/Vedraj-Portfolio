@@ -31,7 +31,8 @@ export const BackgroundTypography: React.FC<BackgroundTypographyProps> = ({
         className="relative flex w-full flex-col items-center will-change-transform"
       >
         <div
-          className="font-serif text-[clamp(6.8rem,16.8vw,19.5rem)] leading-[0.85] font-black tracking-[-0.042em] whitespace-nowrap select-none"
+          data-background-word="resourceful"
+          className="font-serif text-[14.4vw] md:text-[clamp(6.8rem,16.8vw,19.5rem)] leading-[0.85] font-black tracking-[-0.042em] whitespace-nowrap select-none"
           style={{
             fontVariationSettings: '"opsz" 144',
             textShadow: "0 6px 24px rgba(113, 53, 31, 0.08)",
