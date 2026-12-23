@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Github, Linkedin, Menu, X, Pause, Play } from "lucide-react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "../data/portfolioData";
 
 interface NavbarProps {
   activeSection: string;
   motionEnabled: boolean;
-  systemReduced: boolean;
-  onToggleMotion: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, motionEnabled, systemReduced, onToggleMotion }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, motionEnabled }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -224,14 +222,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, motionEnabled, sy
             <Linkedin className="h-4 w-4 sm:h-4.5 sm:w-4.5" strokeWidth={1.9} />
           </motion.a>
 
-          <button type="button" onClick={onToggleMotion}
-            aria-pressed={!motionEnabled}
-            disabled={systemReduced}
-            aria-label={systemReduced ? "Motion reduced by system preference" : motionEnabled ? "Pause decorative motion" : "Resume decorative motion"}
-            title={systemReduced ? "Your system prefers reduced motion" : motionEnabled ? "Pause decorative motion" : "Resume decorative motion"}
-            className="hidden h-8.5 w-8.5 items-center justify-center rounded-full border border-rust/25 bg-cream/65 text-chocolate hover:bg-peach disabled:opacity-60 min-[380px]:inline-flex sm:h-9 sm:w-9">
-            {motionEnabled ? <Pause aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className="h-4 w-4" />}
-          </button>
           {/* Mobile Menu Toggle */}
           <button
             type="button"
@@ -278,10 +268,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, motionEnabled, sy
                   </a>
                 );
               })}
-              <button type="button" aria-pressed={!motionEnabled} onClick={onToggleMotion} disabled={systemReduced}
-                className="rounded-xl border border-rust/20 px-4 py-2.5 text-left text-sm font-semibold text-rust min-[380px]:hidden">
-                {systemReduced ? "Motion reduced by system preference" : motionEnabled ? "Pause decorative motion" : "Resume decorative motion"}
-              </button>
             </div>
           </motion.div>
         )}
