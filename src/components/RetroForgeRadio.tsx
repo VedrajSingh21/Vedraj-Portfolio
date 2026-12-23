@@ -1,5 +1,7 @@
 import React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+
+import { useMotionEnabled } from "../motionPolicy";
 
 interface RetroForgeRadioProps {
   projectId: string;
@@ -16,7 +18,7 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
   activeIndex,
   leverPulled,
 }) => {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = !useMotionEnabled();
   const titleFontSize = projectTitle.length > 11 ? "14.5" : "17";
   const tuningRotation = activeIndex * 34 - 45;
 
@@ -239,11 +241,11 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
           strokeDasharray="8 6"
           strokeLinecap="round"
           animate={
-            prefersReducedMotion ? undefined : { strokeDashoffset: [0, -28] }
+            prefersReducedMotion || !leverPulled ? { strokeDashoffset: 0 } : { strokeDashoffset: [0, -28] }
           }
           transition={{
-            duration: 1.2,
-            repeat: Infinity,
+            duration: 0.3,
+            repeat: 0,
             ease: "linear",
           }}
         />
@@ -421,12 +423,12 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
           fill="url(#amberPhosphorGlow)"
           animate={
             prefersReducedMotion
-              ? undefined
-              : { opacity: leverPulled ? [0.55, 1, 0.85] : [0.76, 0.92, 0.76] }
+              ? { opacity: 0.85 }
+              : { opacity: leverPulled ? [0.82, 1, 0.85] : 0.85 }
           }
           transition={{
-            duration: leverPulled ? 0.38 : 2.6,
-            repeat: leverPulled ? 0 : Infinity,
+            duration: prefersReducedMotion ? 0 : 0.24,
+            repeat: 0,
             ease: "easeInOut",
           }}
         />
@@ -450,8 +452,8 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
         <motion.g
           key={`flicker-${projectId}`}
           initial={prefersReducedMotion ? false : { opacity: 0.45 }}
-          animate={{ opacity: [0.45, 0.98, 0.72, 1] }}
-          transition={{ duration: 0.28, times: [0, 0.3, 0.55, 1] }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
         >
           <text
             x="225"
@@ -482,7 +484,7 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -5 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
               {projectTitle}
             </motion.text>
@@ -563,9 +565,9 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
 
         <motion.g
           animate={
-            prefersReducedMotion ? undefined : { rotate: tuningRotation }
+            { rotate: tuningRotation }
           }
-          transition={{ type: "spring", stiffness: 220, damping: 20 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: "168px 164px" }}
         >
           <circle
@@ -659,12 +661,12 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
           fill={leverPulled ? "#FFBE5C" : "#E99A37"}
           animate={
             prefersReducedMotion
-              ? undefined
-              : { opacity: leverPulled ? [0.6, 1, 0.8] : [0.75, 1, 0.75] }
+              ? { opacity: 1 }
+              : { opacity: leverPulled ? [0.8, 1, 0.8] : 0.8 }
           }
           transition={{
-            duration: leverPulled ? 0.35 : 2.2,
-            repeat: leverPulled ? 0 : Infinity,
+            duration: prefersReducedMotion ? 0 : 0.24,
+            repeat: 0,
             ease: "easeInOut",
           }}
         />
@@ -706,13 +708,11 @@ export const RetroForgeRadio: React.FC<RetroForgeRadioProps> = ({
         <motion.g
           animate={
             prefersReducedMotion
-              ? undefined
-              : { rotate: leverPulled ? 26 : [0, 0.9, 0, -0.6, 0] }
+              ? { rotate: 0 }
+              : { rotate: leverPulled ? 8 : 0 }
           }
           transition={
-            leverPulled
-              ? { type: "spring", stiffness: 280, damping: 16 }
-              : { duration: 7, repeat: Infinity, ease: "easeInOut" }
+            { duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }
           }
           style={{ transformOrigin: "335px 119px" }}
         >

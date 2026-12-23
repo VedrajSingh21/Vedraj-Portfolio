@@ -1,8 +1,10 @@
+import { useMotionEnabled } from "../motionPolicy";
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 
 export const ContactSection: React.FC = () => {
+  const motionEnabled = useMotionEnabled();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -24,8 +26,8 @@ export const ContactSection: React.FC = () => {
       {/* Subtle warm radial glow behind CTA (gentle breathing loop) */}
       <motion.div
         aria-hidden="true"
-        animate={{ scale: [1, 1.1, 1], opacity: [0.65, 1, 0.65] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ opacity: 0.85 }}
+        transition={{ duration: motionEnabled ? 0.3 : 0 }}
         className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-burnt-orange/15 blur-3xl"
       />
       {/* =========================================================
@@ -34,10 +36,10 @@ export const ContactSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <motion.div
           data-bird-perch="contact"
-          initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: motionEnabled ? 0.38 : 0, ease: [0.16, 1, 0.3, 1] }}
           className="relative inline-block"
         >
           <h2
@@ -54,10 +56,7 @@ export const ContactSection: React.FC = () => {
             href="mailto:vedraj.singh.in@gmail.com"
             whileHover={{ scale: 1.1, rotate: -6 }}
             whileTap={{ scale: 0.95 }}
-            animate={{ y: [0, -5, 0] }}
-            transition={{
-              y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
-            }}
+            transition={{ duration: motionEnabled ? 0.2 : 0 }}
             className="absolute top-1/2 left-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-chocolate bg-amber text-xs font-extrabold text-chocolate no-underline shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-28 sm:w-28 sm:text-base"
           >
             Hire Me
@@ -82,10 +81,10 @@ export const ContactSection: React.FC = () => {
 
         {/* Contact Pills */}
         <motion.div
-          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: motionEnabled ? 0.38 : 0, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
         >
           <div className="inline-flex items-center overflow-hidden rounded-full border border-peach/35 bg-chocolate transition-colors hover:border-amber">

@@ -1,3 +1,4 @@
+import { useMotionEnabled } from "../motionPolicy";
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -76,6 +77,7 @@ const KindIcon: React.FC<{ kind: JourneyMilestone["kind"] }> = ({ kind }) => {
 };
 
 export const ExperienceSection: React.FC = () => {
+  const motionEnabled = useMotionEnabled();
   const sectionRef = useRef<HTMLElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
   const certTrackRef = useRef<HTMLDivElement>(null);
@@ -89,14 +91,11 @@ export const ExperienceSection: React.FC = () => {
   const scrollCertificates = (direction: "left" | "right") => {
     if (!certTrackRef.current) return;
     const distance = direction === "left" ? -340 : 340;
-    certTrackRef.current.scrollBy({ left: distance, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    certTrackRef.current.scrollBy({ left: distance, behavior: motionEnabled ? "smooth" : "instant" });
   };
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || !progressLineRef.current) return;
+    if (!motionEnabled || !progressLineRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -117,7 +116,7 @@ export const ExperienceSection: React.FC = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [motionEnabled]);
 
   return (
     <section
@@ -129,10 +128,10 @@ export const ExperienceSection: React.FC = () => {
       <div className="mx-auto max-w-[1360px]">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={motionEnabled ? { opacity: 0, y: 10 } : false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: motionEnabled ? 0.38 : 0, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div>
@@ -177,8 +176,8 @@ export const ExperienceSection: React.FC = () => {
             {JOURNEY_MILESTONES.map((item, idx) => (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+                whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -3 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
@@ -194,7 +193,7 @@ export const ExperienceSection: React.FC = () => {
                   transition={{
                     duration: 3.4,
                     delay: idx * 0.4,
-                    repeat: Infinity,
+                    repeat: 0,
                     ease: "easeInOut",
                   }}
                   className="absolute top-7 -left-[33px] flex h-8 w-8 items-center justify-center rounded-full border-2 border-cream bg-burnt-orange shadow-sm sm:-left-[45px]"
@@ -254,7 +253,7 @@ export const ExperienceSection: React.FC = () => {
            ========================================================= */}
         <div className="mt-24 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={motionEnabled ? { opacity: 0, y: 8 } : false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
@@ -282,7 +281,7 @@ export const ExperienceSection: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setCertCategory(category);
-                        certTrackRef.current?.scrollTo({ left: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+                        certTrackRef.current?.scrollTo({ left: 0, behavior: motionEnabled ? "smooth" : "instant" });
                       }}
                       className={[
                         "relative isolate cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",
@@ -382,7 +381,7 @@ export const ExperienceSection: React.FC = () => {
                         transition={{
                           duration: 4.2,
                           delay: (idx % 4) * 0.5,
-                          repeat: Infinity,
+                          repeat: 0,
                           ease: "easeInOut",
                         }}
                         className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chocolate/30 shadow-sm"

@@ -1,7 +1,9 @@
+import { useMotionEnabled } from "../motionPolicy";
 import React, { useState } from "react";
 import { motion } from "motion/react";
 
 export const AboutSection: React.FC = () => {
+  const motionEnabled = useMotionEnabled();
   const [photoMissing, setPhotoMissing] = useState(false);
 
   return (
@@ -64,10 +66,10 @@ export const AboutSection: React.FC = () => {
             strokeWidth="10"
             strokeLinecap="round"
             fill="none"
-            initial={{ pathLength: 0, opacity: 0.25 }}
+            initial={motionEnabled ? { pathLength: 0, opacity: 0.25 } : false}
             whileInView={{ pathLength: 1, opacity: 0.88 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: motionEnabled ? 0.45 : 0, ease: [0.22, 1, 0.36, 1] }}
           />
 
           {/* Soft top parchment blend so Hero flows into About without a seam */}
@@ -127,18 +129,10 @@ export const AboutSection: React.FC = () => {
         {/* LEFT: Infinite Non-Stop Animated Sticky-Note Photo */}
         <div className="flex flex-col items-center justify-center lg:col-span-5">
           <motion.div
-            initial={{ opacity: 0, y: 20, rotate: -4 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            animate={{
-              y: [0, -8, 0],
-              rotate: [-3, -1.2, -3],
-            }}
-            transition={{
-              opacity: { duration: 0.7 },
-              y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
-              rotate: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
-            }}
+            initial={motionEnabled ? { opacity: 0, y: 10, rotate: -4 } : false}
+            whileInView={{ opacity: 1, y: 0, rotate: -2 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: motionEnabled ? 0.4 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-full max-w-[330px] sm:max-w-[360px]"
           >
             {/* Washi Tape & Burnt-Orange Pushpin */}
@@ -202,10 +196,10 @@ export const AboutSection: React.FC = () => {
 
         {/* RIGHT: Headline "So, who am I?" & Bio with Highlighted Name */}
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: motionEnabled ? 0.38 : 0, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col lg:col-span-7 lg:pl-12"
         >
           <span className="mb-2 font-hand text-2xl font-bold text-burnt-orange">
@@ -233,7 +227,7 @@ export const AboutSection: React.FC = () => {
                     strokeWidth="3"
                     strokeLinecap="round"
                     animate={{ opacity: [0.55, 0.95, 0.55] }}
-                    transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{ duration: 3.4, repeat: 0, ease: "easeInOut" }}
                   />
                 </svg>
               </span>
@@ -242,10 +236,10 @@ export const AboutSection: React.FC = () => {
 
           <div className="mt-7 max-w-[650px] space-y-5 text-[clamp(1rem,1.08vw,1.12rem)] leading-[1.72] text-[#4B2416]">
             <motion.p
-              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: motionEnabled ? 0.38 : 0, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             >
               I&apos;m{" "}
               <span className="relative inline-block px-1 font-bold text-chocolate">
@@ -254,7 +248,7 @@ export const AboutSection: React.FC = () => {
                   animate={{ opacity: [0.45, 0.85, 0.45] }}
                   transition={{
                     duration: 3.2,
-                    repeat: Infinity,
+                    repeat: 0,
                     ease: "easeInOut",
                   }}
                   className="pointer-events-none absolute inset-x-0 bottom-0.5 -z-10 h-[44%] -rotate-[0.6deg] rounded-sm bg-golden/60"
@@ -266,10 +260,10 @@ export const AboutSection: React.FC = () => {
               understand how they work.
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: motionEnabled ? 0.38 : 0, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             >
               Through personal projects and hackathons, I&apos;ve built
               software applications using React, TypeScript, Firebase, and
@@ -277,10 +271,10 @@ export const AboutSection: React.FC = () => {
               AI APIs like Google Gemini into practical user flows.
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: motionEnabled ? 0.38 : 0, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
               I&apos;m still actively developing my core programming and
               engineering foundations, and I&apos;ve recently started following
@@ -288,10 +282,10 @@ export const AboutSection: React.FC = () => {
               more systematically.
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={motionEnabled ? { opacity: 0, y: 10 } : false}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: motionEnabled ? 0.38 : 0, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               Right now, I&apos;m looking for internships and collaborative
               builds where I can contribute with what I already know, learn from

@@ -272,7 +272,7 @@ export const WorkspaceElements: React.FC = () => {
           ry="12"
           fill="url(#screenGlow)"
           animate={{ opacity: [0.65, 1, 0.72, 0.95, 0.65] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2.6, repeat: 0, ease: "easeInOut" }}
         />
         <path
           d="M22 10 C22 4, 27 0, 34 0 L198 0 C205 0, 210 4, 210 10 L218 118 L14 118 Z"

@@ -43,12 +43,12 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
       return;
     }
 
+    // Safety net: the decorative intro must never block the site if a frame stalls.
+    const deadline = window.setTimeout(onComplete, 4200);
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        onComplete: () => {
-          onComplete();
-        },
-      });
+        onComplete: onComplete,
+      }).timeScale(1.55);
 
       // Start camera tight & low over the angled 3D mechanical keyboard
       tl.set(cameraRigRef.current, {
@@ -165,7 +165,10 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
         );
     }, overlayRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(deadline);
+      ctx.revert();
+    };
   }, [onComplete]);
 
   const getKeyRef = (letter: string) => {
