@@ -34,7 +34,6 @@ export const ProjectsSection: React.FC = () => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".forge-project-card");
@@ -42,7 +41,7 @@ export const ProjectsSection: React.FC = () => {
       const xOffset = window.innerWidth >= 768 ? 52 : 0;
 
       cards.forEach((card, idx) => {
-        gsap.fromTo(
+        if (!prefersReducedMotion) gsap.fromTo(
           card,
           { x: xOffset, y: 24, opacity: 0.3, scale: 0.97 },
           {
@@ -79,7 +78,7 @@ export const ProjectsSection: React.FC = () => {
   const scrollToProject = (idx: number) => {
     setActiveIndex(idx);
     const el = document.getElementById(`project-window-${PROJECTS[idx].id}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
   };
 
   const handleLaunchNext = () => {
@@ -148,9 +147,17 @@ export const ProjectsSection: React.FC = () => {
           </div>
 
           <p className="font-hand text-lg text-rust">
-            Scroll or pull the forge lever on the right →
+            <span className="hidden lg:inline">Scroll or pull the forge lever on the right →</span><span className="lg:hidden">Browse projects below ↓</span>
           </p>
         </motion.div>
+
+        <nav aria-label="Jump to a project" className="mt-5 flex flex-wrap gap-2 lg:hidden">
+          {PROJECTS.map(project => (
+            <a key={project.id} href={`#project-window-${project.id}`} className="rounded-full border border-rust/30 bg-cream px-3 py-2 text-xs font-semibold text-rust hover:bg-peach">
+              {project.title}
+            </a>
+          ))}
+        </nav>
 
         {/* =========================================================
             SPLIT LAYOUT:
@@ -164,13 +171,13 @@ export const ProjectsSection: React.FC = () => {
               const num = String(idx + 1).padStart(2, "0");
               const domainLabel = project.liveUrl
                 ? project.liveUrl.replace("https://", "").replace(/\/$/, "")
-                : `github.com/VedrajSingh21/${project.id}`;
+                : project.repoUrl.replace("https://", "");
 
               return (
                 <article
                   key={project.id}
                   id={`project-window-${project.id}`}
-                  className="forge-project-card group relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-burnt-orange/55 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]"
+                  className="forge-project-card group scroll-mt-24 relative overflow-hidden rounded-[22px] border-2 border-rust/25 bg-cream shadow-[0_18px_42px_rgba(58,29,19,0.16),0_6px_14px_rgba(113,53,31,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-burnt-orange/55 hover:shadow-[0_24px_54px_rgba(58,29,19,0.22),0_10px_22px_rgba(201,77,32,0.14)]"
                 >
                   {/* Top Browser Chrome Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rust/15 bg-[#FBF0DC] px-5 py-3">
@@ -199,7 +206,7 @@ export const ProjectsSection: React.FC = () => {
                     ) : (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-peach/70 px-3 py-0.5 text-[11px] font-semibold text-chocolate">
                         <CheckCircle2 className="h-3 w-3 text-burnt-orange" />
-                        Deployed
+                        {project.liveUrl ? "Deployed" : "Published"}
                       </span>
                     )}
                   </div>
@@ -225,6 +232,11 @@ export const ProjectsSection: React.FC = () => {
                       {project.description}
                     </p>
 
+                    {project.highlight && (
+                      <p className="mt-4 rounded-lg border-l-2 border-burnt-orange bg-peach/30 px-3 py-2 text-sm leading-relaxed text-chocolate">
+                        <strong>Engineering highlight:</strong> {project.highlight}
+                      </p>
+                    )}
                     <div className="mt-5 flex flex-wrap gap-1.5">
                       {project.tags.map((tag) => (
                         <span
@@ -250,6 +262,11 @@ export const ProjectsSection: React.FC = () => {
                         <ArrowUpRight className="h-4 w-4" />
                       </motion.a>
 
+                      {project.evidenceUrl && (
+                        <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-rust/40 px-4 py-2 text-xs font-semibold text-rust hover:bg-peach sm:text-sm">
+                          {project.evidenceLabel} <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                       {project.liveUrl && (
                         <motion.a
                           href={project.liveUrl}
@@ -316,8 +333,8 @@ export const ProjectsSection: React.FC = () => {
             </article>
           </div>
 
-          {/* RIGHT: Sticky Interactive "Project Forge" Radio Machine (hidden on mobile, shown on tablet/laptop/desktop) */}
-          <aside className="hidden md:block lg:sticky lg:top-24 lg:col-span-5">
+          {/* RIGHT: Sticky Interactive "Project Forge" Radio Machine (shown only when the two-column layout fits) */}
+          <aside className="hidden lg:block lg:sticky lg:top-24 lg:col-span-5">
             <div className="relative overflow-hidden rounded-[28px] border-2 border-rust/30 bg-cream p-7 shadow-[0_20px_54px_rgba(58,29,19,0.12)]">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-hand text-xl font-bold text-burnt-orange">
@@ -336,7 +353,7 @@ export const ProjectsSection: React.FC = () => {
                   transition={{ type: "spring", stiffness: 360, damping: 20 }}
                   className="rounded-full bg-burnt-orange px-3 py-1 font-mono text-xs font-bold text-cream"
                 >
-                  {String(activeIndex + 1).padStart(2, "0")} / 08
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
                 </motion.span>
               </div>
 
@@ -369,6 +386,7 @@ export const ProjectsSection: React.FC = () => {
                       key={proj.id}
                       type="button"
                       onClick={() => scrollToProject(idx)}
+                      aria-pressed={isSelected}
                       className={[
                         "relative isolate cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
                         isSelected

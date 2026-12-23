@@ -89,7 +89,7 @@ export const ExperienceSection: React.FC = () => {
   const scrollCertificates = (direction: "left" | "right") => {
     if (!certTrackRef.current) return;
     const distance = direction === "left" ? -340 : 340;
-    certTrackRef.current.scrollBy({ left: distance, behavior: "smooth" });
+    certTrackRef.current.scrollBy({ left: distance, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   useEffect(() => {
@@ -282,7 +282,7 @@ export const ExperienceSection: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setCertCategory(category);
-                        certTrackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+                        certTrackRef.current?.scrollTo({ left: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
                       }}
                       className={[
                         "relative isolate cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange",

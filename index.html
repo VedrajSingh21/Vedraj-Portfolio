@@ -4,20 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://vedraj-portfolio.vercel.app/" />
+    <link rel="canonical" href="https://www.vedraj.in/" />
     <title>Vedraj Singh — BCA Student | Aspiring Applied AI Engineer</title>
     <meta
       name="description"
       content="Personal portfolio of Vedraj Singh, a BCA student and aspiring Applied AI engineer from Jaipur, India, turning rabbit holes into repositories."
     />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://vedraj-portfolio.vercel.app/" />
+    <meta property="og:url" content="https://www.vedraj.in/" />
     <meta property="og:site_name" content="Vedraj Singh Portfolio" />
     <meta property="og:title" content="Vedraj Singh — BCA Student | Aspiring Applied AI Engineer" />
     <meta
       property="og:description"
       content="Portfolio of Vedraj Singh — BCA student building software and AI-integrated projects (Workee, RootShala, OUTFYT), datasets (DevData-01), journey, and certificates."
     />
+    <meta property="og:image" content="https://www.vedraj.in/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vedraj Singh — aspiring Applied AI engineer and software developer" />
+    <meta name="twitter:image" content="https://www.vedraj.in/social-preview.jpg" />
+    <meta name="twitter:image:alt" content="Vedraj Singh — aspiring Applied AI engineer and software developer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vedraj Singh — BCA Student | Aspiring Applied AI Engineer" />
     <meta
@@ -25,28 +32,55 @@
       content="I tend to turn rabbit holes into repositories. Explore projects, journey, and technical toolkit."
     />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Vedraj Singh",
-        "jobTitle": "BCA Student | Aspiring Applied AI Engineer",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Jaipur",
-          "addressRegion": "Rajasthan",
-          "addressCountry": "India"
-        },
-        "email": "mailto:vedraj.singh.in@gmail.com",
-        "url": "https://vedraj-portfolio.vercel.app/",
-        "sameAs": [
-          "https://github.com/VedrajSingh21",
-          "https://www.linkedin.com/in/vedrajsingh/"
-        ],
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "CompuCom Institute of Technology and Management, Jaipur"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.vedraj.in/#website",
+      "url": "https://www.vedraj.in/",
+      "name": "Vedraj Singh Portfolio",
+      "alternateName": "Vedraj Singh",
+      "publisher": {
+        "@id": "https://www.vedraj.in/#vedraj-singh"
       }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.vedraj.in/#profile",
+      "url": "https://www.vedraj.in/",
+      "name": "Vedraj Singh — BCA Student | Aspiring Applied AI Engineer",
+      "isPartOf": {
+        "@id": "https://www.vedraj.in/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.vedraj.in/#vedraj-singh"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.vedraj.in/#vedraj-singh",
+      "name": "Vedraj Singh",
+      "jobTitle": "BCA Student | Aspiring Applied AI Engineer",
+      "url": "https://www.vedraj.in/",
+      "image": "https://www.vedraj.in/vedraj-photo.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "India"
+      },
+      "sameAs": [
+        "https://github.com/VedrajSingh21",
+        "https://www.linkedin.com/in/vedrajsingh/"
+      ],
+      "affiliation": {
+        "@type": "EducationalOrganization",
+        "name": "CompuCom Institute of Technology and Management, Jaipur"
+      }
+    }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
