@@ -77,7 +77,7 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         y: 352,
         rotate: 0,
         opacity: 1,
-        svgOrigin: "778 360",
+        transformOrigin: "0px 0px",
       });
       gsap.set(notebookOpenRef.current, {
         x: 756,
@@ -414,7 +414,7 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         .to(notebookOpenRef.current, { opacity: 0, duration: 0.2 }, 13.05)
         .to(
           notebookClosedRef.current,
-          { x: 558, y: 326, rotate: -12, opacity: 1, duration: 0.3 },
+          { x: 756, y: 352, rotate: 0, opacity: 1, duration: 0.3 },
           13.15
         )
         // Push chair back slightly
@@ -423,7 +423,7 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
           { x: -16, y: 4, duration: 0.65, ease: "power2.out" },
           13.2
         )
-        // Stand up & step into foreground floor (y: +28 -> feet at y: 488)
+        // Stand and lengthen the leg silhouette; compensate whole-rig position so shoes keep contact with the floor.
         .to(
           characterRigRef.current,
           { y: -38, duration: 0.65, ease: "power2.out" },
@@ -432,10 +432,12 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         .call(() => onForegroundChange?.(true), [], 13.95)
         .to(
           characterRigRef.current,
-          { x: 165, y: 28, duration: 0.85, ease: "power2.inOut" },
+          { x: 165, y: -12, duration: 0.85, ease: "power2.inOut" },
           14.0
         )
-        // Left arm holds closed notebook securely; right arm touches chin
+        .to(leftLegRef.current, { scaleY: 1.31, svgOrigin: "618 358", duration: 0.75, ease: "power2.inOut" }, 14.0)
+        .to(rightLegRef.current, { scaleY: 1.31, svgOrigin: "662 358", duration: 0.75, ease: "power2.inOut" }, 14.0)
+        // Left arm rests at waist; right arm makes a thoughtful gesture.
         .to(
           leftUpperArmRef.current,
           { rotate: 16, duration: 0.5, svgOrigin: "560 278" },
@@ -473,7 +475,7 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         )
         .to(
           characterRigRef.current,
-          { y: 22, duration: 0.25, repeat: 13, yoyo: true, ease: "sine.inOut" },
+          { y: -18, duration: 0.25, repeat: 13, yoyo: true, ease: "sine.inOut" },
           15.0
         )
         .to(
@@ -536,7 +538,7 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
         .to(notebookClosedRef.current, { opacity: 0, duration: 0.2 }, 19.4)
         .to(
           notebookOpenRef.current,
-          { x: 568, y: 300, opacity: 1, scale: 1, duration: 0.3 },
+          { x: 756, y: 342, opacity: 1, scaleX: .7, scaleY: .52, duration: 0.3 },
           19.45
         )
         // Return smoothly behind desk, close notebook, place notebook & pen back on desk
@@ -552,6 +554,8 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
           { x: 0, y: -38, duration: 0.45, ease: "power2.inOut" },
           20.25
         )
+        .to(leftLegRef.current, { scaleY: 1, svgOrigin: "618 358", duration: 0.45, ease: "power2.inOut" }, 20.25)
+        .to(rightLegRef.current, { scaleY: 1, svgOrigin: "662 358", duration: 0.45, ease: "power2.inOut" }, 20.25)
         .call(() => onForegroundChange?.(false), [], 20.75);
     }, rootRef);
 
@@ -662,45 +666,6 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
           </g>
         </g>
 
-        {/* Physical Desk Props: Flat Perspective Closed Notebook & Open Notebook */}
-        <g ref={notebookClosedRef} data-character-prop="notebook-closed">
-          <polygon
-            points="6,0 52,2 46,16 0,14"
-            fill="#F4C49B"
-            stroke="#3A1D13"
-            strokeWidth="2.1"
-            strokeLinejoin="round"
-          />
-          <line x1="6" y1="0" x2="0" y2="14" stroke="#C94D20" strokeWidth="2.2" />
-          <line x1="14" y1="5" x2="40" y2="6" stroke="#71351F" strokeWidth="1.2" opacity="0.55" />
-        </g>
-
-        <g ref={notebookOpenRef} data-character-prop="notebook-open">
-          <rect
-            x="0"
-            y="0"
-            width="72"
-            height="46"
-            rx="4"
-            fill="#F8E4C5"
-            stroke="#3A1D13"
-            strokeWidth="2.2"
-          />
-          <line x1="36" y1="0" x2="36" y2="46" stroke="#71351F" strokeWidth="2" />
-          <path
-            ref={pageTurnRef}
-            d="M36 4 L66 4 L66 42 L36 42 Z"
-            fill="#FBF0DC"
-            stroke="#3A1D13"
-            strokeWidth="1.4"
-            opacity="0.7"
-          />
-          <line x1="9" y1="14" x2="29" y2="14" stroke="#C94D20" strokeWidth="1.8" strokeLinecap="round" />
-          <line x1="9" y1="24" x2="28" y2="24" stroke="#71351F" strokeWidth="1.6" strokeLinecap="round" />
-          <line x1="43" y1="16" x2="62" y2="16" stroke="#71351F" strokeWidth="1.6" strokeLinecap="round" />
-          <line x1="43" y1="26" x2="58" y2="26" stroke="#C94D20" strokeWidth="1.6" strokeLinecap="round" />
-        </g>
-
         {/* Sculpted neck, jaw and side-swept hair.
             Smaller head, quieter expression, fine outlines and warmer natural skin tones. */}
         <path d="M623 217 L623 250 Q640 262 657 250 L657 217 Z" fill="url(#dev-skin)" stroke="#5C3928" strokeWidth="1.9" />
@@ -795,6 +760,45 @@ export const DeveloperIllustration: React.FC<DeveloperIllustrationProps> = ({
           />
         </g>
       </g>
+
+      {/* Desk props remain anchored to the tabletop independent of the walking rig. */}
+        <g ref={notebookClosedRef} data-character-prop="notebook-closed">
+          <polygon
+            points="6,0 52,2 46,16 0,14"
+            fill="#F4C49B"
+            stroke="#3A1D13"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <line x1="6" y1="0" x2="0" y2="14" stroke="#C94D20" strokeWidth="2.2" />
+          <line x1="14" y1="5" x2="40" y2="6" stroke="#71351F" strokeWidth="1.2" opacity="0.55" />
+        </g>
+
+        <g ref={notebookOpenRef} data-character-prop="notebook-open">
+          <rect
+            x="0"
+            y="0"
+            width="72"
+            height="46"
+            rx="4"
+            fill="#F8E4C5"
+            stroke="#3A1D13"
+            strokeWidth="2.2"
+          />
+          <line x1="36" y1="0" x2="36" y2="46" stroke="#71351F" strokeWidth="2" />
+          <path
+            ref={pageTurnRef}
+            d="M36 4 L66 4 L66 42 L36 42 Z"
+            fill="#FBF0DC"
+            stroke="#3A1D13"
+            strokeWidth="1.4"
+            opacity="0.7"
+          />
+          <line x1="9" y1="14" x2="29" y2="14" stroke="#C94D20" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="9" y1="24" x2="28" y2="24" stroke="#71351F" strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="43" y1="16" x2="62" y2="16" stroke="#71351F" strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="43" y1="26" x2="58" y2="26" stroke="#C94D20" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
 
       {/* Pen lives outside characterRigRef (drawn horizontally at 0,0) so it rests flat on desk */}
       <g ref={penRef} data-character-prop="pen">
