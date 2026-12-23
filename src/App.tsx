@@ -33,17 +33,8 @@ export const App: React.FC = () => {
     return params.get("skipIntro") === "1" || isAutomated;
   });
 
-  const systemReduced = useSystemReducedMotion();
-  const [motionPaused, setMotionPaused] = useState(() => {
-    try { return typeof window !== "undefined" && sessionStorage.getItem("vedraj-motion-paused") === "1"; }
-    catch { return false; }
-  });
-  const motionEnabled = !systemReduced && !motionPaused;
-  const toggleMotion = () => {
-    const paused = !motionPaused;
-    setMotionPaused(paused);
-    try { sessionStorage.setItem("vedraj-motion-paused", paused ? "1" : "0"); } catch {}
-  };
+  // Follow the live OS preference; legacy manual-pause session values are ignored.
+  const motionEnabled = !useSystemReducedMotion();
 
   const [activeSection, setActiveSection] = useState<string>("home");
 
@@ -129,7 +120,7 @@ export const App: React.FC = () => {
         {!introDone && <IntroSequence onComplete={handleIntroComplete} />}
         {introDone && motionEnabled && <PortfolioBird />}
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-cream focus:px-4 focus:py-3 focus:text-chocolate">Skip to main content</a>
-        <Navbar activeSection={activeSection} motionEnabled={motionEnabled} systemReduced={systemReduced} onToggleMotion={toggleMotion} />
+        <Navbar activeSection={activeSection} motionEnabled={motionEnabled} />
         <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <SectionMarquee variant="tilted-tape" />
