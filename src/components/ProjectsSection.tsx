@@ -16,6 +16,13 @@ import { RetroForgeRadio } from "./RetroForgeRadio";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Curated entry points to engineering evidence, not estimated popularity.
+const FEATURED_TRAILS = [
+  { id: "workee", label: "Developer tooling", proof: "Static analysis + executable tests" },
+  { id: "root-shala", label: "Applied AI", proof: "Role-based workflows + Gemini" },
+  { id: "devdata-01", label: "Data engineering", proof: "19,800 rows · 0 orphan keys" },
+] as const;
+
 export const ProjectsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsStackRef = useRef<HTMLDivElement>(null);
@@ -132,7 +139,7 @@ export const ProjectsSection: React.FC = () => {
         >
           <div>
             <span className="font-hand text-2xl font-bold text-burnt-orange">
-              Project Forge · 01 In Progress · 07 Shipped
+              Project Forge · {String(PROJECTS.filter(p => p.isCurrent).length).padStart(2, "0")} In Progress · {String(PROJECTS.filter(p => !p.isCurrent).length).padStart(2, "0")} Showcased
             </span>
             <h2
               id="projects-heading"
@@ -150,6 +157,26 @@ export const ProjectsSection: React.FC = () => {
             <span className="hidden lg:inline">Scroll or pull the forge lever on the right →</span><span className="lg:hidden">Browse projects below ↓</span>
           </p>
         </motion.div>
+
+        <nav aria-label="Featured engineering trails" className="mt-8 rounded-[22px] border border-rust/20 bg-cream/70 p-4 sm:p-5">
+          <p className="font-hand text-xl font-bold text-burnt-orange">Start with the evidence.</p>
+          <p className="mt-1 text-sm leading-relaxed text-chocolate">Three ways into my work, from code quality to applied AI and relational data.</p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            {FEATURED_TRAILS.map(trail => {
+              const project = PROJECTS.find(item => item.id === trail.id);
+              if (!project) return null;
+              return (
+                <a key={trail.id} href={`#project-window-${trail.id}`} className="group rounded-xl border border-rust/20 bg-[#FBF0DC] p-3.5 text-chocolate transition-colors hover:border-burnt-orange hover:bg-peach/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burnt-orange">
+                  <span className="flex items-center justify-between gap-2 text-sm font-bold">
+                    {project.title} <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-burnt-orange" />
+                  </span>
+                  <span className="mt-1 block font-mono text-[11px] text-rust">{trail.label}</span>
+                  <span className="mt-2 block text-xs leading-relaxed font-medium">{trail.proof}</span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
 
         <nav aria-label="Jump to a project" className="mt-5 flex flex-wrap gap-2 lg:hidden">
           {PROJECTS.map(project => (
@@ -232,6 +259,11 @@ export const ProjectsSection: React.FC = () => {
                       {project.description}
                     </p>
 
+                    <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-rust">
+                      <span className="rounded-full border border-rust/20 bg-[#FBF0DC] px-3 py-1">{project.metric}</span>
+                      <span className="font-mono">{project.year}</span>
+                    </div>
+
                     {project.highlight && (
                       <p className="mt-4 rounded-lg border-l-2 border-burnt-orange bg-peach/30 px-3 py-2 text-sm leading-relaxed text-chocolate">
                         <strong>Engineering highlight:</strong> {project.highlight}
@@ -265,6 +297,11 @@ export const ProjectsSection: React.FC = () => {
                       {project.evidenceUrl && (
                         <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-rust/40 px-4 py-2 text-xs font-semibold text-rust hover:bg-peach sm:text-sm">
                           {project.evidenceLabel} <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {project.resourceUrl && project.resourceLabel && (
+                        <a href={project.resourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-rust/40 px-4 py-2 text-xs font-semibold text-rust hover:bg-peach sm:text-sm">
+                          {project.resourceLabel} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
                         </a>
                       )}
                       {project.liveUrl && (
