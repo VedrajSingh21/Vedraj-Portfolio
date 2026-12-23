@@ -10,6 +10,9 @@ const headlineLines = [
 export const HeroHeadline: React.FC = () => {
   return (
     <div className="flex flex-col items-center text-center">
+      <p className="mb-3 text-xs font-semibold tracking-wide text-rust sm:text-sm">
+        Vedraj Singh · Aspiring Applied AI Engineer · Jaipur, India
+      </p>
       <div className="relative inline-block">
         {/* Tiny hand-drawn accent strokes around the typography */}
         <motion.svg
@@ -195,11 +198,9 @@ export const HeroHeadline: React.FC = () => {
         transition={{ duration: 0.7, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
         className="mt-4 max-w-[650px] text-[clamp(0.92rem,1.04vw,1.08rem)] leading-[1.62] font-normal text-[#5E2D1B] lg:mt-5"
       >
-        I rarely leave a question unexplored or an idea untested. I’m drawn to
-        figuring things out, experimenting with different approaches, and
-        discovering what I can create along the way. It’s this cycle of
-        curiosity, exploration, and creation that keeps turning my rabbit holes
-        into something tangible — often, another repository.
+        I’m a BCA student exploring software, data and applied AI. I turn
+        curiosity into practical projects by experimenting, building and learning
+        how things work.
       </motion.p>
     </div>
   );

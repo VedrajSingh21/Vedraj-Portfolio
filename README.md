@@ -13,7 +13,7 @@
 [![Motion](https://img.shields.io/badge/Motion-Animations-3A1D13?style=for-the-badge)](https://motion.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6-E6B45D?style=for-the-badge&logo=vite&logoColor=3A1D13)](https://vite.dev/)
 
-[LinkedIn](https://www.linkedin.com/in/vedrajsingh/) • [GitHub](https://github.com/VedrajSingh21) • [Email](mailto:vedraj.singh.in@gmail.com)
+[Live Portfolio](https://www.vedraj.in/) • [LinkedIn](https://www.linkedin.com/in/vedrajsingh/) • [GitHub](https://github.com/VedrajSingh21) • [Email](mailto:vedraj.singh.in@gmail.com)
 
 </div>
 

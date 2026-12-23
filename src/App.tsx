@@ -21,7 +21,9 @@ export const App: React.FC = () => {
   const [introDone, setIntroDone] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
     const params = new URLSearchParams(window.location.search);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
     if (params.get("forceIntro") === "1") return false;
+    try { if (sessionStorage.getItem("vedraj-intro-seen") === "1") return true; } catch {}
     const isAutomated =
       Boolean(navigator.webdriver) ||
       /bot|crawler|spider|headless|lighthouse|preview/i.test(
@@ -40,6 +42,7 @@ export const App: React.FC = () => {
   });
 
   const handleIntroComplete = useCallback(() => {
+    try { sessionStorage.setItem("vedraj-intro-seen", "1"); } catch {}
     setIntroDone(true);
   }, []);
 
@@ -113,8 +116,9 @@ export const App: React.FC = () => {
 
         {!introDone && <IntroSequence onComplete={handleIntroComplete} />}
         {introDone && <PortfolioBird />}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-cream focus:px-4 focus:py-3 focus:text-chocolate">Skip to main content</a>
         <Navbar activeSection={activeSection} />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <SectionMarquee variant="tilted-tape" />
           <AboutSection />

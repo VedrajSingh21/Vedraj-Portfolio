@@ -20,6 +20,9 @@ export interface ProjectItem {
   tags: string[];
   repoUrl: string;
   liveUrl?: string;
+  evidenceUrl?: string;
+  evidenceLabel?: string;
+  highlight?: string;
   year: string;
   metric: string;
   isCurrent?: boolean;
@@ -88,15 +91,18 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "workee",
     title: "Workee",
-    subtitle: "Repository Structure & Task Specification Tool (In Progress)",
+    subtitle: "Local-first Developer Intelligence CLI (In Progress)",
     description:
-      "Currently building a Python tool to help developers understand unfamiliar codebases faster—experimenting with Python AST parsing to map repository files, outline structured task specs, and run basic validation scripts. Still in active development.",
+      "Building a Python CLI that turns unfamiliar codebases into evidence-backed reports and reproducible development tasks. AST analysis, static checks and test generation distinguish verified findings from AI-assisted recommendations.",
     category: "Developer & Data Tools",
     language: "Python",
     tags: ["Python", "AST Parsing", "Repository Mapping", "Validation Scripts"],
     repoUrl: "https://github.com/VedrajSingh21/workee",
     year: "2026",
-    metric: "In Progress (Incomplete)",
+    metric: "In Active Development",
+    highlight: "Implemented local scanning, Python AST analysis, static quality checks and pytest task generation; AI reasoning remains optional and permission-gated.",
+    evidenceUrl: "https://github.com/VedrajSingh21/workee#4-current-verified-implementation-status",
+    evidenceLabel: "Implementation & validation",
     isCurrent: true,
     accentColor: "#C94D20",
   },
@@ -113,7 +119,28 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://root-shala.vercel.app/",
     year: "2026",
     metric: "Live Web App",
+    highlight: "Led role-based dashboard and administrative module implementation, connecting Firebase data with Gemini-assisted timetable drafting and document extraction.",
+    evidenceUrl: "https://github.com/VedrajSingh21/RootShala#readme",
+    evidenceLabel: "Architecture & demo guide",
     accentColor: "#B95B35",
+  },
+  {
+    id: "devdata-01",
+    title: "DevData-01",
+    subtitle: "Synthetic B2B SaaS Relational Dataset",
+    description:
+      "Solved the lack of clean, multi-table practice datasets—generated and published a realistic B2B SaaS dataset with 19,800 records across six interrelated SQL tables, modeling $224,892 in transactions with zero orphan foreign keys.",
+    category: "Developer & Data Tools",
+    language: "Python",
+    tags: ["Python", "SQL", "Relational Modeling", "Kaggle"],
+    repoUrl:
+      "https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset",
+    year: "2026",
+    metric: "19,800 Records",
+    highlight: "Built a deterministic, seed-based synthetic data generator for six tables and verified zero orphan foreign keys. Published under CC BY 4.0.",
+    evidenceUrl: "https://www.kaggle.com/datasets/vedrajsingh/devdata-01-synthetic-saas-dataset",
+    evidenceLabel: "Dataset on Kaggle",
+    accentColor: "#71351F",
   },
   {
     id: "yojana-saathi",
@@ -129,21 +156,6 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
     metric: "Live Web App",
     accentColor: "#E99A37",
-  },
-  {
-    id: "devdata-01",
-    title: "DevData-01",
-    subtitle: "Synthetic B2B SaaS Relational Dataset",
-    description:
-      "Solved the lack of clean, multi-table practice datasets—generated and published a realistic B2B SaaS dataset with 19,800 records across six interrelated SQL tables, modeling $224,892 in transactions with zero orphan foreign keys.",
-    category: "Developer & Data Tools",
-    language: "Python",
-    tags: ["Python", "SQL", "Relational Modeling", "Kaggle"],
-    repoUrl:
-      "https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset",
-    year: "2026",
-    metric: "19,800 Records",
-    accentColor: "#71351F",
   },
   {
     id: "ems",
@@ -217,7 +229,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       "Founded and led an independent student-run AI hackathon and expert seminar, bringing together participants, mentors, and industry partners to encourage practical AI learning.",
     highlights: [
       "Created an open platform for students to identify everyday problems and prototype AI-assisted applications.",
-      "Coordinated student participants, guest speakers, mentors, and community partners across the event.",
+      "Coordinated the event with 260 registered builders (as reported on Craftora), alongside guest speakers, mentors and community partners. Recognized seven winning teams.",
     ],
     linkLabel: "Craftora – Registration & Submissions",
     linkUrl: "https://craftora.tech/hackathons/build-the-ai-for-you-2026/",

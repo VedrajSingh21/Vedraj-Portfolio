@@ -61,7 +61,7 @@ export const TechnicalToolkit: React.FC = () => {
 
   const scrollToProject = (projectId: string) => {
     const el = document.getElementById(`project-window-${projectId}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
   };
 
   return (

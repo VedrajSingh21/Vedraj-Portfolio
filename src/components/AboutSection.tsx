@@ -164,6 +164,7 @@ export const AboutSection: React.FC = () => {
                     src="/vedraj-photo.jpg"
                     alt="Vedraj Singh"
                     decoding="async"
+                    loading="lazy"
                     onError={() => setPhotoMissing(true)}
                     className="h-full w-full object-cover object-top"
                   />
