@@ -28,6 +28,7 @@ export interface ProjectItem {
   year: string;
   metric: string;
   isCurrent?: boolean;
+  statusLabel?: string;
   accentColor: string;
 }
 
@@ -93,19 +94,22 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "workee",
     title: "Workee",
-    subtitle: "Local-first Developer Intelligence CLI (In Progress)",
+    subtitle: "Local-first Developer Intelligence CLI",
     description:
-      "Building a Python CLI that turns unfamiliar codebases into evidence-backed reports and reproducible development tasks. AST analysis, static checks and test generation distinguish verified findings from AI-assisted recommendations.",
+      "Released an early-stage Python CLI for inspecting codebases and turning findings into traceable development tasks. Four specialist agents work with a CTO coordinator, and the default workflow needs no API key.",
     category: "Developer & Data Tools",
     language: "Python",
     tags: ["Python", "AST Parsing", "Repository Mapping", "Validation Scripts"],
     repoUrl: "https://github.com/VedrajSingh21/workee",
     year: "2026",
-    metric: "In Active Development",
-    highlight: "Combines Python AST and JavaScript/TypeScript static checks with executable pytest generation, diff-scoped PR review and reproducible task packages. Offline analysis is deterministic; AI reasoning is optional and permission-gated.",
-    evidenceUrl: "https://github.com/VedrajSingh21/workee#4-current-verified-implementation-status",
-    evidenceLabel: "Implementation & validation",
+    metric: "v0.1.0 Alpha",
+    highlight: "Installed-wheel checks verified report-only commands, reviewed local Python changes with rollback, and four passing fixture tests. Remote audits do not execute target code; generated tests are scaffolds. This is an alpha release, not production certification.",
+    evidenceUrl: "https://github.com/VedrajSingh21/workee/releases/tag/v0.1.0",
+    evidenceLabel: "GitHub alpha release",
+    resourceUrl: "https://github.com/VedrajSingh21/workee/blob/v0.1.0/docs/RELEASE_READINESS.md",
+    resourceLabel: "Release readiness",
     isCurrent: true,
+    statusLabel: "Alpha · Active",
     accentColor: "#C94D20",
   },
   {
@@ -274,7 +278,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       "Transitioned from small UI experiments to full database-backed web apps, synthetic relational datasets, and a structured learning roadmap toward Applied AI Engineering.",
     highlights: [
       "Shipped React + TypeScript web apps backed by Firebase and Supabase (RootShala, EMS, Yojana Saathi).",
-      "Published DevData-01 (19,800 relational records) and began building Workee to deepen Python fundamentals.",
+      "Published DevData-01 (19,800 relational records) and released Workee v0.1.0 alpha while deepening Python fundamentals.",
     ],
   },
   {

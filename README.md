@@ -116,7 +116,7 @@ Bold editorial typography with a floating **`Hire Me`** badge and direct links t
 <details>
 <summary><strong>3. Featured Projects Included</strong></summary>
 
-1. **Workee** *(In Progress)* — AI-powered repository intelligence & AST-based task generation (`Python`)
+1. **Workee** *(v0.1.0 alpha, active development)* — Local-first Python developer intelligence with specialist agents, evidence-based analysis and reviewed, bounded local fixes. [GitHub pre-release](https://github.com/VedrajSingh21/workee/releases/tag/v0.1.0) · [Release readiness](https://github.com/VedrajSingh21/workee/blob/v0.1.0/docs/RELEASE_READINESS.md). Not production-certified.
 2. **RootShala** — AI-powered educational ERP with Google Gemini API & OCR (`TypeScript`)
 3. **Yojana Saathi** — Civic scheme discovery & guidance companion (`JavaScript`)
 4. **DevData-01** — Reproducible 19,800-record synthetic B2B SaaS relational dataset (`Python` / `SQL`)

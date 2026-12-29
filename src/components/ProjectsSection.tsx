@@ -19,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Curated entry points to engineering evidence, not estimated popularity.
 const FEATURED_TRAILS = [
-  { id: "workee", label: "Developer tooling", proof: "Static analysis + executable tests" },
+  { id: "workee", label: "Developer tooling", proof: "Alpha release · local analysis" },
   { id: "root-shala", label: "Applied AI", proof: "Role-based workflows + Gemini" },
   { id: "devdata-01", label: "Data engineering", proof: "19,800 rows · 0 orphan keys" },
 ] as const;
@@ -132,7 +132,7 @@ export const ProjectsSection: React.FC = () => {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="font-hand text-2xl font-bold text-burnt-orange">Project Forge</span>
               <span className="rounded-full border border-rust/20 bg-[#FBF0DC]/75 px-3 py-1 font-mono text-[10px] font-bold tracking-wide text-rust">
-                {String(PROJECTS.filter(p => p.isCurrent).length).padStart(2, "0")} IN PROGRESS · {String(PROJECTS.filter(p => !p.isCurrent).length).padStart(2, "0")} SHOWCASED
+                {String(PROJECTS.filter(p => p.isCurrent).length).padStart(2, "0")} ACTIVE · {String(PROJECTS.filter(p => !p.isCurrent).length).padStart(2, "0")} SHOWCASED
               </span>
             </div>
             <h2
@@ -223,7 +223,7 @@ export const ProjectsSection: React.FC = () => {
                         >
                           <Hammer className="h-3 w-3" />
                         </motion.span>
-                        In Progress
+                        {project.statusLabel ?? "In Progress"}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-peach/70 px-3 py-0.5 text-[11px] font-semibold text-chocolate">
