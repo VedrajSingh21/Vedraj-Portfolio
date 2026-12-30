@@ -116,9 +116,9 @@ Bold editorial typography with a floating **`Hire Me`** badge and direct links t
 <details>
 <summary><strong>3. Featured Projects Included</strong></summary>
 
-1. **Workee** *(v0.1.0 alpha, active development)* — Local-first Python developer intelligence with specialist agents, evidence-based analysis and reviewed, bounded local fixes. [GitHub pre-release](https://github.com/VedrajSingh21/workee/releases/tag/v0.1.0) · [Release readiness](https://github.com/VedrajSingh21/workee/blob/v0.1.0/docs/RELEASE_READINESS.md). Not production-certified.
+1. **Workee** *(v0.1.1 alpha, active development)* — Local-first Python developer intelligence with specialist agents, evidence-based analysis and reviewed, bounded local fixes. [GitHub pre-release](https://github.com/VedrajSingh21/workee/releases/tag/v0.1.1) · [Release readiness](https://github.com/VedrajSingh21/workee/blob/v0.1.1/docs/RELEASE_READINESS.md). Not production-certified.
 2. **RootShala** — AI-powered educational ERP with Google Gemini API & OCR (`TypeScript`)
-3. **Yojana Saathi** — Civic scheme discovery & guidance companion (`JavaScript`)
+3. **Yojana Saathi** — Unofficial welfare preparation workspace: seven source-linked scheme entries, local checklists and export; no eligibility determination or application submission (`JavaScript`). [Live workspace](https://yojana-saathi-neon.vercel.app/#workspace)
 4. **DevData-01** — Reproducible 19,800-record synthetic B2B SaaS relational dataset (`Python` / `SQL`)
 5. **EMS** — Role-based Employee Management System with Supabase (`JavaScript`)
 6. **OUTFYT** — Conversational AI stylist powered by Gemini with Live Mirror (`TypeScript`)
